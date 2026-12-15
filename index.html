@@ -32,13 +32,13 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
 /* 전투 화면 */
 #play{display:none;position:relative;width:min(100vw,calc(100vh*.6),480px);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{width:100%;height:auto;display:block;border-radius:12px;background:#000}
-#joy{position:absolute;inset:0 36% 0 0;z-index:1}
+#joy{position:absolute;inset:0;z-index:1}
 #jb{position:absolute;z-index:1;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:2px solid #fff6;display:none;pointer-events:none}
 #jk{position:absolute;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff8;display:none;pointer-events:none}
 .ab{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;border:2px solid #fff5;background:#0008;color:#fff;font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
 .ab small{font-size:11px;margin-top:2px;color:#fff}
 .ab.on,.ab:active{background:#fff4}
-#bS{right:14px;bottom:18px}#bB{right:96px;bottom:18px}#bG{right:14px;bottom:102px}#bC{right:96px;bottom:102px}
+#bS{right:14px;bottom:18px}#bG{right:96px;bottom:18px}#bC{right:55px;bottom:102px}
 #bC.rdy{background:var(--gold);box-shadow:0 0 18px var(--gold);animation:pl .6s infinite alternate}
 @keyframes pl{to{transform:scale(1.1)}}
 #verse{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#000c;border-radius:12px;z-index:5}
@@ -52,7 +52,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
 <div id="play">
   <canvas id="cv"></canvas>
   <div id="joy"></div><div id="jb"></div><div id="jk"></div>
-  <div class="ab" id="bS">⚔️<small>칼</small></div><div class="ab" id="bB">🏹<small>활</small></div><div class="ab" id="bG">🛡️<small>방어</small></div><div class="ab" id="bC">📖<small>선포</small></div>
+  <div class="ab" id="bS">⚔️<small>칼</small></div><div class="ab" id="bG">🛡️<small>방어</small></div><div class="ab" id="bC">📖<small>선포</small></div>
   <div id="verse"><div></div></div>
 </div>
 <script>
@@ -127,7 +127,7 @@ const go=h=>{$('#play').style.display='none';$('#app').style.display='block';$('
 function hd(){const[g,c]=grade();return `<div class="card hd"><div class="avatar ${c}">🛡️</div><div style="flex:1"><b>${esc(S.name)} · Lv${lv()}</b> <span class="mut">${rank()}</span><div class="bar"><i style="width:${S.xp%150/150*100}%"></i></div><small>갑주 등급 ${g} · 다음 레벨까지 ${150-S.xp%150}XP</small></div></div>`}
 function titleScreen(){go(`<div class="card c"><div class="big">🛡️⚔️🏹</div><h1>말씀 용사</h1><p class="sub">전신갑주를 입고 마귀를 무찌르는 성경 액션 RPG<br>창세기에서 계시록까지, 모든 길은 예수님께 이어집니다</p><input id="nm" maxlength="10" placeholder="용사 이름" value="${esc(S.name)}"><button class="btn gold" onclick="start()">출정하기</button></div>`)}
 function start(){S.name=($('#nm').value.trim()||'용사');save();S.seen?map():armorScreen(true)}
-function armorScreen(first){go(`<div class="card"><h2>🛡️ 전신갑주 (에베소서 6:10-17)</h2><p class="mut">용사는 처음부터 여섯 가지를 모두 입고 있습니다.</p>${ARMOR.map(a=>`<div class="verse"><b>${a.e} ${a.n}</b> <small>${a.v}</small><br><small>${a.fx}</small></div>`).join('')}<div class="jesus"><b>🎮 조작</b><br>왼쪽 화면을 <b>끌면 이동</b>, 오른쪽 버튼으로 싸웁니다.<br>⚔️ <b>칼</b>: 가까운 적을 벱니다. 🏹 <b>활</b>: 가장 가까운 적에게 자동 조준해 쏩니다.<br>🛡️ <b>방어</b>: 누르고 있으면 막습니다. <b>누른 직후 0.25초 안에 맞으면 튕겨내기</b>(적 탄을 되돌려 보내고 가까운 적을 기절시킴). 방어 게이지가 바닥나면 잠깐 못 막습니다.<br>📖 <b>선포</b>: 게이지가 차면 눌러서 말씀을 선포합니다. 보스의 <b>거짓 방어막</b>은 말씀 선포로만 깨집니다.<br><small>키보드: 방향키 이동 · A 칼 · S 활 · F 방어(누르고 있기) · D 선포</small></div><button class="btn gold" onclick="${first?'S.seen=true;save();':''}map()">${first?'갑주를 입고 출정!':'돌아가기'}</button></div>`)}
+function armorScreen(first){go(`<div class="card"><h2>🛡️ 전신갑주 (에베소서 6:10-17)</h2><p class="mut">용사는 처음부터 여섯 가지를 모두 입고 있습니다.</p>${ARMOR.map(a=>`<div class="verse"><b>${a.e} ${a.n}</b> <small>${a.v}</small><br><small>${a.fx}</small></div>`).join('')}<div class="jesus"><b>🎮 조작</b><br>왼쪽 화면을 <b>끌면 이동</b>, 오른쪽 버튼으로 싸웁니다.<br>⚔️ <b>칼</b>: 버튼을 누르면 가까운 적을 벱니다.<br>🏹 <b>활</b>: <b>쏘고 싶은 적을 직접 터치</b>하면 그 적에게 화살이 날아갑니다. 빈 곳을 터치하면 그쪽으로 쏩니다. 한 손으로 이동하면서 다른 손으로 터치해도 됩니다.<br>🛡️ <b>방어</b>: 누르고 있으면 막습니다. <b>누른 직후 0.25초 안에 맞으면 튕겨내기</b>(적 탄을 되돌려 보내고 가까운 적을 기절시킴). 방어 게이지가 바닥나면 잠깐 못 막습니다.<br>📖 <b>선포</b>: 게이지가 차면 눌러서 말씀을 선포합니다. 보스의 <b>거짓 방어막</b>은 말씀 선포로만 깨집니다.<br><small>키보드·마우스: 방향키 이동 · A 칼 · S 활(가장 가까운 적) · 적을 클릭하면 그 적에게 활 · F 방어(누르고 있기) · D 선포</small></div><button class="btn gold" onclick="${first?'S.seen=true;save();':''}map()">${first?'갑주를 입고 출정!':'돌아가기'}</button></div>`)}
 function map(){const next=STAGES.findIndex(s=>!S.cleared.includes(s.id));let era='';
  go(hd()+`<button class="btn" onclick="armorScreen(false)" style="text-align:center">🛡️ 갑주·조작 보기</button>`+STAGES.map((s,i)=>{const done=S.cleared.includes(s.id),open=done||i===next||next<0;
  const h=s.era!==era?`<div class="era">━ ${s.era} ━</div>`:'';era=s.era;
@@ -138,14 +138,17 @@ function codex(){go(`<div class="card"><h2>📖 말씀 도감</h2>${STAGES.map(s
 // ===== 입력 =====
 const inp={x:0,y:0,s:0,b:0},keys={};
 const stageEl=$('#play'),jz=$('#joy'),jb=$('#jb'),jk=$('#jk');let jid=null,jo=null;
-jz.onpointerdown=e=>{jid=e.pointerId;jz.setPointerCapture(jid);const r=stageEl.getBoundingClientRect();jo={x:e.clientX,y:e.clientY};
+jz.onpointerdown=e=>{const r=stageEl.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H;
+ const t=G&&!G.pause&&!G.over?enemyAt(lx,ly):null;
+ if(t||jid!==null||lx>W*.62){if(G&&!G.pause&&!G.over)tap(lx,ly,t);return}
+ jid=e.pointerId;jz.setPointerCapture(jid);jo={x:e.clientX,y:e.clientY};
  for(const el of[jb,jk]){el.style.display='block';el.style.left=e.clientX-r.left+'px';el.style.top=e.clientY-r.top+'px'}};
 jz.onpointermove=e=>{if(e.pointerId!==jid)return;const dx=e.clientX-jo.x,dy=e.clientY-jo.y,l=Math.hypot(dx,dy)||1,m=Math.min(l,44);
  inp.x=dx/l*m/44;inp.y=dy/l*m/44;const r=stageEl.getBoundingClientRect();jk.style.left=jo.x-r.left+dx/l*m+'px';jk.style.top=jo.y-r.top+dy/l*m+'px'};
-jz.onpointerup=jz.onpointercancel=()=>{jid=null;inp.x=inp.y=0;jb.style.display=jk.style.display='none'};
+jz.onpointerup=jz.onpointercancel=e=>{if(e.pointerId!==jid)return;jid=null;inp.x=inp.y=0;jb.style.display=jk.style.display='none'};
 $('#bC').onpointerdown=e=>{e.preventDefault();cast()};
 const hold=(id,k)=>{const el=$(id);el.onpointerdown=e=>{e.preventDefault();inp[k]=1;el.classList.add('on')};el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{inp[k]=0;el.classList.remove('on')}};
-hold('#bS','s');hold('#bB','b');hold('#bG','g');
+hold('#bS','s');hold('#bG','g');
 // e.code라서 한글 입력 상태에서도 동작. 이동=방향키, A=칼, S=활, F=방어(누르고 있기), D=말씀 선포
 const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'a',KeyS:'s',KeyF:'f'};
 addEventListener('keydown',e=>{if(e.code==='KeyD'){if(!e.repeat)cast();return}if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}});
@@ -156,7 +159,7 @@ $('#verse').onclick=()=>{if(G&&G.pause&&G.t-G.castAt>1.2)resume()};
 const cv=$('#cv'),cx=cv.getContext('2d');cv.width=W*2;cv.height=H*2;cx.scale(2,2);
 let G=null,last=0;
 function play(i){const st=STAGES[i],L=lv(),mx=100+10*(L-1);
- G={i,st,t:0,castAt:0,p:{x:W/2,y:H*.72,hp:mx,max:mx,face:-Math.PI/2,sw:0,bw:0,inv:0,sh:0,shOk:true,rev:true,ch:0,dir:1,aim:-1.57,draw:0,hitT:0,mv:false,gs:100,gbreak:0,guardOn:false,parry:0,pcd:0},
+ G={i,st,t:0,castAt:0,p:{x:W/2,y:H*.72,hp:mx,max:mx,face:-Math.PI/2,sw:0,bw:0,inv:0,sh:0,shOk:true,rev:true,ch:0,dir:1,aim:-1.57,draw:0,hitT:0,mv:false,gs:100,gbreak:0,guardOn:false,parry:0,pcd:0,want:0,tg:null},
   en:[],ps:[],es:[],fx:[],kills:0,xp:0,boss:null,spawn:0,pause:false,casts:0,over:false,swing:0};
  $('#app').style.display='none';stageEl.style.display='block';$('#verse').style.display='none';last=performance.now()}
 const alive=()=>G.en.filter(e=>!e.boss).length;
@@ -179,6 +182,8 @@ function hurt(d,proj){const p=G.p;if(p.inv>0||G.won)return;
  if(proj&&p.shOk){p.shOk=false;p.sh=5;fxT(p.x,p.y-20,'🛡️ 막았다','#9cf');return}
  p.hp-=d*.8;p.inv=.6;fxT(p.x,p.y-20,'-'+Math.round(d*.8),'#f66');
  if(p.hp<=0){if(p.rev){p.rev=false;p.hp=p.max*.5;p.inv=2;fxT(p.x,p.y-30,'⛑️ 다시 일어선다!','#ff6')}else lose()}}
+function enemyAt(x,y){let b=null,bd=1e9;for(const e of G.en){const d=Math.hypot(e.x-x,e.y-y);if(d<=Math.max(e.r+16,30)&&d<bd){bd=d;b=e}}return b}
+function tap(x,y,e){G.p.want=.35;G.p.tg={x,y,e};G.mark={x,y,e,t:.4}}
 function slashHit(){const p=G.p;for(const e of G.en){if(e.dead)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<=58+e.r){hit(e,swordDmg());if(!e.boss&&!e.dead){const a=Math.atan2(e.y-p.y,e.x-p.x);e.x+=Math.cos(a)*16;e.y+=Math.sin(a)*16}}}}
 function nearest(){let b=null,bd=1e9;for(const e of G.en){const d=Math.hypot(e.x-G.p.x,e.y-G.p.y);if(d<bd){bd=d;b=e}}return b}
 function shot(x,y,a,sp,from){const o={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,from};if(from==='p'){o.hits=2;o.seen=new Set();G.ps.push(o)}else G.es.push(o)}
@@ -194,13 +199,17 @@ function step(dt){
  p.mv=ml>.1;
  // 자동 공격: 가까우면 칼, 멀면 활(시위를 당긴 뒤 발사)
  const n=nearest(),dn=n?Math.hypot(n.x-p.x,n.y-p.y):1e9;
- if(n){p.aim=Math.atan2(n.y-p.y,n.x-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}else{if(p.mv)p.dir=mx>=0?1:-1;p.aim=p.dir>0?0:Math.PI}
- const wS=keys.a||inp.s,wB=keys.s||inp.b; // 직접 누를 때만 공격(누르고 있으면 반복)
+ p.want-=dt;if(G.mark)G.mark.t-=dt;
+ if(keys.s&&p.want<=0&&p.draw<=0)n?tap(n.x,n.y,n):tap(p.x+p.dir*200,p.y,null); // 키보드 S: 가장 가까운 적(없으면 앞쪽)
+ const tg=p.tg&&(p.draw>0||p.want>0)?p.tg:null;
+ if(tg){const tx=tg.e&&!tg.e.dead?tg.e.x:tg.x,ty=tg.e&&!tg.e.dead?tg.e.y:tg.y;p.aim=Math.atan2(ty-p.y,tx-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}
+ else if(n){p.aim=Math.atan2(n.y-p.y,n.x-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}else{if(p.mv)p.dir=mx>=0?1:-1;p.aim=p.dir>0?0:Math.PI}
+ const wS=keys.a||inp.s; // 칼: 버튼을 누르고 있으면 반복
  if(p.hitT>0){p.hitT-=dt;if(p.hitT<=0)slashHit()}
  if(p.guardOn)p.draw=0;
- if(p.draw>0){p.draw-=dt;if(p.draw<=0){shot(p.x+p.dir*12,p.y-8,p.aim,340,'p');p.bw=.3}}
+ if(p.draw>0){p.draw-=dt;if(p.draw<=0){shot(p.x+p.dir*12,p.y-8,p.aim,340,'p');p.bw=.25}}
  else if(!p.guardOn&&wS&&p.sw<=0){p.sw=.45;G.swing=.28;G.swingA=p.aim;p.hitT=.1}
- else if(!p.guardOn&&wB&&p.bw<=0&&p.sw<=0&&!(G.swing>0)){p.draw=.25}
+ else if(!p.guardOn&&p.want>0&&p.bw<=0&&p.sw<=0&&!(G.swing>0)){p.draw=.14;p.want=0}
  // 스폰
  G.spawn-=dt;
  if(!G.boss&&G.kills>=G.st.target)spawnBoss();
@@ -318,6 +327,9 @@ function draw(){bg();const p=G.p;
  for(const a of G.ps)arrow(a.x,a.y,Math.atan2(a.vy,a.vx),-0+20,true);
  for(const s of G.es){const g=cx.createRadialGradient(s.x,s.y,1,s.x,s.y,10);g.addColorStop(0,'#fff6c8');g.addColorStop(.4,'#ff8a3d');g.addColorStop(1,'#ff4a1c00');cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,10,0,6.283);cx.fill()}
  for(const f of G.fx){cx.globalAlpha=Math.min(1,f.l*2);txt(f.t,f.x,f.y,14,f.c);cx.globalAlpha=1}
+ if(G.mark&&G.mark.t>0){const m=G.mark,e=m.e&&!m.e.dead?m.e:null,mx=e?e.x:m.x,my=e?e.y:m.y,r=(e?e.r:8)+8+(.4-m.t)*16;cx.globalAlpha=m.t/.4;cx.strokeStyle='#ff5a5a';cx.lineWidth=2.5;cx.beginPath();cx.arc(mx,my,r,0,6.283);
+  for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]]){cx.moveTo(mx+a*(r-6),my+b*(r-6));cx.lineTo(mx+a*(r+6),my+b*(r+6))}cx.stroke();cx.globalAlpha=1}
+ if(G.t<8)txt('👆 적을 터치하면 활을 쏩니다',W/2,H-135,13,'#fff');
  // HUD
  cx.fillStyle='#0008';cx.fillRect(8,8,134,44);cx.fillStyle='#400';cx.fillRect(12,12,126,9);cx.fillStyle='#4ade80';cx.fillRect(12,12,126*Math.max(0,p.hp)/p.max,9);
  cx.fillStyle='#332';cx.fillRect(12,26,126,9);cx.fillStyle=p.ch>=100?'#ffd34d':'#b8962e';cx.fillRect(12,26,126*p.ch/100,9);
