@@ -30,8 +30,8 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
 .stage{display:flex;gap:12px;align-items:center}.stage .e{font-size:34px}.lock{opacity:.4}
 .era{color:var(--gold);font-size:13px;margin:14px 0 0;letter-spacing:1px}
 /* 전투 화면 */
-#play{display:none;position:relative;width:min(100vw,calc(100vh*.6),480px);aspect-ratio:3/5;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
-#cv{width:100%;height:100%;display:block;border-radius:12px;background:#000}
+#play{display:none;position:relative;width:min(100vw,calc(100vh*.6),480px);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{width:100%;height:auto;display:block;border-radius:12px;background:#000}
 #joy{position:absolute;inset:0;z-index:1}
 #jb{position:absolute;z-index:1;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:2px solid #fff6;display:none;pointer-events:none}
 #jk{position:absolute;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff8;display:none;pointer-events:none}
@@ -287,7 +287,7 @@ function drawPlayer(){const p=G.p,d=p.dir,col=grade()[2],walk=p.mv?Math.sin(G.t*
  cx.save();cx.translate(p.x,p.y);cx.scale(d,1);
  cx.fillStyle='#4a3a2a';cx.fillRect(-7,8,6,11+walk*2);cx.fillRect(2,8,6,11-walk*2);cx.fillStyle='#2b2118';cx.fillRect(-8,17+walk*2,8,3);cx.fillRect(1,17-walk*2,8,3);
  cx.fillStyle='#b23a3a';cx.beginPath();cx.moveTo(-8,-10);cx.lineTo(-17,14+walk*2);cx.lineTo(-6,10);cx.fill();
- cx.fillStyle=col;cx.beginPath();cx.roundRect(-9,-12,18,22,4);cx.fill();cx.fillStyle='#fff5';cx.fillRect(-6,-10,5,14);cx.fillStyle='#d4a72c';cx.fillRect(-9,5,18,3);
+ cx.fillStyle=col;cx.fillRect(-9,-12,18,22);cx.fillStyle='#fff5';cx.fillRect(-6,-10,5,14);cx.fillStyle='#d4a72c';cx.fillRect(-9,5,18,3);
  cx.fillStyle='#f1c9a0';cx.beginPath();cx.arc(0,-19,8,0,6.283);cx.fill();cx.fillStyle='#222';cx.fillRect(3,-20,2,2);
  cx.fillStyle=col;cx.beginPath();cx.arc(0,-21,9,3.14,6.283);cx.fill();cx.fillRect(-9,-21,18,3);cx.fillStyle='#d4a72c';cx.fillRect(-1,-31,2,6);
  if(p.shOk){cx.fillStyle=col;cx.strokeStyle='#d4a72c';cx.lineWidth=2;cx.beginPath();cx.moveTo(-17,-8);cx.lineTo(-7,-8);cx.lineTo(-7,4);cx.quadraticCurveTo(-12,10,-17,4);cx.closePath();cx.fill();cx.stroke()}
