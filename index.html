@@ -151,14 +151,23 @@ function codex(){go(`<div class="card"><h2>📖 말씀 도감</h2>${S.cleared.le
 // ===== 입력 =====
 const inp={x:0,y:0,s:0,g:0},keys={};
 const stageEl=$('#play'),jz=$('#joy'),jb=$('#jb'),jk=$('#jk');let jid=null,jo=null;
-jz.onpointerdown=e=>{const r=stageEl.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H;
- const t=G&&!G.pause&&!G.over?enemyAt(lx,ly):null;
- if(t||jid!==null||lx>W*.62){if(G&&!G.pause&&!G.over)tap(lx,ly,t);return}
- jid=e.pointerId;jz.setPointerCapture(jid);jo={x:e.clientX,y:e.clientY};
+// 이동: 처음 닿은 곳이 기준(떠 있는 조이스틱). 손가락이 반경을 넘으면 기준점이 따라와서 방향 전환이 바로 된다.
+// 짧게 톡 치면(이동 없이 0.3초 안에 뗌) 그 자리의 적을 공격하는 '터치'로 처리한다. 오른쪽 영역이나 두 번째 손가락 터치는 곧바로 공격.
+let jd=null;
+const stageLP=e=>{const r=stageEl.getBoundingClientRect();return{r,lx:(e.clientX-r.left)/r.width*W,ly:(e.clientY-r.top)/r.height*H}};
+const live=()=>G&&!G.pause&&!G.over;
+jz.onpointerdown=e=>{const{r,lx,ly}=stageLP(e);
+ if(jid!==null||lx>W*.62){if(live())tap(lx,ly,enemyAt(lx,ly));return}
+ jid=e.pointerId;jz.setPointerCapture(jid);jo={x:e.clientX,y:e.clientY};jd={x:e.clientX,y:e.clientY,t:performance.now(),lx,ly,moved:false};
  for(const el of[jb,jk]){el.style.display='block';el.style.left=e.clientX-r.left+'px';el.style.top=e.clientY-r.top+'px'}};
-jz.onpointermove=e=>{if(e.pointerId!==jid)return;const dx=e.clientX-jo.x,dy=e.clientY-jo.y,l=Math.hypot(dx,dy)||1,m=Math.min(l,44);
- inp.x=dx/l*m/44;inp.y=dy/l*m/44;const r=stageEl.getBoundingClientRect();jk.style.left=jo.x-r.left+dx/l*m+'px';jk.style.top=jo.y-r.top+dy/l*m+'px'};
-jz.onpointerup=jz.onpointercancel=e=>{if(e.pointerId!==jid)return;jid=null;inp.x=inp.y=0;jb.style.display=jk.style.display='none'};
+jz.onpointermove=e=>{if(e.pointerId!==jid)return;const r=stageEl.getBoundingClientRect(),R=Math.max(34,r.width*.11),dz=R*.12;
+ if(Math.hypot(e.clientX-jd.x,e.clientY-jd.y)>10)jd.moved=true;
+ let dx=e.clientX-jo.x,dy=e.clientY-jo.y,l=Math.hypot(dx,dy)||1;
+ if(l>R){jo.x+=dx/l*(l-R);jo.y+=dy/l*(l-R);dx=e.clientX-jo.x;dy=e.clientY-jo.y;l=R}
+ const m=l<dz?0:(l-dz)/(R-dz);inp.x=dx/l*m;inp.y=dy/l*m;
+ jb.style.left=jo.x-r.left+'px';jb.style.top=jo.y-r.top+'px';jk.style.left=e.clientX-r.left+'px';jk.style.top=e.clientY-r.top+'px'};
+jz.onpointerup=jz.onpointercancel=e=>{if(e.pointerId!==jid)return;jid=null;inp.x=inp.y=0;jb.style.display=jk.style.display='none';
+ if(jd&&e.type==='pointerup'&&!jd.moved&&performance.now()-jd.t<300&&live())tap(jd.lx,jd.ly,enemyAt(jd.lx,jd.ly));jd=null};
 $('#bC').onpointerdown=e=>{e.preventDefault();cast()};
 const hold=(id,k)=>{const el=$(id);el.onpointerdown=e=>{e.preventDefault();inp[k]=1;el.classList.add('on')};el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{inp[k]=0;el.classList.remove('on')}};
 hold('#bS','s');hold('#bG','g');
@@ -247,7 +256,8 @@ function step(dt){
  if(keys.s&&p.want<=0&&p.draw<=0)n?tap(n.x,n.y,n,1):tap(p.x+p.dir*200,p.y,null,1); // 키보드 S: 가장 가까운 적(없으면 앞쪽)
  const tg=p.tg&&(p.draw>0||p.want>0||p.wantS>0)?p.tg:null;
  if(tg){const tx=tg.e&&!tg.e.dead?tg.e.x:tg.x,ty=tg.e&&!tg.e.dead?tg.e.y:tg.y;p.aim=Math.atan2(ty-p.y,tx-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}
- else if(n){p.aim=Math.atan2(n.y-p.y,n.x-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}else{if(p.mv)p.dir=mx>=0?1:-1;p.aim=p.dir>0?0:Math.PI}
+ else if(p.mv){p.aim=Math.atan2(my,mx);if(Math.abs(mx)>.25)p.dir=mx>=0?1:-1}
+ else if(n){p.aim=Math.atan2(n.y-p.y,n.x-p.x);p.dir=Math.cos(p.aim)>=0?1:-1}else p.aim=p.dir>0?0:Math.PI
  const wS=keys.a||inp.s; // 칼: 버튼을 누르고 있거나 가까운 적을 터치
  if(p.hitT>0){p.hitT-=dt;if(p.hitT<=0)slashHit()}
  if(p.guardOn)p.draw=0;
