@@ -43,7 +43,7 @@ details.grp>summary::-webkit-details-marker{display:none}
 #joy{position:absolute;inset:0;z-index:1}
 #jb{position:absolute;z-index:1;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:2px solid #fff6;display:none;pointer-events:none}
 #jk{position:absolute;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff8;display:none;pointer-events:none}
-.ab{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;border:2px solid #fff5;background:#0008;color:#fff;font-size:22px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
+.ab{position:absolute;z-index:2;width:56px;height:56px;border-radius:50%;border:2px solid #fff4;background:#0005;color:#fff;font-size:22px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
 .ab small{font-size:10px;margin-top:1px;color:#fff}
 .ab.on,.ab:active{background:#fff4}
 #bS{right:10px;bottom:16px}#bG{right:10px;bottom:80px}#bC{right:10px;bottom:144px}
@@ -183,12 +183,12 @@ function codex(){go(`<div class="card"><h2>📖 말씀 도감</h2>${S.cleared.le
 const inp={x:0,y:0,s:0,g:0},keys={};
 const stageEl=$('#play'),jz=$('#joy'),jb=$('#jb'),jk=$('#jk');let jid=null,jo=null;
 // 이동: 처음 닿은 곳이 기준(떠 있는 조이스틱). 손가락이 반경을 넘으면 기준점이 따라와서 방향 전환이 바로 된다.
-// 짧게 톡 치면(이동 없이 0.3초 안에 뗌) 그 자리의 적을 공격하는 '터치'로 처리한다. 오른쪽 영역이나 두 번째 손가락 터치는 곧바로 공격.
+// 화면 어디서 시작해도 이동. 짧게 톡 치면(이동 없이 0.3초 안에 뗌) 그 자리의 적을 공격하는 '터치'로 처리한다. 두 번째 손가락 터치는 곧바로 공격.
 let jd=null;
 const stageLP=e=>{const r=stageEl.getBoundingClientRect();return{r,lx:(e.clientX-r.left)/r.width*W,ly:(e.clientY-r.top)/r.height*H}};
 const live=()=>G&&!G.pause&&!G.over;
 jz.onpointerdown=e=>{const{r,lx,ly}=stageLP(e);
- if(jid!==null||lx>W*.62){if(live())tap(lx,ly,enemyAt(lx,ly));return}
+ if(jid!==null){if(live())tap(lx,ly,enemyAt(lx,ly));return} // 이미 한 손가락으로 이동 중이면, 다른 손가락 터치는 바로 공격
  jid=e.pointerId;jz.setPointerCapture(jid);jo={x:e.clientX,y:e.clientY};jd={x:e.clientX,y:e.clientY,t:performance.now(),lx,ly,moved:false};
  for(const el of[jb,jk]){el.style.display='block';el.style.left=e.clientX-r.left+'px';el.style.top=e.clientY-r.top+'px'}};
 jz.onpointermove=e=>{if(e.pointerId!==jid)return;const r=stageEl.getBoundingClientRect(),R=Math.max(34,r.width*.11),dz=R*.12;
