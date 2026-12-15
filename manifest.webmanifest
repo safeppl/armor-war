@@ -1,0 +1,15 @@
+{
+  "name": "말씀 용사: 전신갑주",
+  "short_name": "말씀 용사",
+  "description": "성경 66권을 따라 어둠의 왕들을 무찌르는 액션 RPG",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
