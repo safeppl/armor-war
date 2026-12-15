@@ -329,7 +329,7 @@ function draw(){bg();const p=G.p;
  for(const f of G.fx){cx.globalAlpha=Math.min(1,f.l*2);txt(f.t,f.x,f.y,14,f.c);cx.globalAlpha=1}
  if(G.mark&&G.mark.t>0){const m=G.mark,e=m.e&&!m.e.dead?m.e:null,mx=e?e.x:m.x,my=e?e.y:m.y,r=(e?e.r:8)+8+(.4-m.t)*16;cx.globalAlpha=m.t/.4;cx.strokeStyle='#ff5a5a';cx.lineWidth=2.5;cx.beginPath();cx.arc(mx,my,r,0,6.283);
   for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]]){cx.moveTo(mx+a*(r-6),my+b*(r-6));cx.lineTo(mx+a*(r+6),my+b*(r+6))}cx.stroke();cx.globalAlpha=1}
- if(G.t<8)txt('👆 적을 터치하면 활을 쏩니다',W/2,H-135,13,'#fff');
+ if(G.t<8)txt('👆 적을 터치하면 활을 쏩니다',W/2,H-215,13,'#fff');
  // HUD
  cx.fillStyle='#0008';cx.fillRect(8,8,134,44);cx.fillStyle='#400';cx.fillRect(12,12,126,9);cx.fillStyle='#4ade80';cx.fillRect(12,12,126*Math.max(0,p.hp)/p.max,9);
  cx.fillStyle='#332';cx.fillRect(12,26,126,9);cx.fillStyle=p.ch>=100?'#ffd34d':'#b8962e';cx.fillRect(12,26,126*p.ch/100,9);
