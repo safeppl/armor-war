@@ -703,6 +703,8 @@ const Music={cfg:null,t:0,step:0,iv:null,boss:false,gain:null,
   if(gr>=2&&pos%2===1)mnote('sine',mtof(M(cd+[0,2,4,7][(pos>>1)%4])+24),t,spd*2,.025,.005,.2);
   if(bs&&pos===0)for(const d of[cd,cd+2,cd+4])mnote('sawtooth',mtof(M(d)+12),t,spd*5,.06,.02,.3,[500,2400])}};
 document.addEventListener('visibilitychange',()=>{try{if(AC)document.hidden?AC.suspend():AC.resume()}catch(e){}});
+// 중간에 멈춘(suspended/interrupted) 오디오를 터치할 때마다 다시 깨운다
+addEventListener('pointerdown',()=>{try{if(SND&&AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}},true);
 
 // ===== 결과: 승리 → 말씀 문제 → 아이템 고르기 =====
 let P=null;
