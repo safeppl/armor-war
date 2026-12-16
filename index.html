@@ -186,7 +186,7 @@ function stageOf(i,r){const b=BOOKS[i],g=GROUPS[b.g];
  const s={i,id:'b'+i,book:b.n,g:b.g,era:g.era,th:THEMES[g.th],ba:b.ba,boss:{n:b.bn,hp:90+i*6},target:8+Math.floor(i/8),mn:g.mn,col:g.col,
   intro:`${b.m} 이 책을 가로막는 어둠의 왕 「${b.bn}」을 무찌르세요.`,taunts:TAUNTS[b.ba],
   verses:[{r:b.vr,t:b.vt,j:b.j},{r:b.n+' — 이 책의 핵심',t:b.m,j:b.j},{r:b.vr,t:b.vt,j:'한 번 더 마음에 새겨 보세요.'}],win:b.j};
-  if(i===0){const k=r==null?3:r,R=REG[k];s.reg=k;s.regn=R.n;s.ba=R.ba;s.boss.n=R.bn;s.target=R.target;s.boss.hp=R.hp;s.intro=R.intro;s.taunts=TAUNTS[R.ba];s.f=R.f;s.d=R.d;s.cs=R.cs;s.sh=R.sh}
+  if(i===0){const k=r==null?3:r,R=REG[k];s.reg=k;s.regn=R.n;s.ba=R.ba;s.boss.n=R.bn;s.target=R.target;s.boss.hp=R.hp;s.intro=R.intro;s.taunts=TAUNTS[R.ba];s.giant=k>=2;s.f=R.f;s.d=R.d;s.cs=R.cs;s.sh=R.sh}
   return s}
 
 // ===== 카드 화면 =====
@@ -222,7 +222,7 @@ function map(){const next=BOOKS.findIndex((b,i)=>!S.cleared.includes(i)),done=S.
  go(hd()+`<div class="card c"><b>${done}/66권 정복</b><div class="bar"><i style="width:${done/66*100}%"></i></div></div><div class="row"><button class="btn" onclick="armorScreen(false)">🎒 장비·조작</button><button class="btn" onclick="codex()">📖 말씀 도감</button></div><div class="row"><button class="btn" onclick="codeScreen()">💾 진행 코드</button><button class="btn" onclick="titleScreen()">👤 다른 용사</button></div><div class="row"><button class="btn" onclick="invScreen()">🎒 아이템함</button><button class="btn" onclick="heroScreen('change')">🪽 전사 바꾸기</button></div>`+h)}
 function intro(i,r){if(i===0&&r===undefined)return genMap();const s=stageOf(i,r),b=BOOKS[i],rr=r===undefined?'':','+r;go(hd()+`<div class="card"><div class="c big" id="bi">${BOSS[s.ba].e}</div><img class="hero" src="img/${BOSS[s.ba].art}.png" alt="" style="width:200px" onload="document.getElementById('bi').style.display='none'" onerror="this.remove()"><h2 class="c">${b.n}${s.regn?' · '+s.regn:''}</h2><div class="c"><small>${GROUPS[b.g].n} · 악마 왕 「${s.boss.n}」</small></div><p class="intro">${esc(s.intro)}</p><div class="verse"><small>이 책의 핵심 말씀</small><br>"${esc(b.vt)}"<br><small>${b.vr}</small></div><button class="btn gold" onclick="play(${i}${rr})">전투 시작</button><button class="btn" onclick="goLand()" style="text-align:center">📱 가로 화면으로 플레이</button><div id="lm" class="mut" style="font-size:13px"></div><button class="btn" onclick="${i===0?'genMap()':'map()'}">돌아가기</button></div>`)}
 function heroScreen(mode){go(`<div class="card"><h2>🪽 ${mode==='new'?'어떤 전사로 시작할까요?':'전사를 고르세요'}</h2><p class="mut">${mode==='new'?'다섯 전사는 특기와 시작 장비가 다릅니다. 고른 뒤 내 용사 이름을 정합니다.':'다섯 전사는 특기와 시작 장비가 다릅니다. 언제든 바꿀 수 있고, 얻은 장비는 그대로 유지됩니다.'}</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},'${mode}')"><span class="e">${h.e}</span><span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}${mode==='new'?'<button class="btn" onclick="titleScreen()">← 처음으로</button>':''}</div>`)}
-function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);S.hero=i;if(!S.cleared.length&&S.xp===0){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
+function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);S.hero=i;if(!S.cleared.length){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
 // 창세기: 에덴동산에서 방주 터까지 지역을 골라 싸운다
 function genMap(){const rg=S.rg,done=S.cleared.includes(0),op=r=>r<2||(r===2?rg.includes(1):rg.includes(2))||done,cl=r=>r===0?false:r===3?done:rg.includes(r)||done;
  go(hd()+`<div class="card c"><h2>🗺️ 창세기 — 에덴에서 방주까지</h2><div class="big" style="font-size:30px">${REG.map(R=>R.e).join(' → ')}</div><p class="mut">카인의 후손들의 공격을 막아 노아의 방주를 지키세요. 방주 터를 지켜 내면 아브라함 → 이삭 → 야곱의 계보가 이어집니다.</p></div>`+REG.map((R,r)=>`<button class="btn stage ${op(r)?'':'lock'}" ${op(r)?`onclick="intro(0,${r})"`:'disabled'}><span class="e">${op(r)?R.e:'🔒'}</span><span style="flex:1;text-align:left"><b>${R.n}</b>${r===0?' <small class="mut">(맛보기)</small>':''}<br><small class="mut">${esc(R.intro)}</small></span>${cl(r)?'<span class="ok">✔</span>':''}</button>`).join('')+`<button class="btn" onclick="map()">돌아가기</button>`)}
@@ -325,7 +325,7 @@ function addEnemy(kind,x,y){const m=G.st.mn,D={minion:{e:m[0],r:12,hp:6,sp:52,xp
  const e={...D,kind,x,y,hp:Math.round(D.hp*sc.hp),dm:D.dm*sc.dm,sp:D.sp*sc.sp,xp:Math.round(D.xp*(1+.02*G.i)),max:Math.round(D.hp*sc.hp),cd:1+Math.random()*2,born:.35};G.en.push(e);return e}
 function edge(){const s=Math.random()*4|0;return s<1?[Math.random()*W,-10]:s<2?[Math.random()*W,H+10]:s<3?[-10,Math.random()*H]:[W+10,Math.random()*H]}
 function spawnOne(){const[x,y]=edge(),r=Math.random();addEnemy(r<.6?'minion':r<.85?'archer':'brute',clamp(x,0,W),clamp(y,0,H));ringfx(clamp(x,10,W-10),clamp(y,10,H-10),22,G.st.th.ac)}
-function spawnBoss(){const st=G.st,e={e:BOSS[st.ba].e,r:36,hp:Math.round(st.boss.hp),max:Math.round(st.boss.hp),sp:30*G.sc.sp,xp:100+3*G.i,dm:16*G.sc.dm,boss:1,kind:'boss',x:W/2,y:land?128:100,cd:2.2,shield:st.reg!==0,v:st.reg===undefined?0:3-st.sh,stun:0,atk:null,last:'',born:0};G.en.push(e);G.boss=e;if(st.cs)G.p.ch=Math.max(G.p.ch,st.cs);G.shake=10;SFX.bossIn(e.x);Music.setBoss(true);ringfx(e.x,e.y,120,'#ff5a3a');fxT(W/2,150,'⚠️ '+st.boss.n+' 등장!','#ff6',18)}
+function spawnBoss(){const st=G.st,e={e:BOSS[st.ba].e,r:st.giant?44:36,hp:Math.round(st.boss.hp),max:Math.round(st.boss.hp),sp:30*G.sc.sp,xp:100+3*G.i,dm:16*G.sc.dm,boss:1,kind:'boss',x:W/2,y:land?128:100,cd:2.2,shield:st.reg!==0,v:st.reg===undefined?0:3-st.sh,stun:0,atk:null,last:'',born:0};G.en.push(e);G.boss=e;if(st.cs)G.p.ch=Math.max(G.p.ch,st.cs);G.shake=10;SFX.bossIn(e.x);Music.setBoss(true);ringfx(e.x,e.y,120,'#ff5a3a');fxT(W/2,150,'⚠️ '+st.boss.n+' 등장!','#ff6',18)}
 function fxT(x,y,t,c,sz){G.fx.push({x,y,t,c:c||'#fff',l:.9,sz:sz||14})}
 function spark(x,y,n,col,sp,life){for(let k=0;k<n;k++){const a=Math.random()*6.283,v=sp*(.3+Math.random()*.7);G.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:life*(.6+Math.random()*.6),m:life,c:col,s:1.5+Math.random()*2})}}
 function ringfx(x,y,r,c){G.ri.push({x,y,r,c,l:.5,m:.5})}
@@ -613,12 +613,30 @@ const KIT={serpent:{aura:'#3ddc84',orb:'✨'},dragon:{aura:'#ff4a1c',orb:'🔥',
  spirit:{aura:'#7a5cff',orb:'👁️'},wolf:{aura:'#ffd34d',orb:'💨'},undead:{aura:'#4aff9a',orb:'👻',crown:'👑'},locust:{aura:'#ffb000',orb:'🦟',wing:'🦇'},
  golden_idol:{aura:'#ffd34d',orb:'✨',crown:'👑'},leviathan:{aura:'#2ad4d4',orb:'💧'},tempter:{aura:'#b36bff',orb:'✨',crown:'👑'}};
 function tinted(a,col){if(!a.tint[col]){const c=document.createElement('canvas');c.width=a.im.naturalWidth;c.height=a.im.naturalHeight;const x=c.getContext('2d');x.drawImage(a.im,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=.28;x.fillStyle=col;x.fillRect(0,0,c.width,c.height);a.tint[col]=c}return a.tint[col]}
+// 카인의 후손: 사람 모양 거인. 라멕(투구·장검)과 두발가인(대장장이·망치)
+function drawGiant(e,cy,wind){const d=G.p.x>=e.x?1:-1,t=G.t,lam=G.st.reg===2,g=2.3*wind,w=Math.sin(t*3),at=e.atk,up=at?Math.min(1,at.t/at.dur):0,
+ skin=lam?'#d9a47a':'#9a6a48',cloth=lam?'#7a1f1f':'#5a3a22',trim=lam?'#c9ccd4':'#e0a030',hair=lam?'#2a1a10':'#1e130c';
+ cx.save();cx.translate(e.x,cy+6);cx.scale(d*g,g);
+ cx.fillStyle='#2b2118';cx.fillRect(-9,8,7,13+w*1.5);cx.fillRect(2,8,7,13-w*1.5);cx.fillStyle='#14100c';cx.fillRect(-10,19+w*1.5,9,3);cx.fillRect(1,19-w*1.5,9,3);
+ cx.fillStyle=cloth;cx.fillRect(-12,-14,24,24);cx.fillStyle='#0004';cx.fillRect(-12,4,24,3);
+ if(lam){cx.fillStyle='#8a90a0';cx.fillRect(-9,-12,18,12);cx.fillStyle='#b8bfce';cx.fillRect(-9,-12,18,3)}else{cx.fillStyle='#3a2616';cx.fillRect(-8,-4,16,15);cx.fillStyle='#e0a030';cx.fillRect(-2,-1,4,4)}
+ for(const x of[-13,13]){cx.fillStyle=trim;cx.beginPath();cx.arc(x,-12,6.5,0,6.283);cx.fill()}
+ cx.fillStyle=skin;cx.beginPath();cx.arc(0,-22,9,0,6.283);cx.fill();
+ cx.fillStyle=hair;cx.beginPath();cx.moveTo(-8.5,-21);cx.quadraticCurveTo(0,-5,8.5,-21);cx.quadraticCurveTo(0,-14,-8.5,-21);cx.fill();
+ cx.fillStyle=e.shield?'#7cf':'#ff3b2f';cx.fillRect(-4,-25,3,2.5);cx.fillRect(1.5,-25,3,2.5);
+ if(lam){cx.fillStyle='#9aa2b4';cx.beginPath();cx.arc(0,-24,9.8,Math.PI,6.283);cx.fill();cx.fillRect(-9.8,-24,19.6,2.5);cx.fillStyle='#e8e0c8';for(const sd of[-1,1]){cx.beginPath();cx.moveTo(sd*8,-28);cx.lineTo(sd*15,-40);cx.lineTo(sd*4,-32);cx.fill()}}
+ else{cx.fillStyle='#c0392b';cx.fillRect(-9.5,-28,19,3);cx.fillStyle='#0003';cx.beginPath();cx.arc(-4,-17,1.6,0,6.283);cx.arc(5,-19,1.3,0,6.283);cx.fill()}
+ cx.save();cx.translate(11,-10);cx.rotate(.5-2.3*up+(at?0:Math.sin(t*2)*.05));cx.fillStyle=skin;cx.fillRect(0,-3.5,16,7);
+ if(lam){cx.fillStyle='#6a3f1c';cx.fillRect(14,-2,8,4);cx.fillStyle='#d4a72c';cx.fillRect(21,-6,3,12);cx.fillStyle='#d5dcec';cx.beginPath();cx.moveTo(24,-3);cx.lineTo(58,-2);cx.lineTo(64,0);cx.lineTo(58,2);cx.lineTo(24,3);cx.fill()}
+ else{cx.fillStyle='#6a3f1c';cx.fillRect(14,-2,30,4);cx.fillStyle='#8d8f94';cx.fillRect(40,-12,18,24);cx.strokeStyle='#55575c';cx.lineWidth=1.5;cx.strokeRect(40,-12,18,24);cx.fillStyle='#ff9a3a66';cx.fillRect(41,-11,4,22)}
+ cx.restore();cx.restore()}
 function drawBoss(e){const k=KIT[G.st.ba],ba=BOSS[G.st.ba],t=G.t,a=art(ba.art),fl=Math.sin(t*1.7)*5,br=1+Math.sin(t*2.3)*.035,at=e.atk,wind=at&&at.type!=='charge'?1+Math.min(1,at.t/at.dur)*.14:1,rage=.5+e.v*.25,sz=e.r*2.9*br*wind,cy=e.y+fl;
  blob(cx,e.x,e.y+e.r*1.05,e.r*1.5,e.r*.42,'#0007');
  cx.save();cx.globalCompositeOperation='lighter';const pulse=.7+.3*Math.sin(t*3);glow(cx,e.x,cy,e.r*3.1*pulse,k.aura);cx.restore();
- if(!(a.ok&&a.im.naturalWidth)&&k.wing){const fw=Math.cos(t*6)*.3+.8;for(const sd of[-1,1]){cx.save();cx.translate(e.x+sd*sz*.55,cy-sz*.05);cx.scale(sd*fw,1);txt(k.wing,0,0,sz*.95);cx.restore()}}
+ if(!G.st.giant&&!(a.ok&&a.im.naturalWidth)&&k.wing){const fw=Math.cos(t*6)*.3+.8;for(const sd of[-1,1]){cx.save();cx.translate(e.x+sd*sz*.55,cy-sz*.05);cx.scale(sd*fw,1);txt(k.wing,0,0,sz*.95);cx.restore()}}
  if(e.fl>0)cx.globalAlpha=.55;
- if(a.ok&&a.im.naturalWidth){const im=tinted(a,G.st.col),w=e.r*4.6*br*wind;cx.drawImage(im,e.x-w/2,cy-w/2,w,w)}
+ if(G.st.giant)drawGiant(e,cy,wind);
+ else if(a.ok&&a.im.naturalWidth){const im=tinted(a,G.st.col),w=e.r*4.6*br*wind;cx.drawImage(im,e.x-w/2,cy-w/2,w,w)}
  else{cx.save();cx.translate(e.x,cy);cx.rotate(Math.sin(t*1.3)*.04);txt(ba.e,0,0,sz*1.25);cx.restore();if(k.crown){txt(k.crown,e.x,cy-sz*.78+Math.sin(t*2)*2,sz*.5)}}
  cx.globalAlpha=1;
  if(e.fl>0){cx.save();cx.globalCompositeOperation='lighter';glow(cx,e.x,cy,e.r*1.6,'#ffffff');cx.restore()}
@@ -676,9 +694,17 @@ function loadSamples(){if(loadSamples.done||!AC)return;loadSamples.done=true;for
 function smp(names,vol,rate,send){const arr=[].concat(names).filter(n=>SMP[n]);if(!arr.length)return false;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SMP[arr[Math.random()*arr.length|0]];s.playbackRate.value=rate*(.94+Math.random()*.12);g.gain.value=vol;s.connect(g);outTo(g,send);s.start();return true}
 function ensureAudio(){if(!SND)return;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();const c=chain(AC);MG=c.MG;RS=c.RS;NB=c.NB;loadSamples()}if(AC.state==='suspended')AC.resume()}catch(e){}}
 addEventListener('pointerdown',ensureAudio);addEventListener('keydown',ensureAudio);
+// 오디오가 멈추면(알림·전화·화면 잠금·앱 전환 등) 1초마다 다시 깨우고, 시계가 멈춘 채 '실행 중'이면 새로 만든다. 문제가 있는 동안 🔊 단추가 ⚠️로 바뀐다.
+let audioLast=-1,audioStall=0;
+const setBM=ok=>{const b=$('#bM');if(b)b.textContent=SND?(ok?'🔊':'⚠️'):'🔇'};
+function rebuildAudio(){try{AC&&AC.close()}catch(e){}AC=null;MG=RS=NB=null;ensureAudio();if(G&&!G.over)Music.start(G.i)}
+setInterval(()=>{try{if(!SND||!G||G.over||document.hidden)return;if(!AC){ensureAudio();setBM(false);return}
+ if(AC.state!=='running'){AC.resume().catch(()=>{});setBM(false);return}
+ audioStall=AC.currentTime===audioLast?audioStall+1:0;audioLast=AC.currentTime;
+ if(audioStall>=2){audioStall=0;rebuildAudio();setBM(false)}else setBM(true)}catch(e){}},1000);
 function toggleSnd(){SND=!SND;lsSet('armorWar3:snd',SND?'1':'0');if(SND){ensureAudio();if(G&&!G.over)Music.start(G.i)}else Music.stop(true);$('#bM').textContent=SND?'🔊':'🔇'}
 const lastS={};
-function gate(k,gap){if(!SND||!AC||AC.state!=='running'||!NB)return false;const t=AC.currentTime;if(lastS[k]!==undefined&&t-lastS[k]<gap)return false;lastS[k]=t;return true}
+function gate(k,gap){if(SND&&AC&&AC.state!=='running')AC.resume().catch(()=>{});if(!SND||!AC||AC.state!=='running'||!NB)return false;const t=AC.currentTime;if(lastS[k]!==undefined&&t-lastS[k]<gap)return false;lastS[k]=t;return true}
 // 소리가 난 위치(화면의 x)에 따라 좌우로 퍼진다. send는 잔향 양.
 function outTo(node,send){let n=node;if(panX!=null&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-.85,Math.min(.85,(panX/W)*2-1));node.connect(p);n=p}n.connect(MG);if(send){const sg=AC.createGain();sg.gain.value=send;n.connect(sg);sg.connect(RS)}}
 function tone(type,f0,f1,dur,vol,delay,det,send){const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);if(det)o.detune.value=det;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);outTo(g,send);o.start(t);o.stop(t+dur+.05)}
@@ -793,7 +819,7 @@ const Music={cfg:null,t:0,step:0,iv:null,boss:false,gain:null,
   if(bs&&pos===0)for(const d of[cd,cd+2,cd+4])mnote('sawtooth',mtof(M(d)+12),t,spd*5,.06,.02,.3,[500,2400])}};
 document.addEventListener('visibilitychange',()=>{try{if(AC)document.hidden?AC.suspend():AC.resume()}catch(e){}});
 // 중간에 멈춘(suspended/interrupted) 오디오를 터치할 때마다 다시 깨운다
-addEventListener('pointerdown',()=>{try{if(SND&&AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}},true);
+addEventListener('pointerdown',()=>{try{if(SND&&G&&!G.over&&!AC)ensureAudio();else if(SND&&AC&&AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}},true);
 
 // ===== 결과: 승리 → 말씀 문제 → 아이템 고르기 =====
 let P=null;
