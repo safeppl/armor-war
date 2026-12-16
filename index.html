@@ -73,7 +73,7 @@ body.land #cv{height:100%;border-radius:0}
 <div id="play">
   <canvas id="cv"></canvas>
   <div id="joy"></div><div id="jb"></div><div id="jk"></div>
-  <div class="ab" id="bS">⚔️<small>칼</small></div><div class="ab" id="bG">🛡️<small>방어</small></div><div class="ab" id="bC">📖<small>선포</small></div><div class="ab" id="bM">🔊</div>
+  <div class="ab" id="bS"><b style="font-size:24px;line-height:1">A</b><small>공격</small></div><div class="ab" id="bG"><b style="font-size:24px;line-height:1">D</b><small>방어</small></div><div class="ab" id="bC">📖<small>선포</small></div><div class="ab" id="bM">🔊</div>
   <div id="verse"><div></div></div>
 </div>
 <script src="books.js"></script>
@@ -127,7 +127,7 @@ const heroOf=()=>HEROES[S.hero]||{};
 
 // ===== 상태·성장 =====
 // 진행은 이름별로 따로 저장한다(같은 기기에서 다른 이름 = 새 용사, 같은 이름 = 이어하기).
-const DEF=()=>({name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',shield:'wood_s'},rel:{}});
+const DEF=()=>({name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:['iron','wood','wood_s'],rel:{}});
 const normName=n=>String(n||'').normalize('NFC').trim().replace(/\s+/g,' ').slice(0,10);
 const PK=n=>'armorWar3:p:'+n.toLowerCase();
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -139,6 +139,8 @@ function sanitize(o){const d=DEF();if(!o||typeof o!=='object')return d;
  d.seen=!!o.seen;d.hero=Number.isInteger(+o.hero)&&+o.hero>=0&&+o.hero<HEROES.length?+o.hero:-1;
   d.rg=[...new Set((Array.isArray(o.rg)?o.rg:[]).map(Number).filter(r=>r===1||r===2))];
  if(o.eq&&typeof o.eq==='object')for(const sl of['sword','bow','shield']){const id=o.eq[sl];if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot===sl)d.eq[sl]=id}
+ d.inv=[];if(Array.isArray(o.inv))for(const id of o.inv)if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot!=='relic'&&!d.inv.includes(id))d.inv.push(id);
+ for(const sl of['sword','bow','shield'])if(!d.inv.includes(d.eq[sl]))d.inv.push(d.eq[sl]); // 쓰던 장비는 항상 아이템함에 있다
  if(o.rel&&typeof o.rel==='object')for(const id of Object.keys(ITEMS))if(ITEMS[id].slot==='relic'){const n=Math.floor(+o.rel[id])||0;if(n>0)d.rel[id]=Math.min(3,n)}
  return d}
 const names=()=>{try{const a=JSON.parse(lsGet('armorWar3:names')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch(e){return[]}};
@@ -190,11 +192,16 @@ function stageOf(i,r){const b=BOOKS[i],g=GROUPS[b.g];
 // ===== 카드 화면 =====
 const go=h=>{document.documentElement.classList.remove('inplay');$('#play').style.display='none';$('#app').style.display='block';$('#app').innerHTML=h;window.scrollTo(0,0)};
 function hd(){const[g,c]=grade(),l=lvl(S.xp);return `<div class="card hd"><div class="avatar ${c}">${heroOf().e||'🛡️'}</div><div style="flex:1"><b>${esc(S.name)} · Lv${l.L}</b> <span class="mut">${rank()}</span><div class="bar"><i style="width:${l.cur/l.need*100}%"></i></div><small>갑주 등급 ${g} · 다음 레벨까지 ${l.need-l.cur}XP</small><br><small>${gearLine()} ${relLine()}</small></div></div>`}
-function titleScreen(){const last=lsGet('armorWar3:last')||S.name||'',ns=names();
- go(`<div class="card c"><img class="hero" src="img/hero.png" alt="" onerror="this.remove()"><div class="big">🛡️⚔️🏹</div><h1>말씀 용사</h1><p class="sub">성경 66권을 따라 어둠의 왕들을 무찌르는 액션 RPG<br>창세기에서 계시록까지, 모든 길은 예수님께 이어집니다</p><input id="nm" maxlength="10" placeholder="용사 이름" value="${esc(last)}" oninput="nameHint()"><div id="nh" class="mut" style="min-height:24px"></div>${ns.length?`<div class="mut"><small>이 기기의 용사</small></div><div>${ns.map((n,i)=>`<button class="btn" style="display:inline-block;width:auto;min-height:40px;margin:3px;padding:8px 14px" onclick="pickName(${i})">${esc(n)}</button>`).join('')}</div>`:''}<button class="btn gold" onclick="start()">출정하기</button><p class="mut"><small>같은 이름으로 접속하면 이어서 합니다. 이름마다 진행이 따로 저장됩니다.</small></p>${/KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)?'<div class="why" style="text-align:left">⚠️ 앱 안의 브라우저에서는 주소창이 화면을 가려요. 오른쪽 아래 ⋯(또는 공유) → <b>다른 브라우저로 열기</b>로 사파리·크롬에서 열어 주세요.</div>':''}${isApp()?'':'<button class="btn" onclick="installApp()" style="text-align:center">📲 앱으로 설치하기 (주소창 없이 전체 화면)</button><div id="im" class="mut" style="font-size:13px"></div>'}</div>`);nameHint()}
-function nameHint(){const n=normName($('#nm').value),p=n&&loadProfile(n);$('#nh').innerHTML=!n?'':p?`✅ 「${esc(n)}」 용사의 여정을 이어갑니다 · Lv${lvl(p.xp).L} · ${p.cleared.length}/${BOOKS.length}권`:`🆕 새 용사 「${esc(n)}」(으)로 시작합니다`}
-function pickName(i){$('#nm').value=names()[i];nameHint()}
-function start(){const n=normName($('#nm').value)||'용사',p=loadProfile(n);S=p||DEF();S.name=n;save();S.hero<0?heroScreen(1):S.seen?map():armorScreen(true)}
+function titleScreen(){const ns=names();
+ go(`<div class="card c"><img class="hero" src="img/hero.png" alt="" onerror="this.remove()"><div class="big">🛡️⚔️🏹</div><h1>말씀 용사</h1><p class="sub">성경 66권을 따라 어둠의 왕들을 무찌르는 액션 RPG<br>창세기에서 계시록까지, 모든 길은 예수님께 이어집니다</p>${ns.length?`<div class="mut" style="text-align:left"><small>이 기기의 용사 (누르면 이어하기)</small></div>${ns.map((n,i)=>{const p=loadProfile(n),h=p&&HEROES[p.hero];return `<div class="row" style="align-items:stretch"><button class="btn stage" style="flex:1;margin:4px 0" onclick="enterHero(${i})"><span class="e">${h?h.e:'🛡️'}</span><span style="flex:1;text-align:left"><b>${esc(n)}</b>${h?' · '+h.n:''}<br><small class="mut">${p?`Lv${lvl(p.xp).L} · ${p.cleared.length}/${BOOKS.length}권`:'읽을 수 없는 저장'}</small></span></button><button class="btn" style="width:56px;flex:none;margin:4px 0" onclick="delHero(${i})" aria-label="삭제">🗑️</button></div>`}).join('')}`:''}<button class="btn gold" onclick="newHero()">➕ 새 용사 만들기</button>${/KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)?'<div class="why" style="text-align:left">⚠️ 앱 안의 브라우저에서는 주소창이 화면을 가려요. 오른쪽 아래 ⋯(또는 공유) → <b>다른 브라우저로 열기</b>로 사파리·크롬에서 열어 주세요.</div>':''}${isApp()?'':'<button class="btn" onclick="installApp()" style="text-align:center">📲 앱으로 설치하기 (주소창 없이 전체 화면)</button><div id="im" class="mut" style="font-size:13px"></div>'}</div>`)}
+function enterHero(i){const n=names()[i],p=n&&loadProfile(n);if(!p)return titleScreen();S=p;save();S.hero<0?heroScreen('first'):S.seen?map():armorScreen(true)}
+function newHero(){heroScreen('new')}
+function nameScreen(i){const h=HEROES[i];if(!h)return newHero();go(`<div class="card c"><div class="big">${h.e}</div><h2 style="color:${h.col}">${h.n} · ${h.t}</h2><p class="mut">${h.d}</p><input id="nm" maxlength="10" placeholder="내 용사 이름" oninput="nameHint()"><div id="nh" class="mut" style="min-height:24px"></div><button class="btn gold" onclick="start(${i})">출정하기</button><button class="btn" onclick="newHero()">← 전사 다시 고르기</button></div>`)}
+function nameHint(){const n=normName($('#nm').value);$('#nh').innerHTML=!n?'':loadProfile(n)?`⚠️ 이미 있는 이름입니다. 다른 이름을 입력하세요`:`🆕 새 용사 「${esc(n)}」(으)로 시작합니다`}
+function start(i){const n=normName($('#nm').value);if(!n){$('#nh').innerHTML='이름을 입력하세요';return}if(loadProfile(n))return nameHint();
+ const t=HEROES[i].st;S=DEF();S.name=n;S.hero=i;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice();save();armorScreen(true)}
+function delHero(i){const n=names()[i];if(!n||!confirm(`「${n}」 용사를 삭제할까요?\n진행이 모두 사라지고 되돌릴 수 없습니다.`))return;
+ try{localStorage.removeItem(PK(n))}catch(e){}lsSet('armorWar3:names',JSON.stringify(names().filter(x=>x!==n)));if(S.name===n)S=DEF();titleScreen()}
 // ----- 진행 코드: 다른 기기로 옮기기 -----
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let t='';b.forEach(c=>t+=String.fromCharCode(c));return btoa(t)};
 const dec=c=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(c).replace(/\s+/g,'')),ch=>ch.charCodeAt(0))));
@@ -206,16 +213,16 @@ function importCode(){const v=$('#ci').value;let o;try{o=sanitize(dec(v))}catch(
  if(!o.name)return codeScreen('코드에 이름이 없습니다.',v);
  const ex=loadProfile(o.name);if(ex&&pendCode!==v){pendCode=v;return codeScreen(`이 기기에 「${esc(o.name)}」 진행(Lv${lvl(ex.xp).L}, ${ex.cleared.length}권)이 있습니다. 코드의 진행(Lv${lvl(o.xp).L}, ${o.cleared.length}권)으로 바꾸려면 한 번 더 눌러 주세요.`,v)}
  S=o;save();pendCode=null;map()}
-function armorScreen(first){go(`<div class="card"><h2>🛡️ 전신갑주 (에베소서 6:10-17)</h2><p class="mut">용사는 처음부터 여섯 가지를 모두 입고 있습니다.</p>${ARMOR.map(a=>`<small>${a.e} ${a.n} (${a.v})</small>`).join(' · ')}<div class="jesus"><b>🎮 조작</b><br>왼쪽 화면을 <b>끌면 이동</b>합니다.<br>👆 <b>적을 터치</b>: <b>가까운 적은 칼로 베고, 먼 적은 활로 쏩니다.</b> 빈 곳을 터치하면 그쪽으로 쏩니다. ⚔️ 버튼은 주변을 한꺼번에 벨 때 씁니다.<br>🛡️ <b>방어</b>: 누르는 동안 막습니다. <b>누른 직후 0.25초 안에 맞으면 튕겨내기</b>. 막을 때마다 방어 게이지가 깎이고 회복은 느립니다.<br>📖 <b>선포</b>: 처치한 악령의 점수로 천천히 찹니다(졸개 2.5%·궁수 3%·거구 5.5%). 100%가 되면 눌러서 말씀을 선포합니다. 보스의 <b>거짓 방어막</b>은 말씀 선포로만 깨지고, 방어막이 있는 동안은 1.4배로 찹니다. 선포로 쓰러뜨린 악령은 충전되지 않습니다.<br>⚠️ 보스의 <b>붉은 경고 표시</b>를 보고 피하세요.<br><small>키보드: 방향키 이동 · A 칼 · S 활 · F 방어(누르고 있기) · D 선포</small></div><div class="verse"><b>🎒 내 장비</b><br>${gearLine()}<br>${relLine()||'<small>아직 유물이 없습니다. 책을 깨고 말씀 문제를 풀면 아이템을 고를 수 있습니다.</small>'}</div><button class="btn gold" onclick="${first?'S.seen=true;save();':''}map()">${first?'갑주를 입고 출정!':'돌아가기'}</button></div>`)}
+function armorScreen(first){go(`<div class="card"><h2>🛡️ 전신갑주 (에베소서 6:10-17)</h2><p class="mut">용사는 처음부터 여섯 가지를 모두 입고 있습니다.</p>${ARMOR.map(a=>`<small>${a.e} ${a.n} (${a.v})</small>`).join(' · ')}<div class="jesus"><b>🎮 조작</b><br>왼쪽 화면을 <b>끌면 이동</b>합니다.<br>👆 <b>적을 터치</b>: <b>가까운 적은 칼로 베고, 먼 적은 활로 쏩니다.</b> 빈 곳을 터치하면 그쪽으로 쏩니다. <b>A 버튼</b>은 주변을 한꺼번에 공격할 때 씁니다.<br>🛡️ <b>D 버튼(방어)</b>: 누르는 동안 막습니다. <b>누른 직후 0.25초 안에 맞으면 튕겨내기</b>. 막을 때마다 방어 게이지가 깎이고 회복은 느립니다.<br>📖 <b>선포</b>: 처치한 악령의 점수로 아주 천천히 찹니다(졸개 1.8%·궁수 2.1%·거구 3.9%). 100%가 되면 눌러서 말씀을 선포하면 <b>체력이 완전히 회복</b>되고 적이 쓸려 나갑니다. 보스의 <b>거짓 방어막</b>은 말씀 선포로만 깨지고, 방어막이 있는 동안은 1.4배로 찹니다. 선포로 쓰러뜨린 악령은 충전되지 않습니다.<br>⚠️ 보스의 <b>붉은 경고 표시</b>를 보고 피하세요.<br><small>키보드: 방향키 이동 · A 공격 · S 활 · D 방어(누르고 있기) · F 선포</small></div><div class="verse"><b>🎒 내 장비</b><br>${gearLine()}<br>${relLine()||'<small>아직 유물이 없습니다. 책을 깨고 말씀 문제를 풀면 아이템을 고를 수 있습니다.</small>'}</div><button class="btn gold" onclick="${first?'S.seen=true;save();':''}map()">${first?'갑주를 입고 출정!':'돌아가기'}</button></div>`)}
 function map(){const next=BOOKS.findIndex((b,i)=>!S.cleared.includes(i)),done=S.cleared.length;let era='',h='';
  GROUPS.forEach((g,gi)=>{const idx=BOOKS.map((b,i)=>b.g===gi?i:-1).filter(i=>i>=0),cl=idx.filter(i=>S.cleared.includes(i)).length,cur=idx.includes(next)||(next<0&&gi===9);
   if(g.era!==era){h+=`<div class="era">━ ${g.era} ━</div>`;era=g.era}
   h+=`<details class="grp" ${cur?'open':''}><summary><span>${g.n}</span><span class="mut">${cl}/${idx.length}</span></summary>`+idx.map(i=>{const dn=S.cleared.includes(i),open=dn||i===next||next<0,bk=BOOKS[i];
    return `<button class="btn stage ${open?'':'lock'}" ${open?`onclick="intro(${i})"`:'disabled'}><span class="e">${open?BOSS[bk.ba].e:'🔒'}</span><span style="flex:1"><b>${bk.n}</b><br><small>${bk.bn}</small></span><span>${dn?'✅':''}</span></button>`}).join('')+`</details>`});
- go(hd()+`<div class="card c"><b>${done}/66권 정복</b><div class="bar"><i style="width:${done/66*100}%"></i></div></div><div class="row"><button class="btn" onclick="armorScreen(false)">🎒 장비·조작</button><button class="btn" onclick="codex()">📖 말씀 도감</button></div><div class="row"><button class="btn" onclick="codeScreen()">💾 진행 코드</button><button class="btn" onclick="titleScreen()">👤 다른 용사</button></div><div class="row"><button class="btn" onclick="heroScreen(false)">🪽 전사 바꾸기</button></div>`+h)}
+ go(hd()+`<div class="card c"><b>${done}/66권 정복</b><div class="bar"><i style="width:${done/66*100}%"></i></div></div><div class="row"><button class="btn" onclick="armorScreen(false)">🎒 장비·조작</button><button class="btn" onclick="codex()">📖 말씀 도감</button></div><div class="row"><button class="btn" onclick="codeScreen()">💾 진행 코드</button><button class="btn" onclick="titleScreen()">👤 다른 용사</button></div><div class="row"><button class="btn" onclick="invScreen()">🎒 아이템함</button><button class="btn" onclick="heroScreen('change')">🪽 전사 바꾸기</button></div>`+h)}
 function intro(i,r){if(i===0&&r===undefined)return genMap();const s=stageOf(i,r),b=BOOKS[i],rr=r===undefined?'':','+r;go(hd()+`<div class="card"><div class="c big" id="bi">${BOSS[s.ba].e}</div><img class="hero" src="img/${BOSS[s.ba].art}.png" alt="" style="width:200px" onload="document.getElementById('bi').style.display='none'" onerror="this.remove()"><h2 class="c">${b.n}${s.regn?' · '+s.regn:''}</h2><div class="c"><small>${GROUPS[b.g].n} · 악마 왕 「${s.boss.n}」</small></div><p class="intro">${esc(s.intro)}</p><div class="verse"><small>이 책의 핵심 말씀</small><br>"${esc(b.vt)}"<br><small>${b.vr}</small></div><button class="btn gold" onclick="play(${i}${rr})">전투 시작</button><button class="btn" onclick="goLand()" style="text-align:center">📱 가로 화면으로 플레이</button><div id="lm" class="mut" style="font-size:13px"></div><button class="btn" onclick="${i===0?'genMap()':'map()'}">돌아가기</button></div>`)}
-function heroScreen(first){go(`<div class="card"><h2>🪽 전사를 고르세요</h2><p class="mut">다섯 전사는 특기와 시작 장비가 다릅니다. 언제든 바꿀 수 있고, 얻은 장비는 그대로 유지됩니다.</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},${first?1:0})"><span class="e">${h.e}</span><span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}</div>`)}
-function pickHero(i,first){if(!HEROES[i])return;S.hero=i;if(!S.cleared.length&&S.xp===0){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]}}save();first?(S.seen?map():armorScreen(true)):map()}
+function heroScreen(mode){go(`<div class="card"><h2>🪽 ${mode==='new'?'어떤 전사로 시작할까요?':'전사를 고르세요'}</h2><p class="mut">${mode==='new'?'다섯 전사는 특기와 시작 장비가 다릅니다. 고른 뒤 내 용사 이름을 정합니다.':'다섯 전사는 특기와 시작 장비가 다릅니다. 언제든 바꿀 수 있고, 얻은 장비는 그대로 유지됩니다.'}</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},'${mode}')"><span class="e">${h.e}</span><span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}${mode==='new'?'<button class="btn" onclick="titleScreen()">← 처음으로</button>':''}</div>`)}
+function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);S.hero=i;if(!S.cleared.length&&S.xp===0){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
 // 창세기: 에덴동산에서 방주 터까지 지역을 골라 싸운다
 function genMap(){const rg=S.rg,done=S.cleared.includes(0),op=r=>r<2||(r===2?rg.includes(1):rg.includes(2))||done,cl=r=>r===0?false:r===3?done:rg.includes(r)||done;
  go(hd()+`<div class="card c"><h2>🗺️ 창세기 — 에덴에서 방주까지</h2><div class="big" style="font-size:30px">${REG.map(R=>R.e).join(' → ')}</div><p class="mut">카인의 후손들의 공격을 막아 노아의 방주를 지키세요. 방주 터를 지켜 내면 아브라함 → 이삭 → 야곱의 계보가 이어집니다.</p></div>`+REG.map((R,r)=>`<button class="btn stage ${op(r)?'':'lock'}" ${op(r)?`onclick="intro(0,${r})"`:'disabled'}><span class="e">${op(r)?R.e:'🔒'}</span><span style="flex:1;text-align:left"><b>${R.n}</b>${r===0?' <small class="mut">(맛보기)</small>':''}<br><small class="mut">${esc(R.intro)}</small></span>${cl(r)?'<span class="ok">✔</span>':''}</button>`).join('')+`<button class="btn" onclick="map()">돌아가기</button>`)}
@@ -223,6 +230,9 @@ function regWin(){end();SFX.win();const st=G.st,t=G.xp+30,up=gain(t);if(!S.rg.in
  go(`<div class="card c"><div class="big">🏆</div><h2>${esc(st.regn)} 지킴!</h2><p>+${t}XP</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()} · ${rank()}</div>`:''}<p class="mut">가인의 후손들이 물러갔습니다. 방주를 향해 계속 나아가세요.</p><button class="btn gold" onclick="genMap()">지도로</button></div>`)}
 function edenEnd(){if(G.over)return;end();SFX.lose();const up=gain(G.xp);
  go(`<div class="card c"><div class="big">🐉</div><h2>뱀이 용이 되었다</h2>${up?`<div class="up">🎉 레벨 업! Lv${lv()}</div>`:''}<p class="mut">용에게는 칼도 활도 통하지 않았습니다. (+${G.xp}XP)</p></div><div class="card"><p>아담과 하와는 결국 뱀의 유혹에 넘어갔습니다. 하지만 하나님은 약속하셨습니다.</p><div class="verse">"여자의 후손은 네 머리를 상하게 할 것이요"<br><small>창세기 3:15</small></div><div class="jesus">✝️ 이 용은 요한계시록의 마지막 싸움에서 다시 만납니다. 그날 예수님이 이기십니다.</div><button class="btn gold" onclick="genMap()">지도로</button></div>`)}
+function equipItem(id){const it=ITEMS[id];if(!it||it.slot==='relic'||!S.inv.includes(id))return;S.eq[it.slot]=id;save();invScreen()}
+function invScreen(){const SL=[['sword','⚔️ 근접 무기'],['bow','🏹 원거리 무기'],['shield','🛡️ 방어구·옷']],rl=Object.entries(S.rel).filter(([,n])=>n>0);
+ go(hd()+`<div class="card"><h2>🎒 아이템함</h2><p class="mut">얻은 장비를 눌러 장착합니다. 칸마다 하나만 장착되고, 안 쓰는 장비도 여기 남아 있어 언제든 바꿀 수 있습니다.</p></div>`+SL.map(([sl,t])=>`<div class="card"><b>${t}</b>${S.inv.filter(id=>ITEMS[id].slot===sl).sort((a,b)=>ITEMS[b].t-ITEMS[a].t).map(id=>{const it=ITEMS[id],[r,c]=RAR[it.t],on=S.eq[sl]===id;return `<button class="loot" onclick="equipItem('${id}')" style="border-color:${c};${on?'box-shadow:0 0 0 2px var(--gold)':''}"><span style="font-size:34px">${it.e}</span><div><b style="color:${c}">[${r}] ${esc(it.n)}</b>${on?' <span class="ok">✔ 장착 중</span>':''}<br><small>${esc(it.d)}</small></div></button>`}).join('')}</div>`).join('')+`<div class="card"><b>📿 유물 (자동 적용)</b>${rl.length?rl.map(([id,n])=>`<div style="margin:6px 0">${ITEMS[id].e} <b>${esc(ITEMS[id].n)}</b> ×${n}<br><small class="mut">${esc(ITEMS[id].d)}</small></div>`).join(''):'<p class="mut">아직 없습니다. 책을 깨고 말씀 문제를 풀면 얻을 수 있어요.</p>'}</div><button class="btn" onclick="map()">돌아가기</button>`)}
 function codex(){go(`<div class="card"><h2>📖 말씀 도감</h2>${S.cleared.length?[...S.cleared].sort((a,b)=>a-b).map(i=>{const b=BOOKS[i];return `<div class="verse"><b>${b.n}</b> <small>${b.vr}</small><br>"${esc(b.vt)}"<br><span style="color:#9fd8ff;font-size:14px">✝️ ${esc(b.j)}</span></div>`}).join(''):'<p class="mut">책을 정복하면 말씀이 여기에 쌓입니다.</p>'}<button class="btn" onclick="map()">돌아가기</button></div>`)}
 
 // ===== 입력 =====
@@ -268,9 +278,9 @@ $('#bC').onpointerdown=e=>{e.preventDefault();cast()};
 $('#bM').onpointerdown=e=>{e.preventDefault();toggleSnd()};
 const hold=(id,k)=>{const el=$(id);el.onpointerdown=e=>{e.preventDefault();inp[k]=1;el.classList.add('on')};el.onpointerup=el.onpointercancel=el.onpointerleave=()=>{inp[k]=0;el.classList.remove('on')}};
 hold('#bS','s');hold('#bG','g');
-// e.code라서 한글 입력 상태에서도 동작. 이동=방향키, A=칼, S=활, F=방어(누르고 있기), D=말씀 선포
-const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'a',KeyS:'s',KeyF:'f'};
-addEventListener('keydown',e=>{if(e.code==='KeyD'){if(!e.repeat)cast();return}if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}});
+// e.code라서 한글 입력 상태에서도 동작. 이동=방향키, A=공격, S=활, D=방어(누르고 있기), F=말씀 선포
+const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'a',KeyS:'s',KeyD:'f'};
+addEventListener('keydown',e=>{if(e.code==='KeyF'){if(!e.repeat)cast();return}if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 $('#verse').onclick=()=>{if(G&&G.pause&&G.t-G.castAt>1.2)resume()};
 
@@ -547,22 +557,43 @@ function bow(hx,hy,ang,pull,k){cx.save();cx.translate(hx,hy);cx.rotate(ang);
  cx.restore()}
 function arrow(x,y,ang,len,glow){cx.save();cx.translate(x,y);cx.rotate(ang);cx.shadowColor='#ffd34d';cx.shadowBlur=glow?8:0;cx.strokeStyle='#e0bb82';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,0);cx.lineTo(len,0);cx.stroke();
  cx.fillStyle='#e8eef7';cx.beginPath();cx.moveTo(len,-3);cx.lineTo(len+7,0);cx.lineTo(len,3);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(2,0);cx.lineTo(-3,-3);cx.moveTo(2,0);cx.lineTo(-3,3);cx.moveTo(6,0);cx.lineTo(1,-3);cx.moveTo(6,0);cx.lineTo(1,3);cx.stroke();cx.restore()}
+function heroAura(p){const i=S.hero;if(!HEROES[i])return;cx.save();cx.globalCompositeOperation='lighter';
+ if(i===0)glow(cx,p.x,p.y-4,44+Math.sin(G.t*9)*4,'#ff5a2a');
+ else if(i===1){if(p.mv)for(let k=1;k<=4;k++){cx.globalAlpha=.42-k*.08;cx.fillStyle='#35c6e8';cx.beginPath();cx.ellipse(p.x-p.dir*k*10,p.y,9,15,0,0,6.283);cx.fill()}else glow(cx,p.x,p.y-4,30,'#35c6e8')}
+ else if(i===2)glow(cx,p.x,p.y-4,38,'#4bbf6b');
+ else if(i===3)glow(cx,p.x,p.y-4,40,'#a67cff');
+ else glow(cx,p.x,p.y-4,34,'#f0a030');
+ cx.restore();
+ if(i===3){const a=G.t*2.2;txt('📖',p.x+Math.cos(a)*26,p.y-16+Math.sin(a)*8,14)}}
+function heroPre(walk,cape){const i=S.hero,hc=heroOf().col;
+ if(i===0){cx.fillStyle='#8f1d1d';cx.beginPath();cx.moveTo(-10,-12);cx.lineTo(-24-cape,16);cx.lineTo(8,14);cx.fill()}
+ else if(i===1){cx.fillStyle=hc;cx.beginPath();cx.moveTo(-5,-14);cx.quadraticCurveTo(-22-cape*2,-16+walk*3,-38-cape*2,-8+walk*5);cx.lineTo(-31,-3);cx.quadraticCurveTo(-16,-8,-5,-8);cx.fill()}
+ else if(i===2){cx.fillStyle='#2e7d46';cx.beginPath();cx.moveTo(-10,-12);cx.lineTo(-25-cape,18);cx.lineTo(10,18);cx.lineTo(10,-12);cx.fill();cx.strokeStyle='#ffd34d';cx.lineWidth=1.5;cx.stroke()}
+ else if(i===3){cx.fillStyle='#5b3fa8';cx.beginPath();cx.moveTo(-9,-12);cx.lineTo(-19-cape,18);cx.lineTo(9,18);cx.lineTo(9,-12);cx.fill()}
+ else if(i===4){cx.strokeStyle='#cfd5df';cx.lineWidth=3;for(const a of[-.7,.7]){cx.save();cx.translate(-2,-6);cx.rotate(a);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-30);cx.stroke();cx.fillStyle='#d4a72c';cx.fillRect(-4,-4,8,3);cx.restore()}}}
+function heroPost(){const i=S.hero,hc=heroOf().col;
+ if(i===0){for(const x of[-10,10]){cx.fillStyle='#ffd34d';cx.beginPath();cx.arc(x,-11,6.5,0,6.283);cx.fill();cx.fillStyle=hc;cx.beginPath();cx.arc(x,-11,3.5,0,6.283);cx.fill()}
+  cx.fillStyle=hc;cx.beginPath();cx.moveTo(-2,-30);cx.quadraticCurveTo(-4,-46+Math.sin(G.t*8)*2,11,-44);cx.quadraticCurveTo(4,-38,2,-30);cx.fill()}
+ else if(i===1){cx.fillStyle='#fff';cx.beginPath();cx.moveTo(-8,-22);cx.lineTo(-19,-29);cx.lineTo(-9,-16);cx.fill();cx.fillStyle=hc;cx.fillRect(-9,-25,18,3)}
+ else if(i===2){cx.fillStyle='#bfe8c8';cx.fillRect(-14,-15,9,5);cx.fillRect(5,-15,9,5);cx.fillStyle='#ffd34d';cx.beginPath();cx.arc(0,-3,3.8,0,6.283);cx.fill();cx.fillStyle='#4bbf6b';cx.fillRect(-10,-33,20,3)}
+ else if(i===3){cx.fillStyle=hc;cx.beginPath();cx.arc(0,-21,11.5,Math.PI,6.283);cx.lineTo(11.5,-12);cx.lineTo(-11.5,-12);cx.fill();cx.fillStyle='#f1c9a0';cx.beginPath();cx.arc(2,-19,6,0,6.283);cx.fill();cx.fillStyle='#222';cx.fillRect(4,-20,2,2)}
+ else if(i===4){cx.strokeStyle=hc;cx.lineWidth=3;cx.beginPath();cx.moveTo(-9,-12);cx.lineTo(9,8);cx.stroke();cx.fillStyle=hc;cx.fillRect(-9,-25,18,3);cx.fillRect(-15,-25,6,2)}}
 function drawPlayer(){const p=G.p,d=p.dir,col=grade()[2],walk=p.mv?Math.sin(G.t*16):0,gr=G.gear,sc=SHC[gr.shield.k],cape=Math.sin(G.t*5)*(p.mv?5:2);
- blob(cx,p.x,p.y+19,14,5,'#0005');
+ blob(cx,p.x,p.y+24,17,6,'#0005');heroAura(p);
  if(lv()>=8){cx.save();cx.globalCompositeOperation='lighter';glow(cx,p.x,p.y,34,col);cx.restore()}
  if(p.inv>0&&((G.t*20)|0)%2)cx.globalAlpha=.45;
- cx.save();cx.translate(p.x,p.y);cx.scale(d,1);
- const hc=heroOf().col,cloth=gr.shield.k==='leather'||gr.shield.k==='fur';if(hc){cx.fillStyle=hc+'88';for(const w of[-1,1]){cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(-22-Math.sin(G.t*6)*2,-26+w*5);cx.lineTo(-13,3);cx.fill()}}
+ cx.save();cx.translate(p.x,p.y);cx.scale(d*1.25,1.25);
+ const hc=heroOf().col,cloth=gr.shield.k==='leather'||gr.shield.k==='fur';heroPre(walk,cape);if(hc){cx.fillStyle=hc+'88';for(const w of[-1,1]){cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(-22-Math.sin(G.t*6)*2,-26+w*5);cx.lineTo(-13,3);cx.fill()}}
  cx.fillStyle='#4a3a2a';cx.fillRect(-7,8,6,11+walk*2);cx.fillRect(2,8,6,11-walk*2);cx.fillStyle='#2b2118';cx.fillRect(-8,17+walk*2,8,3);cx.fillRect(1,17-walk*2,8,3);
  cx.fillStyle=hc||'#b23a3a';cx.beginPath();cx.moveTo(-8,-10);cx.lineTo(-17-cape,14+walk*2);cx.lineTo(-6,10);cx.fill();
  const tg=cx.createLinearGradient(-9,0,9,0);tg.addColorStop(0,'#0006');tg.addColorStop(.35,col);tg.addColorStop(1,col);cx.fillStyle=col;cx.fillRect(-9,-12,18,22);cx.fillStyle=tg;cx.fillRect(-9,-12,18,22);cx.fillStyle='#fff5';cx.fillRect(-6,-10,5,14);cx.fillStyle='#d4a72c';cx.fillRect(-9,5,18,3);if(cloth){cx.fillStyle=sc[0];cx.fillRect(-9,-12,18,22);cx.fillStyle=sc[1];cx.fillRect(-9,5,18,3);cx.fillRect(-9,-12,18,3)}
  cx.fillStyle='#f1c9a0';cx.beginPath();cx.arc(0,-19,8,0,6.283);cx.fill();cx.fillStyle='#222';cx.fillRect(3,-20,2,2);
- cx.fillStyle=col;cx.beginPath();cx.arc(0,-21,9,3.14,6.283);cx.fill();cx.fillRect(-9,-21,18,3);cx.fillStyle='#d4a72c';cx.fillRect(-1,-31,2,6);if(hc){cx.strokeStyle=hc;cx.lineWidth=2;cx.beginPath();cx.ellipse(0,-35,7,2.5,0,0,6.283);cx.stroke()}
+ cx.fillStyle=col;cx.beginPath();cx.arc(0,-21,9,3.14,6.283);cx.fill();cx.fillRect(-9,-21,18,3);cx.fillStyle='#d4a72c';cx.fillRect(-1,-31,2,6);if(hc){cx.strokeStyle=hc;cx.lineWidth=2;cx.beginPath();cx.ellipse(0,-35,7,2.5,0,0,6.283);cx.stroke();heroPost()}
  if(p.shOk&&!cloth){cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(-17,-8);cx.lineTo(-7,-8);cx.lineTo(-7,4);cx.quadraticCurveTo(-12,10,-17,4);cx.closePath();cx.fill();cx.stroke()}
  cx.restore();
  cx.globalAlpha=1;
- const hx=p.x+d*10,hy=p.y-3;
- if(p.guardOn&&cloth){cx.save();cx.strokeStyle=sc[0];cx.shadowColor=p.parry>0?'#7cf':sc[1];cx.shadowBlur=p.parry>0?20:8;cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.arc(p.x,p.y-2,24,d>0?-1.1:Math.PI-1.1,d>0?1.1:Math.PI+1.1);cx.stroke();cx.restore();
+ const hx=p.x+d*13,hy=p.y-4;
+ if(p.guardOn&&cloth){cx.save();cx.strokeStyle=sc[0];cx.shadowColor=p.parry>0?'#7cf':sc[1];cx.shadowBlur=p.parry>0?20:8;cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.arc(p.x,p.y-2,30,d>0?-1.1:Math.PI-1.1,d>0?1.1:Math.PI+1.1);cx.stroke();cx.restore();
   if(p.parry>0){cx.strokeStyle='#9cf';cx.lineWidth=3;cx.beginPath();cx.arc(p.x,p.y,28+(gr.shield.par-p.parry)*90,0,6.283);cx.stroke()}}
  else if(p.guardOn){const gx=p.x+d*18,gy=p.y-4;cx.save();cx.shadowColor=p.parry>0?'#7cf':sc[0];cx.shadowBlur=p.parry>0?24:(gr.shield.k==='gold'||gr.shield.k==='light'?18:10);cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=3;cx.beginPath();cx.moveTo(gx-13,gy-21);cx.lineTo(gx+13,gy-21);cx.lineTo(gx+13,gy+6);cx.quadraticCurveTo(gx,gy+28,gx-13,gy+6);cx.closePath();cx.fill();cx.stroke();cx.fillStyle=sc[1];cx.fillRect(gx-2,gy-17,4,28);cx.fillRect(gx-9,gy-9,18,4);cx.restore();
   if(p.parry>0){cx.strokeStyle='#9cf';cx.lineWidth=3;cx.beginPath();cx.arc(p.x,p.y,28+(gr.shield.par-p.parry)*90,0,6.283);cx.stroke()}}
@@ -614,7 +645,7 @@ function draw(){
  vignette();
  if(G.flash>0){cx.fillStyle=`rgba(255,250,230,${Math.min(.55,G.flash)})`;cx.fillRect(0,0,W,H)}
  if(G.hurtT>0){const g=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,30,30,${Math.min(.5,G.hurtT*1.6)})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
- if(G.t<8)txt(land?'👆 적을 터치: 가까우면 칼, 멀면 활':'👆 적을 터치: 가까우면 칼, 멀면 활  ·  📱 가로로 돌리면 더 넓어요',W/2,Math.round(H*.64),13,'#fff');
+ if(G.t<8)txt(land?'👆 적을 터치: 가까우면 근접, 멀면 원거리':'👆 적을 터치: 가까우면 근접, 멀면 원거리  ·  📱 가로로 돌리면 더 넓어요',W/2,Math.round(H*.64),13,'#fff');
  // HUD (노치·주소창 때문에 잘리지 않도록 안전 영역만큼 안쪽으로)
  cx.save();cx.translate(SA.l,SA.t);cx.fillStyle='#0008';cx.fillRect(8,8,134,44);cx.fillStyle='#400';cx.fillRect(12,12,126,9);cx.fillStyle='#4ade80';cx.fillRect(12,12,126*Math.max(0,p.hp)/p.max,9);
  cx.fillStyle='#332';cx.fillRect(12,26,126,9);cx.fillStyle=p.ch>=100?'#ffd34d':'#b8962e';cx.fillRect(12,26,126*p.ch/100,9);
@@ -776,15 +807,16 @@ function quiz(){const b=BOOKS[P.i];P.opts=shuffle([b.q[1],b.q[2],b.q[3]]);
  go(`<div class="card"><h2>📖 말씀 문제 — ${esc(b.n)}</h2><p><b>${esc(b.q[0])}</b></p>${P.opts.map((t,i)=>`<button class="btn" onclick="answer(${i})">${esc(t)}</button>`).join('')}</div>`)}
 function answer(i){const b=BOOKS[P.i],ok=P.opts[i]===b.q[1];P.ok=ok;ok?SFX.good():SFX.bad();
  go(`<div class="card"><h2 class="${ok?'ok':'bad'}">${ok?'✅ 정답!':'❌ 아쉬워요'}</h2><p>정답: <b>${esc(b.q[1])}</b></p><p class="why">${esc(b.x)}</p><button class="btn gold" onclick="pickScreen()">${ok?'아이템 3개 중 고르기':'아이템 2개 중 고르기'}</button></div>`)}
+const bestT=sl=>Math.max(ITEMS[S.eq[sl]].t,...S.inv.filter(i=>ITEMS[i].slot===sl).map(i=>ITEMS[i].t)); // 가진 것 중 가장 높은 등급
 function offers(ok){const n=S.cleared.length,Tm=Math.min(5,2+Math.floor(n/16)),cap=ok?Tm:Math.max(2,Tm-1); // 책을 깰수록 높은 등급이 나온다
- const pool=Object.entries(ITEMS).filter(([id,it])=>it.t<=cap&&(it.slot==='relic'?(S.rel[id]||0)<3:it.t>ITEMS[S.eq[it.slot]].t&&it.t<=ITEMS[S.eq[it.slot]].t+1)).map(([id,it])=>[id,it.t+Math.random()*1.6]).sort((a,b)=>b[1]-a[1]);
+ const pool=Object.entries(ITEMS).filter(([id,it])=>it.t<=cap&&(it.slot==='relic'?(S.rel[id]||0)<3:it.t>bestT(it.slot)&&it.t<=bestT(it.slot)+1)).map(([id,it])=>[id,it.t+Math.random()*1.6]).sort((a,b)=>b[1]-a[1]);
  const out=[],slots=new Set();for(const[id]of pool){if(out.length>=(ok?3:2))break;const sl=ITEMS[id].slot;if(sl!=='relic'&&slots.has(sl))continue;slots.add(sl);out.push(id)}return out}
 function lootCard(id,click){const it=ITEMS[id],[r,c]=RAR[it.t],cur=it.slot==='relic'?'':`<br><small>현재: ${ITEMS[S.eq[it.slot]].n}</small>`,tag=click?'button':'div';
  return `<${tag} class="loot" ${click?`onclick="choose('${id}')"`:''} style="border-color:${c}"><span style="font-size:34px">${it.e}</span><div><b style="color:${c}">[${r}] ${esc(it.n)}</b><br><small>${esc(it.d)}</small>${cur}</div></${tag}>`}
 function pickScreen(){const ids=offers(P.ok);P.ids=ids;
  if(!ids.length){gain(100);go(`<div class="card c"><h2>🎁 모든 장비를 모았습니다!</h2><p>보너스 경험치 +100</p><button class="btn gold" onclick="map()">지도로</button></div>`);return}
  go(`<div class="card"><h2>🎁 아이템을 하나 고르세요</h2><p class="mut">${P.ok?'정답! 좋은 장비 3개 중 1개':'다음엔 맞혀 봐요. 2개 중 1개'}</p>${ids.map(id=>lootCard(id,1)).join('')}</div>`)}
-function choose(id){if(!P||!P.ids||!P.ids.includes(id))return;const it=ITEMS[id];if(it.slot==='relic')S.rel[id]=(S.rel[id]||0)+1;else S.eq[it.slot]=id;P.ids=null;save();SFX.loot();
+function choose(id){if(!P||!P.ids||!P.ids.includes(id))return;const it=ITEMS[id];if(it.slot==='relic')S.rel[id]=(S.rel[id]||0)+1;else{S.eq[it.slot]=id;if(!S.inv.includes(id))S.inv.push(id)}P.ids=null;save();SFX.loot();
  go(`<div class="card c"><h2>✅ 장착 완료!</h2>${lootCard(id,0)}<p class="mut">${gearLine()} ${relLine()}</p>${S.cleared.length>=66?'<div class="up">🎉 성경 66권을 모두 정복했습니다! 마귀는 이미 졌고, 우리는 이기신 분 안에서 싸웁니다.</div>':''}<button class="btn gold" onclick="map()">지도로</button></div>`)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 titleScreen();
