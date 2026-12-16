@@ -176,15 +176,15 @@ const THEMES={
  rev:{amb:'ember',ac:'#ff8a3d',bolt:1}};
 const SPECIAL={0:'gen',25:'eze',26:'dan',39:'mat',65:'rev'};
 const REG=[
- {n:'에덴동산',e:'🌳',ba:'serpent',bn:'옛 뱀',target:4,intro:'아담과 하와가 뱀에게 유혹당하지 않도록 막으세요. 그런데 이 뱀은 보통 뱀이 아닙니다…'},
- {n:'놉 땅',e:'🏜️',ba:'idol',bn:'놉 땅의 우두머리',target:8,intro:'카인의 후손들이 에덴 동쪽에서 세력을 키우며 노아의 가족을 노립니다. 먼저 정찰대를 막아 내세요.'},
- {n:'에녹 성',e:'🏯',ba:'demon_king',bn:'라멕',target:10,intro:'카인의 후손 라멕이 칼을 든 무리를 이끌고 옵니다. 성 앞에서 그들을 막아 내세요.'},
- {n:'방주 터',e:'🚢',ba:'tempter',bn:'두발가인',target:12,intro:'노아가 방주를 짓고 있습니다. 카인의 후손들의 공격을 막아 내야 방주가 완성되고, 아브라함-이삭-야곱으로 이어지는 약속의 계보가 지켜집니다.'}];
+ {n:'에덴동산',e:'🌳',ba:'serpent',bn:'옛 뱀',target:4,f:.6,d:.6,cs:0,hp:70,sh:0,intro:'아담과 하와가 뱀에게 유혹당하지 않도록 막으세요. 그런데 이 뱀은 보통 뱀이 아닙니다…'},
+ {n:'놉 땅',e:'🏜️',ba:'idol',bn:'놉 땅의 우두머리',target:6,f:.55,d:.3,cs:70,hp:45,sh:1,intro:'카인의 후손들이 에덴 동쪽에서 세력을 키우며 노아의 가족을 노립니다. 먼저 정찰대를 막아 내세요.'},
+ {n:'에녹 성',e:'🏯',ba:'demon_king',bn:'라멕',target:9,f:.8,d:.4,cs:50,hp:65,sh:2,intro:'카인의 후손 라멕이 칼을 든 무리를 이끌고 옵니다. 성 앞에서 그들을 막아 내세요.'},
+ {n:'방주 터',e:'🚢',ba:'tempter',bn:'두발가인',target:12,f:1,d:.7,cs:30,hp:80,sh:3,intro:'노아가 방주를 짓고 있습니다. 카인의 후손들의 공격을 막아 내야 방주가 완성되고, 아브라함-이삭-야곱으로 이어지는 약속의 계보가 지켜집니다.'}];
 function stageOf(i,r){const b=BOOKS[i],g=GROUPS[b.g];
  const s={i,id:'b'+i,book:b.n,g:b.g,era:g.era,th:THEMES[g.th],ba:b.ba,boss:{n:b.bn,hp:90+i*6},target:8+Math.floor(i/8),mn:g.mn,col:g.col,
   intro:`${b.m} 이 책을 가로막는 어둠의 왕 「${b.bn}」을 무찌르세요.`,taunts:TAUNTS[b.ba],
   verses:[{r:b.vr,t:b.vt,j:b.j},{r:b.n+' — 이 책의 핵심',t:b.m,j:b.j},{r:b.vr,t:b.vt,j:'한 번 더 마음에 새겨 보세요.'}],win:b.j};
-  if(i===0){const k=r==null?3:r,R=REG[k];s.reg=k;s.regn=R.n;s.ba=R.ba;s.boss.n=R.bn;s.target=R.target;s.intro=R.intro;s.taunts=TAUNTS[R.ba];if(k===0)s.boss.hp=70}
+  if(i===0){const k=r==null?3:r,R=REG[k];s.reg=k;s.regn=R.n;s.ba=R.ba;s.boss.n=R.bn;s.target=R.target;s.boss.hp=R.hp;s.intro=R.intro;s.taunts=TAUNTS[R.ba];s.f=R.f;s.d=R.d;s.cs=R.cs;s.sh=R.sh}
   return s}
 
 // ===== 카드 화면 =====
@@ -307,7 +307,7 @@ function play(i,r){enterFull();applyLayout();const st=stageOf(i,r),L=lv(),h=hero
   t:0,castAt:0,p:{x:W/2,y:H*.72,hp:mx,max:mx,face:-Math.PI/2,sw:0,bw:0,inv:0,sh:0,shOk:true,rev:true,ch:0,dir:1,aim:-1.57,draw:0,hitT:0,mv:false,gs:gr.shield.max,gbreak:0,guardOn:false,parry:0,pcd:0,want:0,wantS:0,gcd:0,tg:null},
   en:[],ps:[],es:[],fx:[],pt:[],ri:[],amb:[],kills:0,xp:0,boss:null,spawn:0,pause:false,casts:0,over:false,swing:0,shake:0,hurtT:0,flash:0,bolt:6+Math.random()*4};
  for(let k=0;k<38;k++)G.amb.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*8,vy:st.th.amb==='ember'||st.th.amb==='ash'?-(8+Math.random()*14):(Math.random()-.5)*5,s:.8+Math.random()*1.8,a:.25+Math.random()*.5,ph:Math.random()*6});
- if(st.reg===0)G.moves=['charge','burst'];G.voice=bossVoice(i);G.tim=timbre(i);ensureAudio();$('#bM').textContent=SND?'🔊':'🔇';Music.start(i);
+ if(st.f)G.sc.hp*=st.f,G.sc.dm*=st.d;if(st.reg===0)G.moves=['charge','burst'];G.voice=bossVoice(i);G.tim=timbre(i);ensureAudio();$('#bM').textContent=SND?'🔊':'🔇';Music.start(i);
  document.documentElement.classList.add('inplay');window.scrollTo(0,0);
  $('#app').style.display='none';stageEl.style.display='block';$('#verse').style.display='none';last=performance.now();fitPlay(land);readSA()}
 const alive=()=>G.en.filter(e=>!e.boss).length;
@@ -315,7 +315,7 @@ function addEnemy(kind,x,y){const m=G.st.mn,D={minion:{e:m[0],r:12,hp:6,sp:52,xp
  const e={...D,kind,x,y,hp:Math.round(D.hp*sc.hp),dm:D.dm*sc.dm,sp:D.sp*sc.sp,xp:Math.round(D.xp*(1+.02*G.i)),max:Math.round(D.hp*sc.hp),cd:1+Math.random()*2,born:.35};G.en.push(e);return e}
 function edge(){const s=Math.random()*4|0;return s<1?[Math.random()*W,-10]:s<2?[Math.random()*W,H+10]:s<3?[-10,Math.random()*H]:[W+10,Math.random()*H]}
 function spawnOne(){const[x,y]=edge(),r=Math.random();addEnemy(r<.6?'minion':r<.85?'archer':'brute',clamp(x,0,W),clamp(y,0,H));ringfx(clamp(x,10,W-10),clamp(y,10,H-10),22,G.st.th.ac)}
-function spawnBoss(){const st=G.st,e={e:BOSS[st.ba].e,r:36,hp:Math.round(st.boss.hp),max:Math.round(st.boss.hp),sp:30*G.sc.sp,xp:100+3*G.i,dm:16*G.sc.dm,boss:1,kind:'boss',x:W/2,y:land?128:100,cd:2.2,shield:st.reg!==0,v:st.reg===0?3:0,stun:0,atk:null,last:'',born:0};G.en.push(e);G.boss=e;G.shake=10;SFX.bossIn(e.x);Music.setBoss(true);ringfx(e.x,e.y,120,'#ff5a3a');fxT(W/2,150,'⚠️ '+st.boss.n+' 등장!','#ff6',18)}
+function spawnBoss(){const st=G.st,e={e:BOSS[st.ba].e,r:36,hp:Math.round(st.boss.hp),max:Math.round(st.boss.hp),sp:30*G.sc.sp,xp:100+3*G.i,dm:16*G.sc.dm,boss:1,kind:'boss',x:W/2,y:land?128:100,cd:2.2,shield:st.reg!==0,v:st.reg===undefined?0:3-st.sh,stun:0,atk:null,last:'',born:0};G.en.push(e);G.boss=e;if(st.cs)G.p.ch=Math.max(G.p.ch,st.cs);G.shake=10;SFX.bossIn(e.x);Music.setBoss(true);ringfx(e.x,e.y,120,'#ff5a3a');fxT(W/2,150,'⚠️ '+st.boss.n+' 등장!','#ff6',18)}
 function fxT(x,y,t,c,sz){G.fx.push({x,y,t,c:c||'#fff',l:.9,sz:sz||14})}
 function spark(x,y,n,col,sp,life){for(let k=0;k<n;k++){const a=Math.random()*6.283,v=sp*(.3+Math.random()*.7);G.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:life*(.6+Math.random()*.6),m:life,c:col,s:1.5+Math.random()*2})}}
 function ringfx(x,y,r,c){G.ri.push({x,y,r,c,l:.5,m:.5})}
