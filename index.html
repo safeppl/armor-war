@@ -156,23 +156,32 @@ function statsOf(){const h=heroOf(),u=S.up,rl=id=>S.rel[id]||0;
 
 // ===== 상태·성장 =====
 // 진행은 이름별로 따로 저장한다(같은 기기에서 다른 이름 = 새 용사, 같은 이름 = 이어하기).
-const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:['iron','wood','wood_s'],rel:{},tal:0,up:{hp:0,arm:0,sw:0,sh:0}});
+const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:['iron','wood','wood_s'],rel:{},tal:0,up:{hp:0,arm:0,sw:0,sh:0},hs:{}});
 const normName=n=>String(n||'').normalize('NFC').trim().replace(/\s+/g,' ').slice(0,10);
 const PK=n=>'armorWar3:p:'+n.toLowerCase();
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 // 저장·불러오기 데이터는 믿지 않고 허용 목록으로 다시 만든다(진행 코드에 이상한 값이 들어 있어도 안전)
+// 전사 한 명의 값(경험치·장비·아이템함·유물·강화 단계)을 허용 목록으로 다시 만든다
+function cleanHero(o){const d={xp:Math.max(0,Math.min(1e7,Math.floor(+o.xp)||0)),eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:[],rel:{},up:{hp:0,arm:0,sw:0,sh:0}};
+ if(o.eq&&typeof o.eq==='object')for(const sl of['sword','bow','shield']){const id=o.eq[sl];if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot===sl)d.eq[sl]=id}
+ if(Array.isArray(o.inv))for(const id of o.inv)if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot!=='relic'&&!d.inv.includes(id))d.inv.push(id);
+ for(const sl of['sword','bow','shield'])if(!d.inv.includes(d.eq[sl]))d.inv.push(d.eq[sl]); // 쓰던 장비는 항상 아이템함에 있다
+ if(o.rel&&typeof o.rel==='object')for(const id of Object.keys(ITEMS))if(ITEMS[id].slot==='relic'){const n=Math.floor(+o.rel[id])||0;if(n>0)d.rel[id]=Math.min(3,n)}
+ if(o.up&&typeof o.up==='object')for(const k of['hp','arm','sw','sh'])d.up[k]=Math.max(0,Math.min(UPMAX,Math.floor(+o.up[k])||0));
+ return d}
+// 전사 교체: 지금 전사의 값을 보관함(hs)에 넣고 고른 전사의 값을 꺼낸다. 처음 쓰는 전사는 레벨 1과 시작 장비로 시작한다
+const HFIELDS=['xp','eq','inv','rel','up'],cp=v=>JSON.parse(JSON.stringify(v));
+function freshHero(i){const t=HEROES[i].st;return{xp:0,eq:{sword:t[0],bow:t[1],shield:t[2]},inv:t.slice(),rel:{},up:{hp:0,arm:0,sw:0,sh:0}}}
+function heroData(i){return i===S.hero?{xp:S.xp,eq:S.eq,inv:S.inv,rel:S.rel,up:S.up}:S.hs[i]||freshHero(i)}
+function switchHero(i){if(!HEROES[i]||i===S.hero)return;if(S.hero>=0)S.hs[S.hero]=cp(Object.fromEntries(HFIELDS.map(f=>[f,S[f]])));const d=cp(S.hs[i]||freshHero(i));delete S.hs[i];for(const f of HFIELDS)S[f]=d[f];S.hero=i;save()}
 function sanitize(o){const d=DEF();if(!o||typeof o!=='object')return d;
- d.name=normName(o.name);d.xp=Math.max(0,Math.min(1e7,Math.floor(+o.xp)||0));
+ d.name=normName(o.name);Object.assign(d,cleanHero(o));
  d.cleared=[...new Set((o.v===2&&Array.isArray(o.cleared)?o.cleared:[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<BOOKS.length))];
  d.seen=!!o.seen;d.hero=Number.isInteger(+o.hero)&&+o.hero>=0&&+o.hero<HEROES.length?+o.hero:-1;
   d.rg=[...new Set((Array.isArray(o.rg)?o.rg:[]).map(Number).filter(r=>r===1||r===2))];
- if(o.eq&&typeof o.eq==='object')for(const sl of['sword','bow','shield']){const id=o.eq[sl];if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot===sl)d.eq[sl]=id}
- d.inv=[];if(Array.isArray(o.inv))for(const id of o.inv)if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot!=='relic'&&!d.inv.includes(id))d.inv.push(id);
- for(const sl of['sword','bow','shield'])if(!d.inv.includes(d.eq[sl]))d.inv.push(d.eq[sl]); // 쓰던 장비는 항상 아이템함에 있다
- if(o.rel&&typeof o.rel==='object')for(const id of Object.keys(ITEMS))if(ITEMS[id].slot==='relic'){const n=Math.floor(+o.rel[id])||0;if(n>0)d.rel[id]=Math.min(3,n)}
  d.tal=Math.max(0,Math.min(1e7,Math.floor(+o.tal)||0));
- if(o.up&&typeof o.up==='object')for(const k of['hp','arm','sw','sh'])d.up[k]=Math.max(0,Math.min(UPMAX,Math.floor(+o.up[k])||0));
+ d.hs={};if(o.hs&&typeof o.hs==='object')for(let h=0;h<HEROES.length;h++)if(h!==d.hero&&o.hs[h]&&typeof o.hs[h]==='object')d.hs[h]=cleanHero(o.hs[h]);
  return d}
 const names=()=>{try{const a=JSON.parse(lsGet('armorWar3:names')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch(e){return[]}};
 function loadProfile(n){const raw=lsGet(PK(n));if(!raw)return null;try{return sanitize(JSON.parse(raw))}catch(e){return null}}
@@ -263,9 +272,11 @@ function upgradeScreen(msg){const ss=statsOf();
 function buyUp(k){if(!UPS.some(u=>u.k===k))return;const l=S.up[k],c=upCost(l);if(l>=UPMAX||S.tal<c)return upgradeScreen('달란트가 부족하거나 이미 최고 단계입니다.');S.tal-=c;S.up[k]=l+1;save();SFX.good();upgradeScreen('✅ '+UPS.find(u=>u.k===k).n+' Lv.'+(l+1)+'!')}
 function testScreen(){go(hd()+`<div class="card"><h2>⚔️ 시험 전투</h2><p class="mut">책 진행과 상관없이 새 보스와 바로 싸워 봅니다. 경험치·달란트·책 정복은 없습니다.</p></div><button class="btn stage" onclick="testBoss('rd')"><span class="e">🐲</span><span style="flex:1;text-align:left"><b>큰 붉은 용</b><br><small class="mut">요한계시록 12장 · 중간 보스</small></span></button><button class="btn stage" onclick="testBoss('lu')"><span class="e">😈</span><span style="flex:1;text-align:left"><b>루시퍼</b><br><small class="mut">타락한 빛의 천사 · 최종 보스</small></span></button><button class="btn" onclick="map()">돌아가기</button>`)}
 function testBoss(k){play(k==='rd'?10:11,'tb')}
-function intro(i){const s=stageOf(i),b=BOOKS[i],rr='';go(hd()+`<div class="card"><div class="c big" id="bi">${BOSS[s.ba].e}</div><img class="hero" src="img/${BOSS[s.ba].art}.png" alt="" style="width:200px" onload="document.getElementById('bi').style.display='none'" onerror="this.remove()"><h2 class="c">관문 ${i+1} · ${b.n}</h2><div class="c"><small>${b.ch} · 적 「${s.boss.n}」</small></div><p class="intro">${esc(s.intro)}</p><div class="verse"><small>이 관문의 핵심 말씀</small><br>"${esc(b.vt)}"<br><small>${b.vr}</small></div><button class="btn gold" onclick="play(${i}${rr})">전투 시작</button><button class="btn" onclick="goLand()" style="text-align:center">📱 가로 화면으로 플레이</button><div id="lm" class="mut" style="font-size:13px"></div><button class="btn" onclick="map()">돌아가기</button></div>`)}
-function heroScreen(mode){go(`<div class="card"><h2>🪽 ${mode==='new'?'어떤 전사로 시작할까요?':'전사를 고르세요'}</h2><p class="mut">${mode==='new'?'다섯 전사는 특기와 시작 장비가 다릅니다. 고른 뒤 내 용사 이름을 정합니다.':'다섯 전사는 특기와 시작 장비가 다릅니다. 언제든 바꿀 수 있고, 얻은 장비는 그대로 유지됩니다.'}</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},'${mode}')">${heroFig(i,ITEMS[h.st[2]].t,56)}<span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}${mode==='new'?'<button class="btn" onclick="titleScreen()">← 처음으로</button>':''}</div>`)}
-function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);S.hero=i;if(!S.cleared.length){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
+function sortiePicker(i){return `<div class="card"><b>🪽 출전 전사</b> <small class="mut">전사마다 레벨·장비가 따로입니다</small><div class="row">${HEROES.map((h,j)=>{const d=heroData(j),on=j===S.hero;return `<button class="btn" style="flex:1;padding:6px 2px;text-align:center;${on?`border-color:${h.col};background:${h.col}33`:''}" onclick="sortie(${j},${i})">${heroFig(j,ITEMS[d.eq.shield].t,40)}<br><small>${h.n}</small><br><small class="mut">Lv${lvl(d.xp).L}</small></button>`}).join('')}</div></div>`}
+function sortie(j,i){switchHero(j);intro(i)}
+function intro(i){const s=stageOf(i),b=BOOKS[i],rr='';go(hd()+`<div class="card"><div class="c big" id="bi">${BOSS[s.ba].e}</div><img class="hero" src="img/${BOSS[s.ba].art}.png" alt="" style="width:200px" onload="document.getElementById('bi').style.display='none'" onerror="this.remove()"><h2 class="c">관문 ${i+1} · ${b.n}</h2><div class="c"><small>${b.ch} · 적 「${s.boss.n}」</small></div><p class="intro">${esc(s.intro)}</p><div class="verse"><small>이 관문의 핵심 말씀</small><br>"${esc(b.vt)}"<br><small>${b.vr}</small></div>${sortiePicker(i)}<button class="btn gold" onclick="play(${i}${rr})">전투 시작</button><button class="btn" onclick="goLand()" style="text-align:center">📱 가로 화면으로 플레이</button><div id="lm" class="mut" style="font-size:13px"></div><button class="btn" onclick="map()">돌아가기</button></div>`)}
+function heroScreen(mode){go(`<div class="card"><h2>🪽 ${mode==='new'?'어떤 전사로 시작할까요?':'전사를 고르세요'}</h2><p class="mut">${mode==='new'?'다섯 전사는 특기와 시작 장비가 다릅니다. 고른 뒤 내 용사 이름을 정합니다.':'전사마다 레벨·경험치·장비가 따로입니다. 처음 쓰는 전사는 레벨 1과 시작 장비로 시작하고, 클리어한 관문과 달란트는 함께 씁니다.'}</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},'${mode}')">${heroFig(i,ITEMS[h.st[2]].t,56)}<span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}${mode==='new'?'':` · Lv${lvl(heroData(i).xp).L}${i===S.hero?' (출전 중)':''}`}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}${mode==='new'?'<button class="btn" onclick="titleScreen()">← 처음으로</button>':''}</div>`)}
+function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);if(S.hero<0){S.hero=i;if(!S.cleared.length){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}}else switchHero(i);save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
 // 창세기: 에덴동산에서 방주 터까지 지역을 골라 싸운다
 function equipItem(id){const it=ITEMS[id];if(!it||it.slot==='relic'||!S.inv.includes(id))return;S.eq[it.slot]=id;save();invScreen()}
 function invScreen(){const SL=[['sword','⚔️ 근접 무기'],['bow','🏹 원거리 무기'],['shield','🛡️ 방어구·옷']],rl=Object.entries(S.rel).filter(([,n])=>n>0);
@@ -1205,7 +1216,7 @@ function win(){if(G.over)return;if(G.st.tb)return tbEnd(true);end();SFX.win();co
  if(first){S.cleared.push(st.i);save()}P={i:st.i,first};
  go(`<div class="card c"><div class="big">🏆</div><h2>${esc(b.n)} 정복! ${esc(b.bn)} 격파</h2><p>+${total}XP · 🪙 +${tal} 달란트</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()} · ${rank()}</div>`:''}</div><div class="card"><div class="jesus"><b>✝️ 이 책의 예수님</b><br>${esc(b.j)}</div><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div>${st.i===2?'<div class="verse">🚢 카인 후손들의 공격을 막아 내자 방주가 완성되고, 아브라함 → 이삭 → 야곱으로 이어지는 약속의 계보가 지켜졌습니다.</div>':''}<p class="mut">${esc(b.m)}</p>${first?`<button class="btn gold" onclick="quiz()">📖 말씀 문제 풀고 아이템 얻기</button>`:`<button class="btn gold" onclick="map()">지도로</button>`}</div>`)}
 function lose(){if(G.over)return;if(G.st.tb)return tbEnd(false);end();SFX.lose();const st=G.st,b=BOOKS[st.i],half=G.xp>>1,up=gain(half);
- go(`<div class="card c"><div class="big">💔</div><h2>쓰러졌다</h2><p class="mut">괜찮아요. 말씀을 다시 붙들고 일어서요. (+${half}XP)</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()}</div>`:''}</div><div class="card"><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div><div class="jesus">✝️ ${esc(b.j)}</div><button class="btn gold" onclick="play(${st.i})">다시 도전</button><button class="btn" onclick="map()">지도로</button></div>`)}
+ go(`<div class="card c"><div class="big">💔</div><h2>쓰러졌다</h2><p class="mut">괜찮아요. 말씀을 다시 붙들고 일어서요. (+${half}XP)</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()}</div>`:''}</div><div class="card"><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div><div class="jesus">✝️ ${esc(b.j)}</div><button class="btn gold" onclick="play(${st.i})">다시 도전</button><button class="btn" onclick="intro(${st.i})">🪽 전사 바꿔 도전</button><button class="btn" onclick="map()">지도로</button></div>`)}
 function quiz(){const b=BOOKS[P.i];P.opts=shuffle([b.q[1],b.q[2],b.q[3],b.q[4]]);
  go(`<div class="card"><h2>📖 말씀 문제 — ${esc(b.n)}</h2><p><b>${esc(b.q[0])}</b></p>${P.opts.map((t,i)=>`<button class="btn" onclick="answer(${i})">${esc(t)}</button>`).join('')}</div>`)}
 function answer(i){const b=BOOKS[P.i],ok=P.opts[i]===b.q[1];P.ok=ok;ok?SFX.good():SFX.bad();if(ok){S.tal=Math.min(1e7,S.tal+20);save()}
