@@ -705,7 +705,7 @@ function drawSpear(k,glow){const T=+k[2],sh=['','#8b5a2b','#7a4a1e','#5a3a1e','#
  rareFx(T,-16,0,1,0,L+14,3)}
 function sword(hx,hy,ang,glow,k){cx.save();cx.translate(hx,hy);cx.rotate(ang);if(k!=='fist')cx.scale(.78,.78); // 보이는 크기만 줄인다(타격 범위는 gear.sword.rad 그대로)
 
- const WI=k==='fist'?null:wimg('w_sword_'+k);if(WI){const h=WSWL[k]||50,w=h*WI.naturalWidth/WI.naturalHeight;if(k==='holy'){cx.shadowColor='#fff6c8';cx.shadowBlur=glow?22:14}cx.translate(-8,0);const TT=G.gear.sword.t||0;if(TT===3){cx.shadowColor='#9fd0ff';cx.shadowBlur=7}else if(TT===4){cx.shadowColor='#ffd34d';cx.shadowBlur=9}cx.save();cx.rotate(1.5708);cx.drawImage(WI,-w/2,-h,w,h);cx.restore();cx.shadowBlur=0;rareFx(TT,0,0,1,0,h,3);cx.restore();return}
+ const WI=k==='fist'?null:wimg('w_sword_'+k);if(WI){const h=WSWL[k]||50,w=h*WI.naturalWidth/WI.naturalHeight;if(k==='holy'){cx.shadowColor='#fff6c8';cx.shadowBlur=glow?22:14}cx.translate(-8,0);const TT=G.gear.sword.t||0;cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=2;cx.shadowOffsetY=1;if(TT===3){cx.shadowColor='#9fd0ff';cx.shadowBlur=7}else if(TT===4){cx.shadowColor='#ffd34d';cx.shadowBlur=9}cx.save();cx.rotate(1.5708);cx.drawImage(WI,-w/2,-h,w,h);cx.restore();cx.shadowBlur=0;rareFx(TT,0,0,1,0,h,3);cx.restore();return}
  if(k==='fist'){if(!heroArt()){cx.fillStyle='#f1c9a0';cx.strokeStyle='#c99a6a';cx.lineWidth=1.5;cx.beginPath();cx.arc(12,0,7,0,6.283);cx.fill();cx.stroke()}}
  else if(k==='dagger'){cx.fillStyle='#5a3a1e';cx.fillRect(-4,-2,10,4);cx.fillStyle='#caa23c';cx.fillRect(5,-5,3,10);const g=cx.createLinearGradient(0,-3,0,3);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#9aa6bd');cx.fillStyle=g;cx.beginPath();cx.moveTo(8,-3.2);cx.lineTo(30,-.8);cx.lineTo(35,0);cx.lineTo(30,.8);cx.lineTo(8,3.2);cx.fill()}
  else if(k.startsWith('sp')){drawSpear(k,glow)}
@@ -761,7 +761,17 @@ function heroPost(){const i=S.hero,hc=heroOf().col;
 const gearScale=hi=>hi===3?.85:1; // 라엘(소녀 체형)은 투구·흉갑을 작게
 const GEAR_COL=[null,['#d49a5a','#7a4a1e'],['#b8c2d2','#6b7688'],['#f1f5fb','#9fb0c8'],['#ffd34d','#b8860b'],['#fff6c0','#e0a800']];
 const HELM_G=[[3.9,0,0],[4.8,.6,1.6],[4.4,0,.8],[4.8,1.4,3],[4.8,1.2,3.4]]; // 전사별 [머리 반폭, 투구 내림, 흉갑 내림]: 그림마다 머리 크기와 목 위치가 달라 얼굴을 가리지 않게 맞춘다
-function gearOver(T,sc,hi){if(T<1)return;const t=[0,1,2,2,3,4][T],halo=T>=5,scl=T===2,HG=HELM_G[hi]||[4.5,0,0],hw=HG[0];const c=scl?['#c9a064','#6e4b24']:GEAR_COL[Math.min(5,t)],gold=t>=4; // 갑주 등급 T: 1 가죽옷, 2 비늘, 3 철, 4 은, 5 황금(후광)
+// 갑옷 그림을 한 번만 크게 그려 두고(8배), 전사 그림의 명암을 입힌 뒤 몸 위에 얹는다 → 평면으로 덧댄 느낌 대신 몸에 붙은 느낌
+const GCACHE={};
+function gearLayer(T,sc,hi){const key=T+'|'+hi+'|'+(sc||1);if(GCACHE[key])return GCACHE[key];const A=HERO_ART[hi]!==undefined?art(HERO_ART[hi]):null;if(!(A&&A.ok&&A.im.naturalWidth))return null;
+ const R=8,cv=document.createElement('canvas');cv.width=cv.height=62*R;const x=cv.getContext('2d'),o=cx;x.setTransform(R,0,0,R,31*R,41*R);cx=x;try{gearOver0(T,sc,hi)}finally{cx=o}
+ const m=document.createElement('canvas');m.width=m.height=cv.width;m.getContext('2d').drawImage(cv,0,0);
+ const g=document.createElement('canvas');g.width=g.height=cv.width;const gc=g.getContext('2d');gc.fillStyle='#808080';gc.fillRect(0,0,g.width,g.height);gc.globalCompositeOperation='luminosity';gc.drawImage(A.im,0,0,g.width,g.height);
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='soft-light';x.globalAlpha=.55;x.drawImage(g,0,0);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);x.globalCompositeOperation='source-over';
+ return GCACHE[key]=cv}
+function gearOver(T,sc,hi){if(T<1)return;const L=gearLayer(T,sc,hi);if(!L)return gearOver0(T,sc,hi);
+ cx.save();if(T>=5){cx.shadowColor='#fff3a0';cx.shadowBlur=8}else{cx.shadowColor='rgba(0,0,0,.3)';cx.shadowBlur=1.6;cx.shadowOffsetY=.4}cx.drawImage(L,-31,-41,62,62);cx.restore()}
+function gearOver0(T,sc,hi){if(T<1)return;const t=[0,1,2,2,3,4][T],halo=T>=5,scl=T===2,HG=HELM_G[hi]||[4.5,0,0],hw=HG[0];const c=scl?['#c9a064','#6e4b24']:GEAR_COL[Math.min(5,t)],gold=t>=4; // 갑주 등급 T: 1 가죽옷, 2 비늘, 3 철, 4 은, 5 황금(후광)
  cx.save();if(sc&&sc!==1){cx.translate(0,-24);cx.scale(sc,sc);cx.translate(0,24)}
  if(gold){cx.shadowColor=halo?'#fff3a0':'#ffd34d';cx.shadowBlur=halo?8:4}
  const g=cx.createLinearGradient(-7,0,7,0);g.addColorStop(0,c[1]);g.addColorStop(.35,c[0]);g.addColorStop(.7,c[0]);g.addColorStop(1,c[1]);
@@ -852,7 +862,7 @@ function drawHeroBody(ha,p,d,gr,cloth,sc){const s={t:G.t,d,aim:p.aim,sw:G.swing>
   const q=inv.transformPoint(cx.getTransform().transformPoint({x:hx0,y:hy0}));out[k]=[p.x+q.x*1.25*d,p.y+q.y*1.25];
   cx.restore()}
  cx.restore();return out}
-function offShield(x,y,gr,sc){const I=wimg('w_shield_'+gr.shield.k);if(I){cx.drawImage(I,x-3.5,y-3.5,22,22);rareRing(gr.shield.t||0,x+7.5,y+7.5,12)}else{cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(x+2,y+2);cx.lineTo(x+12,y+2);cx.lineTo(x+12,y+14);cx.quadraticCurveTo(x+7,y+20,x+2,y+14);cx.closePath();cx.fill();cx.stroke()}}
+function offShield(x,y,gr,sc){const I=wimg('w_shield_'+gr.shield.k);if(I){cx.save();cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=2.5;cx.shadowOffsetY=1;cx.drawImage(I,x-3.5,y-3.5,22,22);cx.restore();rareRing(gr.shield.t||0,x+7.5,y+7.5,12)}else{cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(x+2,y+2);cx.lineTo(x+12,y+2);cx.lineTo(x+12,y+14);cx.quadraticCurveTo(x+7,y+20,x+2,y+14);cx.closePath();cx.fill();cx.stroke()}}
 function drawPlayer(){const p=G.p,d=p.dir,col=grade()[2],walk=p.mv?Math.sin(G.t*16):0,gr=G.gear,sc=SHC[gr.shield.k],cape=Math.sin(G.t*5)*(p.mv?5:2);
  blob(cx,p.x,p.y+24,17,6,'#0005');heroAura(p);
  if(lv()>=8){cx.save();cx.globalCompositeOperation='lighter';glow(cx,p.x,p.y,34,col);cx.restore()}
