@@ -109,35 +109,43 @@ const ITEMS={
   stone:{slot:'sword',t:0,n:'돌도끼',e:'🪨',k:'stone',m:.9,rad:52,cd:.55,kb:18,d:'거친 돌도끼'},
   farm:{slot:'sword',t:0,n:'낫(농기구)',e:'🌾',k:'farm',m:.85,rad:56,cd:.48,kb:12,d:'휘두르면 범위가 넓은 농기구'},
   sling:{slot:'bow',t:0,n:'돌팔매',e:'🪨',k:'sling',m:.75,sp:300,hits:1,w:.16,cd:.3,d:'돌을 던진다'},
-  leather:{slot:'shield',t:0,n:'가죽옷',e:'🦺',k:'leather',max:70,par:.2,rm:2,d:'방어 게이지 70'},
-  fur:{slot:'shield',t:0,n:'털옷',e:'🧥',k:'fur',max:80,par:.2,rm:2,d:'방어 게이지 80'},
+  noshield:{slot:'shield',t:0,n:'방패 없음',e:'🙌',k:'none',max:60,par:.2,rm:2,d:'방패 없이 두 팔로 막는다(방어 게이지 60)'},
+  leather:{slot:'armor',t:1,n:'가죽옷',e:'🧥',k:'leather',def:.03,gb:10,d:'짐승 가죽 옷. 받는 피해 -3%, 방어 게이지 +10'},
+  scale:{slot:'armor',t:2,n:'비늘 갑주',e:'🐉',k:'scale',def:.07,gb:25,d:'작은 비늘을 이어 붙인 갑옷. 받는 피해 -7%'},
+  ironA:{slot:'armor',t:3,n:'철갑주',e:'⛓️',k:'ironA',def:.11,gb:35,d:'두꺼운 철판 갑옷. 받는 피해 -11%'},
+  silverA:{slot:'armor',t:4,n:'은갑주',e:'🥈',k:'silverA',def:.16,gb:45,d:'은빛 깃털 투구와 갑옷. 받는 피해 -16%'},
+  goldA:{slot:'armor',t:5,n:'황금 갑주',e:'🥇',k:'goldA',def:.22,gb:60,d:'날개 투구와 황금 갑옷. 받는 피해 -22%'},
+  dagger:{slot:'sword',t:1,n:'단도',e:'🗡️',k:'dagger',m:.85,rad:46,cd:.27,kb:6,d:'짧지만 아주 빠르게 벤다'},
+  fur:{slot:'armor',t:1,n:'털옷',e:'🐻',k:'fur',def:.04,gb:20,d:'두툼한 털옷. 받는 피해 -4%, 방어 게이지 +20'},
  iron:{slot:'sword',t:1,n:'철검',e:'🗡️',k:'iron',m:1,rad:58,cd:.45,kb:16,d:'기본 칼'},
  steel:{slot:'sword',t:2,n:'강철검',e:'🗡️',k:'steel',m:1.3,rad:62,cd:.42,kb:18,d:'피해 +30%, 범위 조금 넓음'},
  axe:{slot:'sword',t:3,n:'전투 도끼',e:'🪓',k:'axe',m:2,rad:72,cd:.6,kb:26,d:'피해 2배, 아주 넓은 범위, 조금 느림'},
  great:{slot:'sword',t:4,n:'대검',e:'🗡️',k:'steel',m:2.4,rad:72,cd:.5,kb:22,d:'피해 2.4배, 넓은 범위'},
  holy:{slot:'sword',t:5,n:'빛의 검',e:'⚔️',k:'holy',m:3,rad:80,cd:.38,kb:22,d:'피해 3배, 빛나는 넓은 범위'},
- sp1:{slot:'sword',t:1,n:'나무 창',e:'🔱',k:'sp1',m:1.05,rad:80,cd:.5,kb:14,arc:.6,d:'사거리가 길지만 앞쪽 좁은 범위만 찌른다'},
- sp2:{slot:'sword',t:2,n:'철 창',e:'🔱',k:'sp2',m:1.4,rad:86,cd:.46,kb:16,arc:.6,d:'피해 +40%, 긴 사거리로 찌른다'},
- sp3:{slot:'sword',t:3,n:'전투 창',e:'🔱',k:'sp3',m:2.05,rad:94,cd:.5,kb:20,arc:.62,d:'피해 2배, 아주 긴 사거리'},
- sp4:{slot:'sword',t:4,n:'황금 창',e:'🔱',k:'sp4',m:2.55,rad:100,cd:.46,kb:22,arc:.65,d:'피해 2.5배, 금빛 창끝'},
- sp5:{slot:'sword',t:5,n:'빛의 창',e:'🔱',k:'sp5',m:3.15,rad:108,cd:.4,kb:24,arc:.7,d:'피해 3배, 가장 긴 사거리와 빛'},
+ sp1:{slot:'sword',t:1,n:'단창',e:'🔱',k:'sp1',m:1.05,rad:80,cd:.5,kb:14,arc:.6,d:'사거리가 길지만 앞쪽 좁은 범위만 찌른다'},
+ sp2:{slot:'sword',t:2,n:'철 장창',e:'🔱',k:'sp2',m:1.4,rad:86,cd:.46,kb:16,arc:.6,d:'피해 +40%, 긴 사거리로 찌른다'},
+ sp3:{slot:'sword',t:3,n:'전투 장창',e:'🔱',k:'sp3',m:2.05,rad:94,cd:.5,kb:20,arc:.62,d:'피해 2배, 아주 긴 사거리'},
+ sp4:{slot:'sword',t:4,n:'황금 장창',e:'🔱',k:'sp4',m:2.55,rad:100,cd:.46,kb:22,arc:.65,d:'피해 2.5배, 금빛 창끝'},
+ sp5:{slot:'sword',t:5,n:'빛의 장창',e:'🔱',k:'sp5',m:3.15,rad:108,cd:.4,kb:24,arc:.7,d:'피해 3배, 가장 긴 사거리와 빛'},
  wood:{slot:'bow',t:1,n:'나무 활',e:'🏹',k:'wood',m:1,sp:340,hits:2,w:.14,cd:.25,d:'기본 활'},
  long:{slot:'bow',t:2,n:'장궁',e:'🏹',k:'long',m:1.4,sp:420,hits:3,w:.12,cd:.24,d:'빠르고 적 셋을 꿰뚫음'},
- cross:{slot:'bow',t:3,n:'석궁',e:'🏹',k:'cross',m:2.2,sp:480,hits:3,w:.1,cd:.2,d:'강력한 볼트, 빠른 장전'},
- ironx:{slot:'bow',t:4,n:'철갑 석궁',e:'🏹',k:'cross',m:2.8,sp:520,hits:4,w:.1,cd:.18,d:'더 강한 볼트, 넷을 꿰뚫음'},
- goldx:{slot:'bow',t:5,n:'황금 석궁',e:'🏹',k:'goldx',m:3,sp:540,hits:4,w:.1,cd:.18,twin:1,d:'볼트 2발 동시, 넷을 꿰뚫음'},
+  jav1:{slot:'bow',t:1,n:'투창',e:'🔱',k:'jav1',m:1.25,sp:300,hits:3,w:.2,cd:.42,d:'무겁게 던져 셋을 꿰뚫지만 느리다'},
+  jav2:{slot:'bow',t:2,n:'철 투창',e:'🔱',k:'jav2',m:1.8,sp:360,hits:4,w:.18,cd:.4,d:'더 빠르고 강한 투창, 넷을 꿰뚫음'},
+  cross:{slot:'bow',t:3,n:'석궁',e:'🏹',k:'cross',m:1.4,sp:480,hits:3,w:.1,cd:.2,twin:1,d:'볼트 2발 동시, 셋을 꿰뚫음'},
+  ironx:{slot:'bow',t:4,n:'철갑 석궁',e:'🏹',k:'cross',m:1.7,sp:520,hits:4,w:.1,cd:.18,twin:1,d:'더 강한 볼트 2발 동시, 넷을 꿰뚫음'},
+  goldx:{slot:'bow',t:5,n:'황금 석궁',e:'🏹',k:'goldx',m:2,sp:540,hits:4,w:.1,cd:.18,twin:1,d:'빛나는 볼트 2발 동시, 넷을 꿰뚫음'},
  wood_s:{slot:'shield',t:1,n:'나무 방패',e:'🛡️',k:'wood',max:100,par:.25,rm:3,d:'방어 게이지 100'},
  iron_s:{slot:'shield',t:2,n:'철 방패',e:'🛡️',k:'iron',max:130,par:.28,rm:3,d:'방어 게이지 130, 튕겨내기 창 넓어짐'},
  bronze_s:{slot:'shield',t:3,n:'청동 방패',e:'🛡️',k:'bronze',max:150,par:.3,rm:3.5,d:'방어 게이지 150, 반사 3.5배'},
  gold_s:{slot:'shield',t:4,n:'황금 방패',e:'🛡️',k:'gold',max:180,par:.35,rm:4,d:'방어 게이지 180, 튕겨내기 4배 반사'},
  light_s:{slot:'shield',t:5,n:'빛의 방패',e:'🛡️',k:'light',max:230,par:.4,rm:5,d:'방어 게이지 230, 튕겨내기 5배 반사'},
- pray:{slot:'relic',t:2,n:'기도 묵주',e:'📿',d:'말씀 게이지 충전 +25% (3개까지 겹침)'},
+ pray:{slot:'relic',t:2,n:'십자가',e:'✝️',d:'말씀 게이지 충전 +25% (3개까지 겹침)'},
  lamp:{slot:'relic',t:2,n:'말씀의 등불',e:'🕯️',d:'경험치 +15% (3개까지 겹침)'},
  feather:{slot:'relic',t:2,n:'평안의 깃',e:'🪶',d:'이동 속도 +8% (3개까지 겹침)'},
  ring:{slot:'relic',t:3,n:'믿음의 반지',e:'💍',d:'최대 체력 +25 (3개까지 겹침)'},
  fire:{slot:'relic',t:3,n:'성령의 불',e:'🔥',d:'칼·화살 피해 +12% (3개까지 겹침)'},
  manna:{slot:'relic',t:3,n:'만나',e:'🍞',d:'초당 체력 0.4% 회복 (3개까지 겹침)'}};
-const SHC={leather:['#9a6a3a','#5a3a1e'],fur:['#b59a7a','#6b5a44'],wood:['#8b5a2b','#5a3a1e'],iron:['#aab4c4','#6b7688'],bronze:['#c98b4a','#7a4a1e'],gold:['#ffd34d','#b8860b'],light:['#ffffff','#9fd8ff']};
+const SHC={none:['#9a6a3a','#5a3a1e'],leather:['#9a6a3a','#5a3a1e'],fur:['#b59a7a','#6b5a44'],wood:['#8b5a2b','#5a3a1e'],iron:['#aab4c4','#6b7688'],bronze:['#c98b4a','#7a4a1e'],gold:['#ffd34d','#b8860b'],light:['#ffffff','#9fd8ff']};
 
 // ===== 전사 5명 (이름은 천사 이름. 시작 장비·특기가 다르다) =====
 const HEROES=[
@@ -150,29 +158,33 @@ const heroOf=()=>HEROES[S.hero]||{};
 // 전사 능력치: 영웅 배수(hp·pm·gm·def) × 레벨 × 유물 × 달란트 강화. 전투 시작(play)과 정비 화면이 같은 값을 쓴다.
 const UPS=[{k:'hp',n:'체력 단련',e:'❤️',d:'최대 체력 +12 (단계마다)'},{k:'arm',n:'전신갑주 강화',e:'🦺',d:'받는 피해 -3% (단계마다)'},{k:'sw',n:'말씀의 검 연마',e:'🗡️',d:'칼·화살 피해 +6% (단계마다)'},{k:'sh',n:'믿음의 방패',e:'🛡️',d:'방어 게이지 +5%, 회복 속도 +6% (단계마다)'}];
 const UPMAX=10,upCost=l=>30+25*l;
+// 장비 칸 보정: 옛 저장은 가죽옷·털옷이 방패 칸에 있었다 → 갑옷 칸으로 옮기고 방패 칸은 '방패 없음'으로 둔다. 빠졌거나 잘못된 칸은 기본값으로 채운다
+function fixEq(e){const ok=(id,sl)=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot===sl;
+ if(ok(e.shield,'armor')){if(!ok(e.armor,'armor'))e.armor=e.shield;e.shield='noshield'}
+ if(!ok(e.armor,'armor'))e.armor='leather';if(!ok(e.shield,'shield'))e.shield='noshield';if(!ok(e.sword,'sword'))e.sword='iron';if(!ok(e.bow,'bow'))e.bow='wood';return e}
 function statsOf(){const h=heroOf(),u=S.up,rl=id=>S.rel[id]||0;
- return{maxHp:Math.round((100+8*(lv()-1)+25*rl('ring'))*(h.hp||1))+12*u.hp,def:Math.min(.6,(h.def||0)+.03*u.arm),
-  atk:(1+.05*(lv()-1))*(1+.12*rl('fire'))*(h.pm||1)*(1+.06*u.sw),guardGauge:Math.round(ITEMS[S.eq.shield].max*(h.gm||1)*(1+.05*u.sh)),guardRegen:18*(1+.06*u.sh)}}
+ return{maxHp:Math.round((100+8*(lv()-1)+25*rl('ring'))*(h.hp||1))+12*u.hp,def:Math.min(.6,(h.def||0)+(ITEMS[fixEq(S.eq).armor].def||0)+.03*u.arm),
+  atk:(1+.05*(lv()-1))*(1+.12*rl('fire'))*(h.pm||1)*(1+.06*u.sw),guardGauge:Math.round((ITEMS[fixEq(S.eq).shield].max+(ITEMS[S.eq.armor].gb||0))*(h.gm||1)*(1+.05*u.sh)),guardRegen:18*(1+.06*u.sh)}}
 
 // ===== 상태·성장 =====
 // 진행은 이름별로 따로 저장한다(같은 기기에서 다른 이름 = 새 용사, 같은 이름 = 이어하기).
-const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:['iron','wood','wood_s'],rel:{},tal:0,up:{hp:0,arm:0,sw:0,sh:0},hs:{}});
+const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',armor:'leather',shield:'noshield'},inv:['iron','wood','leather','noshield'],rel:{},tal:0,up:{hp:0,arm:0,sw:0,sh:0},hs:{}});
 const normName=n=>String(n||'').normalize('NFC').trim().replace(/\s+/g,' ').slice(0,10);
 const PK=n=>'armorWar3:p:'+n.toLowerCase();
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 // 저장·불러오기 데이터는 믿지 않고 허용 목록으로 다시 만든다(진행 코드에 이상한 값이 들어 있어도 안전)
 // 전사 한 명의 값(경험치·장비·아이템함·유물·강화 단계)을 허용 목록으로 다시 만든다
-function cleanHero(o){const d={xp:Math.max(0,Math.min(1e7,Math.floor(+o.xp)||0)),eq:{sword:'iron',bow:'wood',shield:'wood_s'},inv:[],rel:{},up:{hp:0,arm:0,sw:0,sh:0}};
- if(o.eq&&typeof o.eq==='object')for(const sl of['sword','bow','shield']){const id=o.eq[sl];if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot===sl)d.eq[sl]=id}
+function cleanHero(o){const d={xp:Math.max(0,Math.min(1e7,Math.floor(+o.xp)||0)),eq:{sword:'iron',bow:'wood',armor:'leather',shield:'noshield'},inv:[],rel:{},up:{hp:0,arm:0,sw:0,sh:0}};
+ if(o.eq&&typeof o.eq==='object'){for(const sl of['sword','bow','armor','shield']){const id=o.eq[sl];if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&(ITEMS[id].slot===sl||(sl==='shield'&&ITEMS[id].slot==='armor')))d.eq[sl]=id}fixEq(d.eq)}
  if(Array.isArray(o.inv))for(const id of o.inv)if(typeof id==='string'&&Object.prototype.hasOwnProperty.call(ITEMS,id)&&ITEMS[id].slot!=='relic'&&!d.inv.includes(id))d.inv.push(id);
- for(const sl of['sword','bow','shield'])if(!d.inv.includes(d.eq[sl]))d.inv.push(d.eq[sl]); // 쓰던 장비는 항상 아이템함에 있다
+ for(const sl of['sword','bow','armor','shield'])if(!d.inv.includes(d.eq[sl]))d.inv.push(d.eq[sl]); // 쓰던 장비는 항상 아이템함에 있다
  if(o.rel&&typeof o.rel==='object')for(const id of Object.keys(ITEMS))if(ITEMS[id].slot==='relic'){const n=Math.floor(+o.rel[id])||0;if(n>0)d.rel[id]=Math.min(3,n)}
  if(o.up&&typeof o.up==='object')for(const k of['hp','arm','sw','sh'])d.up[k]=Math.max(0,Math.min(UPMAX,Math.floor(+o.up[k])||0));
  return d}
 // 전사 교체: 지금 전사의 값을 보관함(hs)에 넣고 고른 전사의 값을 꺼낸다. 처음 쓰는 전사는 레벨 1과 시작 장비로 시작한다
 const HFIELDS=['xp','eq','inv','rel','up'],cp=v=>JSON.parse(JSON.stringify(v));
-function freshHero(i){const t=HEROES[i].st;return{xp:0,eq:{sword:t[0],bow:t[1],shield:t[2]},inv:t.slice(),rel:{},up:{hp:0,arm:0,sw:0,sh:0}}}
+function freshHero(i){const t=HEROES[i].st;return{xp:0,eq:{sword:t[0],bow:t[1],armor:t[2],shield:'noshield'},inv:t.concat('noshield'),rel:{},up:{hp:0,arm:0,sw:0,sh:0}}}
 function heroData(i){return i===S.hero?{xp:S.xp,eq:S.eq,inv:S.inv,rel:S.rel,up:S.up}:S.hs[i]||freshHero(i)}
 function switchHero(i){if(!HEROES[i]||i===S.hero)return;if(S.hero>=0)S.hs[S.hero]=cp(Object.fromEntries(HFIELDS.map(f=>[f,S[f]])));const d=cp(S.hs[i]||freshHero(i));delete S.hs[i];for(const f of HFIELDS)S[f]=d[f];S.hero=i;save()}
 function sanitize(o){const d=DEF();if(!o||typeof o!=='object')return d;
@@ -196,7 +208,7 @@ const RANKS=['훈련병','파수꾼','뜻을 정한 자','사자굴 생존자','
 const rank=()=>RANKS[Math.min(Math.floor((lv()-1)/3),RANKS.length-1)];
 const grade=()=>{const l=lv();return l>=24?['빛','g4','#ffffff']:l>=16?['금','g3','#ffd34d']:l>=8?['강철','g2','#5ec1ff']:['철','g1','#9aa4b2']};
 function gain(n){const b=lv();S.xp+=n;save();return lv()>b}
-function gearOf(){const h=heroOf(),g={sword:{...ITEMS[S.eq.sword]},bow:{...ITEMS[S.eq.bow]},shield:{...ITEMS[S.eq.shield]}};
+function gearOf(){const h=heroOf(),e=fixEq(S.eq),g={sword:{...ITEMS[e.sword]},bow:{...ITEMS[e.bow]},armor:{...ITEMS[e.armor]},shield:{...ITEMS[e.shield]}};
  g.sword.rad*=h.rm||1;g.sword.cd*=h.cdm||1;g.bow.cd*=h.cdm||1;g.bow.hits+=h.bh||0;g.shield.max=statsOf().guardGauge;g.shield.par+=h.par||0;return g}
 const gearLine=()=>{const g=gearOf();return `${g.sword.e} ${g.sword.n} · ${g.bow.e} ${g.bow.n} · ${g.shield.e} ${g.shield.n}`};
 const relLine=()=>Object.entries(S.rel).filter(([,n])=>n>0).map(([id,n])=>`${ITEMS[id].e}×${n}`).join(' ');
@@ -240,15 +252,15 @@ function stageOf(i,r){const b=BOOKS[i],g=GROUPS[b.g],T=GATE[i];
 
 // ===== 카드 화면 =====
 const go=h=>{document.documentElement.classList.remove('inplay');$('#play').style.display='none';$('#app').style.display='block';$('#app').innerHTML=h;window.scrollTo(0,0);paintFigs()};
-function hd(){const[g,c]=grade(),l=lvl(S.xp);return `<div class="card hd"><div class="avatar ${c}">${HERO_ART[S.hero]?heroFig(S.hero,ITEMS[S.eq.shield].t,56):heroOf().e||'🛡️'}</div><div style="flex:1"><b>${esc(S.name)} · Lv${l.L}</b> <span class="mut">${rank()}</span><div class="bar"><i style="width:${l.cur/l.need*100}%"></i></div><small>갑주 등급 ${g} · 다음 레벨까지 ${l.need-l.cur}XP</small><br><small>${gearLine()} ${relLine()}</small><br><small>🪙 ${S.tal} 달란트</small></div></div>`}
+function hd(){const[g,c]=grade(),l=lvl(S.xp);return `<div class="card hd"><div class="avatar ${c}">${HERO_ART[S.hero]?heroFig(S.hero,ITEMS[fixEq(S.eq).armor].t,56):heroOf().e||'🛡️'}</div><div style="flex:1"><b>${esc(S.name)} · Lv${l.L}</b> <span class="mut">${rank()}</span><div class="bar"><i style="width:${l.cur/l.need*100}%"></i></div><small>갑주 등급 ${g} · 다음 레벨까지 ${l.need-l.cur}XP</small><br><small>${gearLine()} ${relLine()}</small><br><small>🪙 ${S.tal} 달란트</small></div></div>`}
 function titleScreen(){const ns=names();
- go(`<div class="card c"><img class="hero" src="img/hero.png" alt="" onerror="this.remove()"><div class="big">🛡️⚔️🏹</div><h1>말씀 용사</h1><p class="sub">12개 관문을 지나 어둠의 왕들을 무찌르는 액션 RPG<br>에덴동산에서 최후의 결전까지, 모든 길은 예수님께 이어집니다</p>${ns.length?`<div class="mut" style="text-align:left"><small>이 기기의 용사 (누르면 이어하기)</small></div>${ns.map((n,i)=>{const p=loadProfile(n),h=p&&HEROES[p.hero];return `<div class="row" style="align-items:stretch"><button class="btn stage" style="flex:1;margin:4px 0" onclick="enterHero(${i})">${heroFig(p?p.hero:-1,p?ITEMS[p.eq.shield].t:0,48)}<span style="flex:1;text-align:left"><b>${esc(n)}</b>${h?' · '+h.n:''}<br><small class="mut">${p?`Lv${lvl(p.xp).L} · ${p.cleared.length}/${BOOKS.length}관문`:'읽을 수 없는 저장'}</small></span></button><button class="btn" style="width:56px;flex:none;margin:4px 0" onclick="delHero(${i})" aria-label="삭제">🗑️</button></div>`}).join('')}`:''}<button class="btn gold" onclick="newHero()">➕ 새 용사 만들기</button>${/KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)?'<div class="why" style="text-align:left">⚠️ 앱 안의 브라우저에서는 주소창이 화면을 가려요. 오른쪽 아래 ⋯(또는 공유) → <b>다른 브라우저로 열기</b>로 사파리·크롬에서 열어 주세요.</div>':''}${isApp()?'':'<button class="btn" onclick="installApp()" style="text-align:center">📲 앱으로 설치하기 (주소창 없이 전체 화면)</button><div id="im" class="mut" style="font-size:13px"></div>'}</div>`)}
+ go(`<div class="card c"><img class="hero" src="img/hero.png" alt="" onerror="this.remove()"><div class="big">🛡️⚔️🏹</div><h1>말씀 용사</h1><p class="sub">12개 관문을 지나 어둠의 왕들을 무찌르는 액션 RPG<br>에덴동산에서 최후의 결전까지, 모든 길은 예수님께 이어집니다</p>${ns.length?`<div class="mut" style="text-align:left"><small>이 기기의 용사 (누르면 이어하기)</small></div>${ns.map((n,i)=>{const p=loadProfile(n),h=p&&HEROES[p.hero];return `<div class="row" style="align-items:stretch"><button class="btn stage" style="flex:1;margin:4px 0" onclick="enterHero(${i})">${heroFig(p?p.hero:-1,p?ITEMS[p.eq.armor].t:0,48)}<span style="flex:1;text-align:left"><b>${esc(n)}</b>${h?' · '+h.n:''}<br><small class="mut">${p?`Lv${lvl(p.xp).L} · ${p.cleared.length}/${BOOKS.length}관문`:'읽을 수 없는 저장'}</small></span></button><button class="btn" style="width:56px;flex:none;margin:4px 0" onclick="delHero(${i})" aria-label="삭제">🗑️</button></div>`}).join('')}`:''}<button class="btn gold" onclick="newHero()">➕ 새 용사 만들기</button>${/KAKAOTALK|NAVER|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)?'<div class="why" style="text-align:left">⚠️ 앱 안의 브라우저에서는 주소창이 화면을 가려요. 오른쪽 아래 ⋯(또는 공유) → <b>다른 브라우저로 열기</b>로 사파리·크롬에서 열어 주세요.</div>':''}${isApp()?'':'<button class="btn" onclick="installApp()" style="text-align:center">📲 앱으로 설치하기 (주소창 없이 전체 화면)</button><div id="im" class="mut" style="font-size:13px"></div>'}</div>`)}
 function enterHero(i){const n=names()[i],p=n&&loadProfile(n);if(!p)return titleScreen();S=p;save();S.hero<0?heroScreen('first'):S.seen?map():armorScreen(true)}
 function newHero(){heroScreen('new')}
 function nameScreen(i){const h=HEROES[i];if(!h)return newHero();go(`<div class="card c"><div class="big">${heroFig(i,ITEMS[h.st[2]].t,96)}</div><h2 style="color:${h.col}">${h.n} · ${h.t}</h2><p class="mut">${h.d}</p><input id="nm" maxlength="10" placeholder="내 용사 이름" oninput="nameHint()"><div id="nh" class="mut" style="min-height:24px"></div><button class="btn gold" onclick="start(${i})">출정하기</button><button class="btn" onclick="newHero()">← 전사 다시 고르기</button></div>`)}
 function nameHint(){const n=normName($('#nm').value);$('#nh').innerHTML=!n?'':loadProfile(n)?`⚠️ 이미 있는 이름입니다. 다른 이름을 입력하세요`:`🆕 새 용사 「${esc(n)}」(으)로 시작합니다`}
 function start(i){const n=normName($('#nm').value);if(!n){$('#nh').innerHTML='이름을 입력하세요';return}if(loadProfile(n))return nameHint();
- const t=HEROES[i].st;S=DEF();S.name=n;S.hero=i;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice();save();armorScreen(true)}
+ const t=HEROES[i].st;S=DEF();S.name=n;S.hero=i;S.eq={sword:t[0],bow:t[1],armor:t[2],shield:'noshield'};S.inv=t.concat('noshield');save();armorScreen(true)}
 function delHero(i){const n=names()[i];if(!n||!confirm(`「${n}」 용사를 삭제할까요?\n진행이 모두 사라지고 되돌릴 수 없습니다.`))return;
  try{localStorage.removeItem(PK(n))}catch(e){}lsSet('armorWar3:names',JSON.stringify(names().filter(x=>x!==n)));if(S.name===n)S=DEF();titleScreen()}
 // ----- 진행 코드: 다른 기기로 옮기기 -----
@@ -272,14 +284,14 @@ function upgradeScreen(msg){const ss=statsOf();
 function buyUp(k){if(!UPS.some(u=>u.k===k))return;const l=S.up[k],c=upCost(l);if(l>=UPMAX||S.tal<c)return upgradeScreen('달란트가 부족하거나 이미 최고 단계입니다.');S.tal-=c;S.up[k]=l+1;save();SFX.good();upgradeScreen('✅ '+UPS.find(u=>u.k===k).n+' Lv.'+(l+1)+'!')}
 function testScreen(){go(hd()+`<div class="card"><h2>⚔️ 시험 전투</h2><p class="mut">책 진행과 상관없이 새 보스와 바로 싸워 봅니다. 경험치·달란트·책 정복은 없습니다.</p></div><button class="btn stage" onclick="testBoss('rd')"><span class="e">🐲</span><span style="flex:1;text-align:left"><b>큰 붉은 용</b><br><small class="mut">요한계시록 12장 · 중간 보스</small></span></button><button class="btn stage" onclick="testBoss('lu')"><span class="e">😈</span><span style="flex:1;text-align:left"><b>루시퍼</b><br><small class="mut">타락한 빛의 천사 · 최종 보스</small></span></button><button class="btn" onclick="map()">돌아가기</button>`)}
 function testBoss(k){play(k==='rd'?10:11,'tb')}
-function sortiePicker(i){return `<div class="card"><b>🪽 출전 전사</b> <small class="mut">전사마다 레벨·장비가 따로입니다</small><div class="row">${HEROES.map((h,j)=>{const d=heroData(j),on=j===S.hero;return `<button class="btn" style="flex:1;padding:6px 2px;text-align:center;${on?`border-color:${h.col};background:${h.col}33`:''}" onclick="sortie(${j},${i})">${heroFig(j,ITEMS[d.eq.shield].t,40)}<br><small>${h.n}</small><br><small class="mut">Lv${lvl(d.xp).L}</small></button>`}).join('')}</div></div>`}
+function sortiePicker(i){return `<div class="card"><b>🪽 출전 전사</b> <small class="mut">전사마다 레벨·장비가 따로입니다</small><div class="row">${HEROES.map((h,j)=>{const d=heroData(j),on=j===S.hero;return `<button class="btn" style="flex:1;padding:6px 2px;text-align:center;${on?`border-color:${h.col};background:${h.col}33`:''}" onclick="sortie(${j},${i})">${heroFig(j,ITEMS[fixEq(d.eq).armor].t,40)}<br><small>${h.n}</small><br><small class="mut">Lv${lvl(d.xp).L}</small></button>`}).join('')}</div></div>`}
 function sortie(j,i){switchHero(j);intro(i)}
 function intro(i){const s=stageOf(i),b=BOOKS[i],rr='';go(hd()+`<div class="card"><div class="c big" id="bi">${BOSS[s.ba].e}</div><img class="hero" src="img/${BOSS[s.ba].art}.png" alt="" style="width:200px" onload="document.getElementById('bi').style.display='none'" onerror="this.remove()"><h2 class="c">관문 ${i+1} · ${b.n}</h2><div class="c"><small>${b.ch} · 적 「${s.boss.n}」</small></div><p class="intro">${esc(s.intro)}</p><div class="verse"><small>이 관문의 핵심 말씀</small><br>"${esc(b.vt)}"<br><small>${b.vr}</small></div>${sortiePicker(i)}<button class="btn gold" onclick="play(${i}${rr})">전투 시작</button><button class="btn" onclick="goLand()" style="text-align:center">📱 가로 화면으로 플레이</button><div id="lm" class="mut" style="font-size:13px"></div><button class="btn" onclick="map()">돌아가기</button></div>`)}
 function heroScreen(mode){go(`<div class="card"><h2>🪽 ${mode==='new'?'어떤 전사로 시작할까요?':'전사를 고르세요'}</h2><p class="mut">${mode==='new'?'다섯 전사는 특기와 시작 장비가 다릅니다. 고른 뒤 내 용사 이름을 정합니다.':'전사마다 레벨·경험치·장비가 따로입니다. 처음 쓰는 전사는 레벨 1과 시작 장비로 시작하고, 클리어한 관문과 달란트는 함께 씁니다.'}</p>${HEROES.map((h,i)=>`<button class="btn stage" style="border-color:${h.col}" onclick="pickHero(${i},'${mode}')">${heroFig(i,ITEMS[h.st[2]].t,56)}<span style="flex:1;text-align:left"><b style="color:${h.col}">${h.n}</b> · ${h.t}${mode==='new'?'':` · Lv${lvl(heroData(i).xp).L}${i===S.hero?' (출전 중)':''}`}<br><small class="mut">${h.d}</small><br><small>시작 장비: ${h.st.map(id=>ITEMS[id].n).join(' · ')}</small></span></button>`).join('')}${mode==='new'?'<button class="btn" onclick="titleScreen()">← 처음으로</button>':''}</div>`)}
-function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);if(S.hero<0){S.hero=i;if(!S.cleared.length){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],shield:t[2]};S.inv=t.slice()}}else switchHero(i);save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
+function pickHero(i,mode){if(!HEROES[i])return;if(mode==='new')return nameScreen(i);if(S.hero<0){S.hero=i;if(!S.cleared.length){const t=HEROES[i].st;S.eq={sword:t[0],bow:t[1],armor:t[2],shield:'noshield'};S.inv=t.concat('noshield')}}else switchHero(i);save();mode==='first'?(S.seen?map():armorScreen(true)):map()}
 // 창세기: 에덴동산에서 방주 터까지 지역을 골라 싸운다
 function equipItem(id){const it=ITEMS[id];if(!it||it.slot==='relic'||!S.inv.includes(id))return;S.eq[it.slot]=id;save();invScreen()}
-function invScreen(){const SL=[['sword','⚔️ 근접 무기'],['bow','🏹 원거리 무기'],['shield','🛡️ 방어구·옷']],rl=Object.entries(S.rel).filter(([,n])=>n>0);
+function invScreen(){const SL=[['sword','⚔️ 근접 무기'],['bow','🏹 원거리 무기'],['armor','🦺 갑옷'],['shield','🛡️ 방패']],rl=Object.entries(S.rel).filter(([,n])=>n>0);
  go(hd()+`<div class="card"><h2>🎒 아이템함</h2><p class="mut">얻은 장비를 눌러 장착합니다. 칸마다 하나만 장착되고, 안 쓰는 장비도 여기 남아 있어 언제든 바꿀 수 있습니다.</p></div>`+SL.map(([sl,t])=>`<div class="card"><b>${t}</b>${S.inv.filter(id=>ITEMS[id].slot===sl).sort((a,b)=>ITEMS[b].t-ITEMS[a].t).map(id=>{const it=ITEMS[id],[r,c]=RAR[it.t],on=S.eq[sl]===id;return `<button class="loot" onclick="equipItem('${id}')" style="border-color:${c};${on?'box-shadow:0 0 0 2px var(--gold)':''}"><span style="font-size:34px">${it.e}</span><div><b style="color:${c}">[${r}] ${esc(it.n)}</b>${on?' <span class="ok">✔ 장착 중</span>':''}<br><small>${esc(it.d)}</small></div></button>`}).join('')}</div>`).join('')+`<div class="card"><b>📿 유물 (자동 적용)</b>${rl.length?rl.map(([id,n])=>`<div style="margin:6px 0">${ITEMS[id].e} <b>${esc(ITEMS[id].n)}</b> ×${n}<br><small class="mut">${esc(ITEMS[id].d)}</small></div>`).join(''):'<p class="mut">아직 없습니다. 책을 깨고 말씀 문제를 풀면 얻을 수 있어요.</p>'}</div><button class="btn" onclick="map()">돌아가기</button>`)}
 function codex(){go(`<div class="card"><h2>📖 말씀 도감</h2>${S.cleared.length?[...S.cleared].sort((a,b)=>a-b).map(i=>{const b=BOOKS[i];return `<div class="verse"><b>${b.n}</b> <small>${b.vr}</small><br>"${esc(b.vt)}"<br><span style="color:#9fd8ff;font-size:14px">✝️ ${esc(b.j)}</span></div>`}).join(''):'<p class="mut">책을 정복하면 말씀이 여기에 쌓입니다.</p>'}<button class="btn" onclick="map()">돌아가기</button></div>`)}
 
@@ -349,14 +361,15 @@ const cv=$('#cv');let cx=cv.getContext('2d');cv.width=W*2;cv.height=H*2;cx.scale
 let G=null,last=0,land=false;
 // 화면 크기는 '지금 실제로 보이는 영역'(visualViewport) 기준이다. 주소창·도구막대가 가리는 부분을 빼고, 폰의 노치 안쪽 여백(safe area)은 HUD에서 비켜 그린다.
 const vpd=()=>{const v=window.visualViewport;return v?{w:v.width,h:v.height,x:v.offsetLeft,y:v.offsetTop}:{w:innerWidth,h:innerHeight,x:0,y:0}};
-function fitPlay(L){const v=vpd(),st=stageEl.style;if(L){st.left=Math.round(v.x)+'px';st.top=Math.round(v.y)+'px';st.width=Math.round(v.w)+'px';st.height=Math.round(v.h)+'px'}else st.left=st.top=st.width=st.height=''}
+function fitPlay(L,nw,nh){const v=vpd(),st=stageEl.style;if(L){st.position='';st.margin='';st.zIndex='';st.left=Math.round(v.x)+'px';st.top=Math.round(v.y)+'px';st.width=Math.round(v.w)+'px';st.height=Math.round(v.h)+'px'}
+ else{let sw=v.w,sh=v.w*nh/nw;if(sh>v.h){sh=v.h;sw=sh*nw/nh}st.position='fixed';st.margin='0';st.zIndex='10';st.left=Math.round(v.x+(v.w-sw)/2)+'px';st.top=Math.round(v.y+(v.h-sh)/2)+'px';st.width=Math.round(sw)+'px';st.height=Math.round(sh)+'px'}}
 let SA={l:0,t:0,r:0,b:0};
 function readSA(){const d=$('#sa');if(!d)return;const cs=getComputedStyle(d),r=stageEl.getBoundingClientRect(),k=r.width?W/r.width:1;SA={l:(parseFloat(cs.paddingLeft)||0)*k,t:(parseFloat(cs.paddingTop)||0)*k,r:(parseFloat(cs.paddingRight)||0)*k,b:(parseFloat(cs.paddingBottom)||0)*k}}
-function applyLayout(force){const vp=vpd(),L=vp.w>vp.h*1.05,nw=L?Math.max(400,Math.min(760,Math.round(300*vp.w/vp.h))):360;fitPlay(L);
- if(!force&&L===land&&Math.abs(nw-W)<=16){readSA();return}
- const ow=W,oh=H;land=L;W=nw;H=L?300:600;HZ=Math.round(H*.217);
+function applyLayout(force){const vp=vpd(),L=vp.w>vp.h*1.05,nw=L?Math.max(400,Math.min(760,Math.round(300*vp.w/vp.h))):360,nh=L?300:Math.max(500,Math.min(900,Math.round(360*vp.h/vp.w)));fitPlay(L,nw,nh);
+ if(!force&&L===land&&Math.abs(nw-W)<=16&&nh===H){readSA();return}
+ const ow=W,oh=H;land=L;W=nw;H=nh;HZ=Math.round(H*.217);
  cv.width=W*2;cv.height=H*2;cx.setTransform(2,0,0,2,0,0);document.body.classList.toggle('land',L);BGid=-1;VIG=null;readSA();
- if(G&&ow!==W){const kx=W/ow,ky=H/oh;[G.p,...G.en,...G.ps,...G.es,...G.pt,...G.ri,...G.fx,...G.amb].forEach(o=>{o.x*=kx;o.y*=ky});if(G.mark){G.mark.x*=kx;G.mark.y*=ky}for(const e of G.en)if(e.atk&&e.atk.x!==undefined){e.atk.x*=kx;e.atk.y*=ky}}iosHint()}
+ if(G&&(ow!==W||oh!==H)){const kx=W/ow,ky=H/oh;[G.p,...G.en,...G.ps,...G.es,...G.pt,...G.ri,...G.fx,...G.amb].forEach(o=>{o.x*=kx;o.y*=ky});if(G.mark){G.mark.x*=kx;G.mark.y*=ky}for(const e of G.en)if(e.atk&&e.atk.x!==undefined){e.atk.x*=kx;e.atk.y*=ky}}iosHint()}
 addEventListener('resize',()=>{if(G&&!G.over)applyLayout()});
 document.addEventListener('fullscreenchange',()=>{if(G&&!G.over)setTimeout(applyLayout,150)});
 if(window.visualViewport){const onVV=()=>{if(G&&!G.over){window.scrollTo(0,0);applyLayout()}};visualViewport.addEventListener('resize',onVV);visualViewport.addEventListener('scroll',onVV)}
@@ -633,7 +646,11 @@ function bg(){if(BGid!==G.i){const c=document.createElement('canvas');c.width=W*
 // 관문 배경 그림(img/bg_<관문>.jpg): 화면을 가득 덮게 맞추고(가로 화면은 땅이 있는 아래쪽 띠를 보여 준다), 아래를 살짝 어둡게 해 캐릭터·체력 막대가 잘 보이게 한다. 안 불러와지면 예전 코드 배경.
 const BGI={};
 function bgImg(i){if(!BGI[i]){const im=new Image(),o={im,ok:false};im.onload=()=>{o.ok=true;BGid=-1};im.onerror=()=>{};im.src='img/bg_'+i+'.jpg';BGI[i]=o}return BGI[i]}
-function bgCover(x,im){const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(W/iw,H/ih),vw=W/sc,vh=H/sc,sx=(iw-vw)/2,sy=Math.max(0,Math.min(ih-vh,ih*(W>H?.5:.62)-vh/2));x.drawImage(im,sx,sy,vw,vh,0,0,W,H);
+function bgContain(x,im){const iw=im.naturalWidth,ih=im.naturalHeight,sc=H/ih,dw=iw*sc,dx=(W-dw)/2,t=document.createElement('canvas');t.width=24;t.height=Math.max(8,Math.round(24*H/W));const q=t.getContext('2d');q.imageSmoothingQuality='high';
+ const cs=Math.max(24/iw,t.height/ih);q.drawImage(im,(iw-24/cs)/2,(ih-t.height/cs)/2,24/cs,t.height/cs,0,0,24,t.height);x.imageSmoothingEnabled=true;x.drawImage(t,0,0,W,H);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);
+ const o=document.createElement('canvas');o.width=Math.ceil(dw*2);o.height=H*2;const y=o.getContext('2d');y.drawImage(im,0,0,o.width,o.height);y.globalCompositeOperation='destination-in';const m=y.createLinearGradient(0,0,o.width,0),e=Math.min(.16,40/dw);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(e,'rgba(0,0,0,1)');m.addColorStop(1-e,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=m;y.fillRect(0,0,o.width,o.height);
+ x.drawImage(o,dx,0,dw,H);const g=x.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+function bgCover(x,im){if(W>H)return bgContain(x,im);const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(W/iw,H/ih),vw=W/sc,vh=H/sc,sx=(iw-vw)/2,sy=Math.max(0,Math.min(ih-vh,ih*(W>H?.5:.62)-vh/2));x.drawImage(im,sx,sy,vw,vh,0,0,W,H);
  const g=x.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(0,0,W,H)}
 function vignette(){if(!VIG){VIG=document.createElement('canvas');VIG.width=W;VIG.height=H;const x=VIG.getContext('2d'),g=x.createRadialGradient(W/2,H*.52,H*.2,W/2,H*.52,H*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(0,0,W,H)}cx.drawImage(VIG,0,0)}
 function rays(){const th=G.st.th;if(th.norays)return;const a=.05+.03*Math.sin(G.t*.7);cx.save();cx.globalCompositeOperation='lighter';
@@ -671,6 +688,7 @@ function sword(hx,hy,ang,glow,k){cx.save();cx.translate(hx,hy);cx.rotate(ang);if
 
  const WI=k==='fist'?null:wimg('w_sword_'+k);if(WI){const h=WSWL[k]||50,w=h*WI.naturalWidth/WI.naturalHeight;if(k==='holy'){cx.shadowColor='#fff6c8';cx.shadowBlur=glow?22:14}cx.translate(-8,0);const TT=G.gear.sword.t||0;if(TT===3){cx.shadowColor='#9fd0ff';cx.shadowBlur=7}else if(TT===4){cx.shadowColor='#ffd34d';cx.shadowBlur=9}cx.save();cx.rotate(1.5708);cx.drawImage(WI,-w/2,-h,w,h);cx.restore();cx.shadowBlur=0;rareFx(TT,0,0,1,0,h,3);cx.restore();return}
  if(k==='fist'){if(!heroArt()){cx.fillStyle='#f1c9a0';cx.strokeStyle='#c99a6a';cx.lineWidth=1.5;cx.beginPath();cx.arc(12,0,7,0,6.283);cx.fill();cx.stroke()}}
+ else if(k==='dagger'){cx.fillStyle='#5a3a1e';cx.fillRect(-4,-2,10,4);cx.fillStyle='#caa23c';cx.fillRect(5,-5,3,10);const g=cx.createLinearGradient(0,-3,0,3);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#9aa6bd');cx.fillStyle=g;cx.beginPath();cx.moveTo(8,-3.2);cx.lineTo(30,-.8);cx.lineTo(35,0);cx.lineTo(30,.8);cx.lineTo(8,3.2);cx.fill()}
  else if(k.startsWith('sp')){drawSpear(k,glow)}
  else if(k==='stone'){cx.fillStyle='#6a3f1c';cx.fillRect(-6,-2,34,4);cx.fillStyle='#8d8f94';cx.strokeStyle='#55575c';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(22,-4);cx.lineTo(30,-14);cx.lineTo(40,-8);cx.lineTo(38,8);cx.lineTo(28,12);cx.closePath();cx.fill();cx.stroke()}
  else if(k==='farm'){cx.fillStyle='#8b5a2b';cx.fillRect(-6,-2,40,4);cx.strokeStyle='#cfd5df';cx.lineWidth=4;cx.beginPath();cx.arc(30,-12,14,.4,2.6);cx.stroke()}
@@ -682,6 +700,7 @@ function sword(hx,hy,ang,glow,k){cx.save();cx.translate(hx,hy);cx.rotate(ang);if
   cx.shadowBlur=0;cx.fillStyle=holy?'#ffe28a':'#d4a72c';cx.fillRect(2,-7,4,14);cx.fillStyle='#6a3f1c';cx.fillRect(-8,-2,11,4)}
  cx.restore()}
 function bow(hx,hy,ang,pull,k){cx.save();cx.translate(hx,hy);cx.rotate(ang);
+ if(k&&k.startsWith('jav')){cx.translate(-Math.min(pull,14)*.9,0);cx.scale(.78,.78);drawSpear('sp'+k[3],0);cx.restore();return}
  const BI=k==='sling'?null:wimg('w_bow_'+k);
  if(BI){const ar=BI.naturalWidth/BI.naturalHeight;
   if(k==='cross'||k==='goldx'){const h=46,w=h*ar;cx.save();cx.translate(-6,0);cx.rotate(1.5708);if(k==='goldx'){cx.shadowColor='#ffd34d';cx.shadowBlur=12}cx.drawImage(BI,-w/2,-h,w,h);cx.restore();cx.shadowBlur=0;rareFx(G.gear.bow.t||0,-6,0,1,0,h,3)}
@@ -723,19 +742,25 @@ function heroPost(){const i=S.hero,hc=heroOf().col;
 const gearScale=hi=>hi===3?.85:1; // 라엘(소녀 체형)은 투구·흉갑을 작게
 const GEAR_COL=[null,['#d49a5a','#7a4a1e'],['#b8c2d2','#6b7688'],['#f1f5fb','#9fb0c8'],['#ffd34d','#b8860b'],['#fff6c0','#e0a800']];
 const HELM_G=[[3.9,0,0],[4.8,.6,1.6],[4.4,0,.8],[4.8,1.4,3],[4.8,1.2,3.4]]; // 전사별 [머리 반폭, 투구 내림, 흉갑 내림]: 그림마다 머리 크기와 목 위치가 달라 얼굴을 가리지 않게 맞춘다
-function gearOver(t,sc,hi){if(t<1)return;const HG=HELM_G[hi]||[4.5,0,0],hw=HG[0];const c=GEAR_COL[Math.min(5,t)],gold=t>=4;cx.save();if(sc&&sc!==1){cx.translate(0,-24);cx.scale(sc,sc);cx.translate(0,24)}
- if(gold){cx.shadowColor=t>=5?'#fff3a0':'#ffd34d';cx.shadowBlur=t>=5?8:4}
+function gearOver(T,sc,hi){if(T<1)return;const t=[0,1,2,2,3,4][T],halo=T>=5,scl=T===2,HG=HELM_G[hi]||[4.5,0,0],hw=HG[0];const c=scl?['#c9a064','#6e4b24']:GEAR_COL[Math.min(5,t)],gold=t>=4; // 갑주 등급 T: 1 가죽옷, 2 비늘, 3 철, 4 은, 5 황금(후광)
+ cx.save();if(sc&&sc!==1){cx.translate(0,-24);cx.scale(sc,sc);cx.translate(0,24)}
+ if(gold){cx.shadowColor=halo?'#fff3a0':'#ffd34d';cx.shadowBlur=halo?8:4}
  const g=cx.createLinearGradient(-7,0,7,0);g.addColorStop(0,c[1]);g.addColorStop(.35,c[0]);g.addColorStop(.7,c[0]);g.addColorStop(1,c[1]);
- const fs=()=>{cx.fillStyle=g;cx.strokeStyle=c[1];cx.lineWidth=.7;cx.fill();cx.stroke()},hl='rgba(255,255,255,.55)',gem=t>=5?'#7fe8ff':t>=4?'#e0443a':'#c0392b';
+ const fs=()=>{cx.fillStyle=g;cx.strokeStyle=c[1];cx.lineWidth=.7;cx.fill();cx.stroke()},hl='rgba(255,255,255,.55)',gem=halo?'#7fe8ff':t>=4?'#e0443a':'#c0392b';
  // 갑옷: 몸통 앞판+어깨 보호대. 얼굴·팔은 가리지 않는다
  cx.save();cx.translate(0,HG[2]);
- if(t===1){cx.beginPath();cx.moveTo(-6.3,-27);cx.lineTo(6.3,-27);cx.lineTo(5.4,-13);cx.lineTo(0,-11.5);cx.lineTo(-5.4,-13);cx.closePath();fs();cx.strokeStyle='#5a3a1e';cx.lineWidth=.9;cx.beginPath();cx.moveTo(-5.6,-26.5);cx.lineTo(4.4,-12.5);cx.moveTo(5.6,-26.5);cx.lineTo(-4.4,-12.5);cx.stroke();cx.fillStyle='#e8c35a';for(const p of[[-5,-25],[5,-25],[0,-20],[-3.6,-14],[3.6,-14]]){cx.beginPath();cx.arc(p[0],p[1],.55,0,6.283);cx.fill()}}
+ if(t===1){cx.beginPath();cx.moveTo(-7.2,-27.6);cx.lineTo(-3.4,-28.2);cx.lineTo(3.6,-24.8);cx.lineTo(6.2,-23.6);cx.lineTo(6.6,-18);cx.lineTo(5.6,-11.8);cx.lineTo(4,-12.8);cx.lineTo(3,-10.2);cx.lineTo(1.2,-12);cx.lineTo(-.4,-9.8);cx.lineTo(-2.2,-11.8);cx.lineTo(-3.8,-9.6);cx.lineTo(-5.4,-11.8);cx.lineTo(-6.4,-14);cx.lineTo(-7,-20);cx.closePath();fs();
+  cx.fillStyle='rgba(80,44,18,.42)';for(const q of[[-3,-20.5,2.3,1.4,-.4],[3,-16.5,1.9,1.2,.5],[-4.2,-14.4,1.4,1,0],[2.4,-22.2,1.4,.9,.3]]){cx.beginPath();cx.ellipse(q[0],q[1],q[2],q[3],q[4],0,6.283);cx.fill()}
+  cx.strokeStyle='#ead9b4';cx.lineWidth=1.5;cx.setLineDash([1.1,.7]);cx.beginPath();cx.moveTo(-7.2,-27.6);cx.lineTo(-3.4,-28.2);cx.lineTo(3.6,-24.8);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle='#4a2c12';cx.lineWidth=.5;cx.setLineDash([.9,.8]);cx.beginPath();cx.moveTo(-5.6,-25.6);cx.lineTo(-5.6,-13.4);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle='#8a6a3a';cx.fillRect(-6.8,-16.4,13.2,1.5);cx.fillStyle='#6b4c28';cx.beginPath();cx.arc(.6,-15.6,1.2,0,6.283);cx.fill();cx.fillRect(-.2,-15,1.6,3.4)}
  else{cx.beginPath();cx.moveTo(-6.8,-27.2);cx.quadraticCurveTo(0,-29,6.8,-27.2);cx.lineTo(5.8,-13.5);cx.lineTo(0,-11.2);cx.lineTo(-5.8,-13.5);cx.closePath();fs();
   cx.strokeStyle=hl;cx.lineWidth=.6;cx.beginPath();cx.moveTo(0,-27);cx.lineTo(0,-12.5);cx.stroke();cx.strokeStyle=c[1];cx.lineWidth=.6;
+  if(scl){cx.strokeStyle='#4b3216';cx.lineWidth=.5;for(let r=0;r<6;r++){const y=-26+r*2.4;for(let x=-5.4+(r%2)*1.1;x<5.6;x+=2.2){cx.beginPath();cx.arc(x,y,1.15,.1,3.05);cx.stroke()}}cx.strokeStyle=c[1];cx.lineWidth=.6}
   if(t>=3){for(const y of[-22,-18.5,-15]){cx.beginPath();cx.moveTo(-5.9+(y+22)*-.05,y);cx.lineTo(5.9-(y+22)*-.05,y);cx.stroke()}}
   cx.fillStyle=c[1];cx.fillRect(-5.8,-14.6,11.6,1.6);cx.fillStyle=t>=4?'#fff3a0':c[0];cx.beginPath();cx.arc(0,-13.8,.9,0,6.283);cx.fill();
   if(t>=4){cx.fillStyle=gem;cx.beginPath();cx.moveTo(0,-24.8);cx.lineTo(1.7,-22.6);cx.lineTo(0,-20.4);cx.lineTo(-1.7,-22.6);cx.closePath();cx.fill();cx.strokeStyle='#fff9';cx.lineWidth=.4;cx.stroke()}
-  if(t>=5){cx.strokeStyle='#fff3a0';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-3,-19);cx.lineTo(0,-17);cx.lineTo(3,-19);cx.stroke()}
+  if(halo){cx.strokeStyle='#fff3a0';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-3,-19);cx.lineTo(0,-17);cx.lineTo(3,-19);cx.stroke()}
   for(const w of[-1,1]){cx.save();cx.translate(w*8.2,-26.4);cx.rotate(w*.35);cx.beginPath();cx.ellipse(0,0,t>=3?3.7:3.1,t>=3?2.9:2.5,0,0,6.283);fs();
    if(t>=3){cx.strokeStyle=hl;cx.lineWidth=.5;cx.beginPath();cx.arc(0,0,1.7,3.6,5.6);cx.stroke()}
    if(t>=4){cx.fillStyle='#fff3a0';cx.beginPath();cx.moveTo(w*0,-3.6);cx.lineTo(1,-2.6);cx.lineTo(-1,-2.6);cx.fill()}cx.restore()}}
@@ -751,8 +776,8 @@ function gearOver(t,sc,hi){if(t<1)return;const HG=HELM_G[hi]||[4.5,0,0],hw=HG[0]
  if(t>=2){cx.fillStyle=c[0];for(const w of[-1,1]){cx.beginPath();cx.moveTo(w*(hw+.2),bt);cx.lineTo(w*(hw+.5),-33.6);cx.lineTo(w*(hw-.7),-34.4);cx.lineTo(w*(hw-.7),bt);cx.closePath();fs()}}
  if(t>=3){cx.fillStyle=t>=4?'#c0392b':'#9b2230';cx.beginPath();cx.moveTo(0,top-.4);cx.quadraticCurveTo(-1,-47,-4.6,-46);cx.quadraticCurveTo(-1.6,-44.6,.4,-42.4);cx.fill();cx.beginPath();cx.moveTo(0,top-.4);cx.quadraticCurveTo(2,-46.6,5,-44.6);cx.quadraticCurveTo(2,-43.8,.4,-42.4);cx.fill()}
  if(t>=4){cx.fillStyle=gem;cx.beginPath();cx.moveTo(0,-39.2);cx.lineTo(1.1,-38);cx.lineTo(0,-36.8);cx.lineTo(-1.1,-38);cx.closePath();cx.fill();cx.strokeStyle='#fff9';cx.lineWidth=.35;cx.stroke();
-  for(const w of[-1,1]){cx.fillStyle=t>=5?'#fffbe0':'#ffe58a';cx.beginPath();cx.moveTo(w*5.4,-38);cx.quadraticCurveTo(w*10.5,-43.2,w*11.6,-37.4);cx.quadraticCurveTo(w*9,-39.2,w*7.6,-36.8);cx.quadraticCurveTo(w*10,-37,w*10.4,-34.8);cx.quadraticCurveTo(w*7.4,-36.4,w*5.6,-35.8);cx.closePath();cx.fill();cx.strokeStyle=c[1];cx.lineWidth=.4;cx.stroke()}}
- if(t>=5){cx.strokeStyle='#fffbe0';cx.lineWidth=1;cx.beginPath();cx.ellipse(0,-46.4,6.2,1.9,0,0,6.283);cx.stroke();cx.globalAlpha=.5;cx.strokeStyle='#fff';cx.lineWidth=.4;cx.beginPath();cx.ellipse(0,-46.4,7.6,2.4,0,0,6.283);cx.stroke()}
+  for(const w of[-1,1]){cx.fillStyle=halo?'#fffbe0':'#ffe58a';cx.beginPath();cx.moveTo(w*5.4,-38);cx.quadraticCurveTo(w*10.5,-43.2,w*11.6,-37.4);cx.quadraticCurveTo(w*9,-39.2,w*7.6,-36.8);cx.quadraticCurveTo(w*10,-37,w*10.4,-34.8);cx.quadraticCurveTo(w*7.4,-36.4,w*5.6,-35.8);cx.closePath();cx.fill();cx.strokeStyle=c[1];cx.lineWidth=.4;cx.stroke()}}
+ if(halo){cx.strokeStyle='#fffbe0';cx.lineWidth=1;cx.beginPath();cx.ellipse(0,-46.4,6.2,1.9,0,0,6.283);cx.stroke();cx.globalAlpha=.5;cx.strokeStyle='#fff';cx.lineWidth=.4;cx.beginPath();cx.ellipse(0,-46.4,7.6,2.4,0,0,6.283);cx.stroke()}
  cx.restore();cx.restore()}
 // 카드용 작은 전사 그림: 게임 화면과 같은 그림 위에 gearOver를 그대로 덧그려 장비가 바뀌면 모습도 바뀐다
 function heroFig(hi,tier,sz){const h=HEROES[hi];return HERO_ART[hi]?`<canvas class="hf" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px" data-h="${hi}" data-t="${tier}"></canvas>`:`<span class="e">${h?h.e:'🛡️'}</span>`}
@@ -785,7 +810,7 @@ function drawHeroBody(ha,p,d,gr,cloth,sc){const s={t:G.t,d,aim:p.aim,sw:G.swing>
  cx.save();cx.translate(P.bx,18.3+P.by-Math.sin(G.t*16)*(p.mv?1.5:0));cx.rotate(P.rot);cx.scale(1,P.sy);cx.translate(0,-18.3);
  cx.save();if(arms.length){cx.beginPath();cx.rect(-90,-90,180,180);for(const[k]of arms){const a=HA[k],[x,y]=lp(a[0],a[1]);cx.rect(x,y,a[2]*K,a[3]*K)}cx.clip('evenodd')}
  cx.drawImage(ha.im,-31,-41,62,62);cx.restore();
- gearOver(gr.shield.t||0,gearScale(S.hero),S.hero);
+ gearOver(gr.armor.t||0,gearScale(S.hero),S.hero);
  for(let[k,a]of arms){const[ax,ay,aw,ah,px,py]=HA[k],[rx,ry]=lp(ax,ay),[qx,qy]=lp(px,py),[hx0,hy0]=lp(ax+aw*.5,ay+ah-35);
   if(a.x){const tx=k==='R'?236:274,dx=tx-px,dy=102-py,dist=Math.hypot(dx,dy);a={...a,th:Math.atan2(-dx/dist,dy/dist),sc:Math.min(1,dist*1.1/(ay+ah-py))}}
   cx.save();cx.translate(qx+a.ox,qy+a.oy);cx.rotate(a.th);if(a.sc)cx.scale(1,a.sc);cx.translate(-qx,-qy);cx.beginPath();cx.rect(rx,ry,aw*K,ah*K);cx.clip();cx.drawImage(ha.im,-31,-41,62,62);
@@ -793,13 +818,13 @@ function drawHeroBody(ha,p,d,gr,cloth,sc){const s={t:G.t,d,aim:p.aim,sw:G.swing>
   if(k==='L'&&p.shOk&&!cloth&&!p.guardOn){offShield(hx0-7.7,hy0-5.5,gr,sc);out.sh=true}
   cx.restore()}
  cx.restore();return out}
-function offShield(x,y,gr,sc){const I=wimg('w_shield_'+gr.shield.k);if(I){cx.drawImage(I,x,y,15,15);rareRing(gr.shield.t||0,x+7.5,y+7.5,9)}else{cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(x+2,y+2);cx.lineTo(x+12,y+2);cx.lineTo(x+12,y+14);cx.quadraticCurveTo(x+7,y+20,x+2,y+14);cx.closePath();cx.fill();cx.stroke()}}
+function offShield(x,y,gr,sc){const I=wimg('w_shield_'+gr.shield.k);if(I){cx.drawImage(I,x-3.5,y-3.5,22,22);rareRing(gr.shield.t||0,x+7.5,y+7.5,12)}else{cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(x+2,y+2);cx.lineTo(x+12,y+2);cx.lineTo(x+12,y+14);cx.quadraticCurveTo(x+7,y+20,x+2,y+14);cx.closePath();cx.fill();cx.stroke()}}
 function drawPlayer(){const p=G.p,d=p.dir,col=grade()[2],walk=p.mv?Math.sin(G.t*16):0,gr=G.gear,sc=SHC[gr.shield.k],cape=Math.sin(G.t*5)*(p.mv?5:2);
  blob(cx,p.x,p.y+24,17,6,'#0005');heroAura(p);
  if(lv()>=8){cx.save();cx.globalCompositeOperation='lighter';glow(cx,p.x,p.y,34,col);cx.restore()}
  if(p.inv>0&&((G.t*20)|0)%2)cx.globalAlpha=.45;
  cx.save();cx.translate(p.x,p.y);cx.scale(d*1.25,1.25);
- const hc=heroOf().col,cloth=gr.shield.k==='leather'||gr.shield.k==='fur';const ha=heroArt();let HB=null;if(ha){HB=drawHeroBody(ha,p,d,gr,cloth,sc)}else{heroPre(walk,cape);if(hc){cx.fillStyle=hc+'88';for(const w of[-1,1]){cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(-22-Math.sin(G.t*6)*2,-26+w*5);cx.lineTo(-13,3);cx.fill()}}
+ const hc=heroOf().col,cloth=gr.shield.k==='none';const ha=heroArt();let HB=null;if(ha){HB=drawHeroBody(ha,p,d,gr,cloth,sc)}else{heroPre(walk,cape);if(hc){cx.fillStyle=hc+'88';for(const w of[-1,1]){cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(-22-Math.sin(G.t*6)*2,-26+w*5);cx.lineTo(-13,3);cx.fill()}}
  cx.fillStyle='#4a3a2a';cx.fillRect(-7,8,6,11+walk*2);cx.fillRect(2,8,6,11-walk*2);cx.fillStyle='#2b2118';cx.fillRect(-8,17+walk*2,8,3);cx.fillRect(1,17-walk*2,8,3);
  cx.fillStyle=hc||'#b23a3a';cx.beginPath();cx.moveTo(-8,-10);cx.lineTo(-17-cape,14+walk*2);cx.lineTo(-6,10);cx.fill();
  const tg=cx.createLinearGradient(-9,0,9,0);tg.addColorStop(0,'#0006');tg.addColorStop(.35,col);tg.addColorStop(1,col);cx.fillStyle=col;cx.fillRect(-9,-12,18,22);cx.fillStyle=tg;cx.fillRect(-9,-12,18,22);cx.fillStyle='#fff5';cx.fillRect(-6,-10,5,14);cx.fillStyle='#d4a72c';cx.fillRect(-9,5,18,3);if(cloth){cx.fillStyle=sc[0];cx.fillRect(-9,-12,18,22);cx.fillStyle=sc[1];cx.fillRect(-9,5,18,3);cx.fillRect(-9,-12,18,3)}
@@ -929,14 +954,16 @@ function bossSlash(e,cy,at){if(!G.st.giant)return;let k=0,ty='',fd=1;
  cx.save();cx.lineCap='round';cx.strokeStyle='rgba('+col+','+(.55*fd)+')';cx.lineWidth=14;cx.beginPath();cx.arc(e.x,cy,r,a0+.15,a1);cx.stroke();
  cx.strokeStyle='rgba(255,255,255,'+(.8*fd)+')';cx.lineWidth=3;cx.beginPath();cx.arc(e.x,cy,r*1.06,Math.max(a0,a1-1.1),a1);cx.stroke();cx.restore()}
 // 팔·무기 층(그림에서 무기만 오려 낸 sw, 무기를 뺀 몸통 ns): 공격 중에만 무기를 어깨 축 기준으로 휘두른다. 층 파일이 없으면 null
-const BARM={boss_demon_king:{pv:[150,262],up:-1.85,dn:.55}};
+const BARM={boss_demon_king:{L:[{n:'sw',pv:[150,262],up:-1.85,dn:.55}]},boss_tubalcain:{L:[{n:'hm',pv:[165,288],up:1.9,dn:4.1},{n:'sw',pv:[415,290],up:2.5,dn:.2}]}};
 function bossArm(e,at,key){const C=BARM[key];if(!C)return null;
- const ns=art(key+'_ns'),sw=art(key+'_sw');if(!(ns.ok&&ns.im.naturalWidth&&sw.ok&&sw.im.naturalWidth))return null;
- const ez=v=>1-Math.pow(1-c01(v),3);let a=0;
- if(at&&(at.type==='swing'||at.type==='burst'||at.type==='slam')){const pr=c01(at.t/at.dur),w0=at.type==='slam'?.65:.55,w1=w0+.2;a=pr<w0?C.up*ez(pr/w0):C.up+(C.dn-C.up)*ez((pr-w0)/(w1-w0))}
- else if(!at&&e.rec&&e.rec.type!=='charge'&&e.rec.type!=='summon'){const q=(G.t-e.rec.t0)/.45;if(q<1)a=C.dn*(1-ez(q));else return null}
+ const ns=art(key+'_ns');if(!(ns.ok&&ns.im.naturalWidth))return null;const Ls=[];
+ for(const l of C.L){const a=art(key+'_'+l.n);if(!(a.ok&&a.im.naturalWidth))return null;Ls.push({a,pv:l.pv,up:l.up,dn:l.dn})}
+ const ez=v=>1-Math.pow(1-c01(v),3);let q=-1,w0=.55;
+ if(at&&(at.type==='swing'||at.type==='burst'||at.type==='slam')){const pr=c01(at.t/at.dur);w0=at.type==='slam'?.65:.55;q=pr<w0?-pr/w0:Math.min(1,(pr-w0)/.2)}
+ else if(!at&&e.rec&&e.rec.type!=='charge'&&e.rec.type!=='summon'){const r=(G.t-e.rec.t0)/.45;if(r<1)q=2+r;else return null}
  else return null;
- return{ns:ns,sw:sw,pv:C.pv,a:a}}
+ const L=Ls.map(l=>{let ang;if(q<0)ang=l.up*ez(-q);else if(q<=1)ang=l.up+(l.dn-l.up)*ez(q);else ang=l.dn*(1-ez(q-2));return{im:l.a,pv:l.pv,a:ang}});
+ return{ns:ns,L:L}}
 function drawBoss(e){if(e.k2)return e.k2==='rd'?drawRedDragon(e):drawLucifer(e);const k=KIT[G.st.ba],ba=BOSS[G.st.ba],t=G.t,a=art(ba.art),fl=Math.sin(t*1.7)*5,br=1+Math.sin(t*2.3)*.035,at=e.atk,wind=at&&at.type!=='charge'?1+Math.min(1,at.t/at.dur)*.14:1,rage=.5+e.v*.25,sz=e.r*2.9*br*wind,cy=e.y+fl;
  blob(cx,e.x,e.y+e.r*1.05,e.r*1.5,e.r*.42,'#0007');
  cx.save();cx.globalCompositeOperation='lighter';const pulse=.7+.3*Math.sin(t*3);glow(cx,e.x,cy,e.r*3.1*pulse,k.aura);cx.restore();
@@ -944,7 +971,7 @@ function drawBoss(e){if(e.k2)return e.k2==='rd'?drawRedDragon(e):drawLucifer(e);
  if(e.fl>0)cx.globalAlpha=.55;
  if(G.st.giant&&!(a.ok&&a.im.naturalWidth))drawGiant(e,cy,wind);
  else if(a.ok&&a.im.naturalWidth){const im=tinted(a,G.st.col),w=(G.st.ba==='goliath'?e.r*4.6:116)*br*wind,P=bossPose(e,at),R=bossArm(e,at,ba.art);cx.save();cx.translate(e.x+P.ox,cy+w*.42+P.oy);cx.rotate(P.rot);cx.scale(P.sx,P.sy);
-  if(R){cx.drawImage(tinted(R.ns,G.st.col),-w/2,-w*.92,w,w);const k=w/512,px=-w/2+R.pv[0]*k,py=-w*.92+R.pv[1]*k;cx.translate(px,py);cx.rotate(R.a);cx.translate(-px,-py);cx.drawImage(tinted(R.sw,G.st.col),-w/2,-w*.92,w,w)}
+  if(R){cx.drawImage(tinted(R.ns,G.st.col),-w/2,-w*.92,w,w);const k=w/512;for(const l of R.L){const px=-w/2+l.pv[0]*k,py=-w*.92+l.pv[1]*k;cx.save();cx.translate(px,py);cx.rotate(l.a);cx.translate(-px,-py);cx.drawImage(tinted(l.im,G.st.col),-w/2,-w*.92,w,w);cx.restore()}}
   else cx.drawImage(im,-w/2,-w*.92,w,w);cx.restore()}
  else{cx.save();cx.translate(e.x,cy);cx.rotate(Math.sin(t*1.3)*.04);txt(ba.e,0,0,sz*1.25);cx.restore();if(k.crown){txt(k.crown,e.x,cy-sz*.78+Math.sin(t*2)*2,sz*.5)}}
  cx.globalAlpha=1;bossSlash(e,cy,at);
@@ -1031,7 +1058,8 @@ function draw(){
  cx.save();if(G.shake>0)cx.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
  bg();ambDraw();rays();drawTele();const p=G.p;
  const list=[...G.en.map(e=>({y:e.y,f:()=>e.boss?drawBoss(e):drawEnemy(e)})),{y:p.y,f:drawPlayer}].sort((a,b)=>a.y-b.y);for(const o of list)o.f();
- for(const a of G.ps){if(G.gear.bow.k==='sling'&&!a.m){cx.fillStyle='#b9bcc4';cx.strokeStyle='#666';cx.lineWidth=1;cx.beginPath();cx.arc(a.x,a.y,4.5,0,6.283);cx.fill();cx.stroke()}else arrow(a.x,a.y,Math.atan2(a.vy,a.vx),20,true)}
+ for(const a of G.ps){if(G.gear.bow.k==='sling'&&!a.m){cx.fillStyle='#b9bcc4';cx.strokeStyle='#666';cx.lineWidth=1;cx.beginPath();cx.arc(a.x,a.y,4.5,0,6.283);cx.fill();cx.stroke()}else if(G.gear.bow.k.startsWith('jav')){cx.save();cx.translate(a.x,a.y);cx.rotate(Math.atan2(a.vy,a.vx));cx.scale(.7,.7);cx.translate(-46,0);drawSpear('sp'+G.gear.bow.k[3],0);cx.restore()}
+ else arrow(a.x,a.y,Math.atan2(a.vy,a.vx),20,true)}
  for(const s of G.es){if(s.star){cx.save();cx.globalCompositeOperation='lighter';glow(cx,s.x,s.y,22,'#ffd34d');cx.restore();txt('⭐',s.x,s.y,20);continue}const g=cx.createRadialGradient(s.x,s.y,1,s.x,s.y,10);g.addColorStop(0,'#fff6c8');g.addColorStop(.4,'#ff8a3d');g.addColorStop(1,'#ff4a1c00');cx.fillStyle=g;cx.beginPath();cx.arc(s.x,s.y,10,0,6.283);cx.fill()}
  cx.save();cx.globalCompositeOperation='lighter';for(const q of G.pt){cx.globalAlpha=Math.max(0,q.l/q.m);cx.fillStyle=q.c;cx.beginPath();cx.arc(q.x,q.y,q.s,0,6.283);cx.fill()}
  for(const r of G.ri){const k=1-r.l/r.m;cx.globalAlpha=1-k;cx.strokeStyle=r.c;cx.lineWidth=3;cx.beginPath();cx.arc(r.x,r.y,r.r*k,0,6.283);cx.stroke()}cx.restore();cx.globalAlpha=1;
@@ -1221,11 +1249,11 @@ function quiz(){const b=BOOKS[P.i];P.opts=shuffle([b.q[1],b.q[2],b.q[3],b.q[4]])
  go(`<div class="card"><h2>📖 말씀 문제 — ${esc(b.n)}</h2><p><b>${esc(b.q[0])}</b></p>${P.opts.map((t,i)=>`<button class="btn" onclick="answer(${i})">${esc(t)}</button>`).join('')}</div>`)}
 function answer(i){const b=BOOKS[P.i],ok=P.opts[i]===b.q[1];P.ok=ok;ok?SFX.good():SFX.bad();if(ok){S.tal=Math.min(1e7,S.tal+20);save()}
  go(`<div class="card"><h2 class="${ok?'ok':'bad'}">${ok?'✅ 정답! 🪙 +20 달란트':'❌ 아쉬워요'}</h2><p>정답: <b>${esc(b.q[1])}</b></p><p class="why">${esc(b.x)}</p><button class="btn gold" onclick="pickScreen()">${ok?'아이템 3개 중 고르기':'아이템 2개 중 고르기'}</button></div>`)}
-const bestT=sl=>Math.max(ITEMS[S.eq[sl]].t,...S.inv.filter(i=>ITEMS[i].slot===sl).map(i=>ITEMS[i].t)); // 가진 것 중 가장 높은 등급
+const bestT=sl=>Math.max(ITEMS[fixEq(S.eq)[sl]].t,...S.inv.filter(i=>ITEMS[i].slot===sl).map(i=>ITEMS[i].t)); // 가진 것 중 가장 높은 등급
 function offers(ok){const n=S.cleared.length,Tm=Math.min(5,2+Math.floor(n/16)),cap=ok?Tm:Math.max(2,Tm-1); // 책을 깰수록 높은 등급이 나온다
  const pool=Object.entries(ITEMS).filter(([id,it])=>it.t<=cap&&(it.slot==='relic'?(S.rel[id]||0)<3:it.t>bestT(it.slot)&&it.t<=bestT(it.slot)+1)).map(([id,it])=>[id,it.t+Math.random()*1.6]).sort((a,b)=>b[1]-a[1]);
  const out=[],slots=new Set();for(const[id]of pool){if(out.length>=(ok?3:2))break;const sl=ITEMS[id].slot;if(sl!=='relic'&&slots.has(sl))continue;slots.add(sl);out.push(id)}return out}
-function lootCard(id,click){const it=ITEMS[id],[r,c]=RAR[it.t],cur=it.slot==='relic'?'':`<br><small>현재: ${ITEMS[S.eq[it.slot]].n}</small>`,tag=click?'button':'div';
+function lootCard(id,click){const it=ITEMS[id],[r,c]=RAR[it.t],cur=it.slot==='relic'?'':`<br><small>현재: ${ITEMS[fixEq(S.eq)[it.slot]].n}</small>`,tag=click?'button':'div';
  return `<${tag} class="loot" ${click?`onclick="choose('${id}')"`:''} style="border-color:${c}"><span style="font-size:34px">${it.e}</span><div><b style="color:${c}">[${r}] ${esc(it.n)}</b><br><small>${esc(it.d)}</small>${cur}</div></${tag}>`}
 function pickScreen(){const ids=offers(P.ok);P.ids=ids;
  if(!ids.length){gain(100);go(`<div class="card c"><h2>🎁 모든 장비를 모았습니다!</h2><p>보너스 경험치 +100</p><button class="btn gold" onclick="map()">지도로</button></div>`);return}
