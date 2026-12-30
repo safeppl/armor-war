@@ -880,11 +880,13 @@ function paintFigs(){document.querySelectorAll('canvas.hf').forEach(c=>{const hi
  const draw=()=>{const o=cx,x=c.getContext('2d'),u=c.width/62;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(u,0,0,u,c.width/2,c.height*41/62);cx=x;try{x.drawImage(a.im,-31,-41,62,62);gearOver(+c.dataset.t,gearScale(hi),hi)}finally{cx=o}};
  if(a.ok)draw();else{a.im.addEventListener('load',draw,{once:true});a.im.addEventListener('error',()=>{c.outerHTML='<span class="e">'+HEROES[hi].e+'</span>'},{once:true})}})}
 // ===== 전사 몸동작(눈에 보이는 것만): 상태 -> 몸·팔 변형. 팔 조각은 스프라이트(512px) 좌표 [x,y,w,h,어깨x,어깨y]. R=무기 손, L=방패 손 =====
-const HARM={0:{R:[308,105,60,215,322,120],L:[142,105,60,215,188,120]},1:{R:[303,136,42,206,304,146],L:[170,136,48,206,212,146]},2:{R:[300,128,42,214,306,135],L:[172,128,42,214,208,135]},3:{R:[298,140,52,200,305,150],L:[165,140,60,200,215,150]},4:{R:[300,140,46,200,304,150],L:[166,140,55,200,214,150]}};
+const HARM={0:{R:[308,105,60,215,322,120],L:[142,105,60,215,188,120]},1:{R:[303,136,42,206,310,172],L:[170,136,48,206,206,172]},2:{R:[300,128,42,214,310,165],L:[172,128,42,214,206,165]},3:{R:[298,140,52,200,312,178],L:[165,140,60,200,210,178]},4:{R:[300,140,46,200,312,178],L:[166,140,55,200,210,178]}};
+// 다리: 전사 그림에서 정강이(y 이후)를 왼·오른쪽으로 나눠 걸을 때 번갈아 흔든다. y=나누는 높이, g=두 다리 사이 x, l·r=각 다리 가운데 x(그림 512px 기준)
+const HLEG={0:{y:360,g:258,l:216,r:298},1:{y:356,g:260,l:233,r:286},2:{y:340,g:259,l:231,r:285},3:{y:345,g:262,l:235,r:288},4:{y:352,g:260,l:232,r:285}};
 function heroPose(s){const P={bx:0,by:0,rot:0,sy:1+Math.sin(s.t*2.2)*.012,R:null,L:null,pray:0,brace:0},f=s.d,th=a=>Math.atan2(-Math.cos(a)*f,Math.sin(a)),ea=v=>1-Math.pow(1-v,2); // th: 세계 각도 a 방향으로 팔 끝이 향하는 회전량
  if(s.pray>0){const w=s.pray;P.pray=w;P.by=-3*w;P.sy=1+.02*w;P.R={th:(Math.PI+.55)*w,ox:0,oy:0};P.L={th:-(Math.PI+.55)*w,ox:0,oy:0}} // 두 팔을 V자로 높이 들어 올린다
  else if(s.guard&&s.cloth){const b=s.brace?1:0;P.brace=b;P.xg=1;P.sy=.84-.06*b;P.rot=.1+.06*b;P.by=3;P.R={x:1,th:0,ox:0,oy:0};P.L={x:1,th:0,ox:0,oy:0}} // 방패가 없으면 웅크리고 두 팔을 X자로 얼굴 앞에 모은다(각도·길이는 그리는 쪽에서 어깨 위치로 계산)
- else if(s.guard){const b=s.brace?1:0;P.brace=b;P.sy=.88-.07*b;P.rot=.08+.07*b;P.R={th:-1.9,ox:0,oy:0};P.L={th:-1.7,ox:0,oy:0}}
+ else if(s.guard){const b=s.brace?1:0;P.brace=b;P.sy=.88-.07*b;P.rot=.08+.07*b;P.R={th:-1.3,ox:0,oy:0};P.L={th:-1.15,ox:0,oy:0}}
  else if(s.sw>=0){const t=Math.min(1,s.sw),env=Math.sin(Math.PI*t),lx=Math.cos(s.swa)*f,ly=Math.sin(s.swa);
   P.bx=lx*3*env;P.by=ly*1.5*env;P.rot=lx*.09*env;const A=s.alt?'L':'R',B=s.alt?'R':'L'; // 주먹·돌도끼·낫은 휘두를 때마다 손을 바꾼다
   P[B]={th:(B==='L'?.35:-.35)*env,ox:0,oy:0};
@@ -893,19 +895,23 @@ function heroPose(s){const P={bx:0,by:0,rot:0,sy:1+Math.sin(s.t*2.2)*.012,R:null
    P.bx=lx*(3*ex);P.by=ly*1.5*ex;P.rot=lx*.12*ex;
    P[B]={th:(B==='L'?.85:-.85)*gd,ox:0,oy:0};
    P[A]={th:th(s.swa)*fa,ox:lx*9*ex,oy:ly*9*ex,sc:Math.max(.85,1+.22*ex)}}
-  else P[A]={th:th(s.swa-1.5+3*ea(t)),ox:0,oy:0}} // 칼은 기존 휘두르는 각도와 같은 각도로 팔을 돌린다
+  else P[A]={th:th(s.swa-1.5+3*ea(t))*.62,ox:0,oy:0}} // 팔이 끝까지 수평으로 펴지면 얇은 막대처럼 보여서 휘두르는 각도를 줄이고, 칼날 궤적이 큰 곡선을 보여 준다 // 칼은 기존 휘두르는 각도와 같은 각도로 팔을 돌린다
  else if(s.dr>=0){const w=Math.min(1,s.dr),lx=Math.cos(s.aim)*f;P.bx=-lx*1.5*w;P.rot=-lx*.05*w;
   P.R=s.sl?{th:Math.PI-.4+Math.sin(s.t*20)*.9,ox:0,oy:0}:{th:th(s.aim)*Math.min(1,w*3),ox:0,oy:0};P.L={th:s.sl?.5*w:1*w,ox:0,oy:0}}
  else if(s.rel>0){const w=s.rel,lx=Math.cos(s.aim)*f;P.bx=lx*2*w;P.R={th:th(s.aim)*w,ox:0,oy:0}}
+ if(s.hu>0){const h=s.hu;P.rot-=.26*h;P.bx-=3.5*h;P.by+=1.5*h;P.sy*=1-.07*h;if(!P.R)P.R={th:.7*h,ox:0,oy:0};if(!P.L)P.L={th:-.7*h,ox:0,oy:0}} // 맞으면 몸이 뒤로 젖혀지고 움츠리며 팔이 튕겨 오른다
  return P}
 const ALTW={fist:1,stone:1,farm:1};
 function prayW(){const dt=G.t-(G.prayT||0);if(!G.prayT)return 0;if(G.pray||G.pause)return 1;return dt<.25?1:dt<.7?1-(dt-.25)/.45:0}
 // 몸·팔 조각을 그리고 손 위치(세계 좌표)를 돌려준다. 팔이 움직이는 동안 원래 팔 자리는 클립으로 비워서 잔상을 막는다
-function drawHeroBody(ha,p,d,gr,cloth,sc){const s={t:G.t,d,aim:p.aim,sw:G.swing>0?1-G.swing/.28:-1,swa:G.swingA,fist:gr.sword.k==='fist',spear:gr.sword.k.startsWith('sp'),sl:gr.bow.k==='sling',dr:G.swing>0?-1:p.draw>0?1-p.draw/gr.bow.w:-1,rel:G.swing>0||p.draw>0?0:p.bw>.1?Math.min(1,p.bw/.25):0,guard:p.guardOn,brace:p.gbreak>0,pray:prayW(),alt:G.alt&&ALTW[gr.sword.k]?1:0,cloth},
+function drawHeroBody(ha,p,d,gr,cloth,sc){const s={t:G.t,d,aim:p.aim,sw:G.swing>0?1-G.swing/.28:-1,swa:G.swingA,fist:gr.sword.k==='fist',spear:gr.sword.k.startsWith('sp'),sl:gr.bow.k==='sling',dr:G.swing>0?-1:p.draw>0?1-p.draw/gr.bow.w:-1,rel:G.swing>0||p.draw>0?0:p.bw>.1?Math.min(1,p.bw/.25):0,guard:p.guardOn,brace:p.gbreak>0,pray:prayW(),hu:G.hurtT>0?Math.min(1,G.hurtT/.3):0,alt:G.alt&&ALTW[gr.sword.k]?1:0,cloth},
  P=heroPose(s),HA=HARM[S.hero],K=62/512,lp=(x,y)=>[-31+x*K,-41+y*K],inv=cx.getTransform().inverse(),out={R:null,L:null,sh:false,pray:P.pray},ID={th:0,ox:0,oy:0},arms=[['R',P.R||ID],['L',P.L||ID]];
  cx.save();cx.translate(P.bx,18.3+P.by-Math.sin(G.t*16)*(p.mv?1.5:0));cx.rotate(P.rot);cx.scale(1,P.sy);cx.translate(0,-18.3);
- cx.save();if(arms.length){cx.beginPath();cx.rect(-90,-90,180,180);for(const[k]of arms){const a=HA[k],[x,y]=lp(a[0],a[1]);cx.rect(x,y,a[2]*K,a[3]*K)}cx.clip('evenodd')}
+ p.lw=(p.lw||0)+((p.mv?1:0)-(p.lw||0))*.3;const HL=HLEG[S.hero],legs=p.lw>.03&&HL,LR=[['l',140,HL&&HL.g],['r',HL&&HL.g,400]];
+ cx.save();if(arms.length){cx.beginPath();cx.rect(-90,-90,180,180);for(const[k]of arms){const a=HA[k],[x,y]=lp(a[0],a[1]+48);cx.rect(x,y,a[2]*K,(a[3]-48)*K)}if(legs)for(const[,x0,x1]of LR){const[x,y]=lp(x0,HL.y);cx.rect(x,y,(x1-x0)*K,(512-HL.y)*K)}cx.clip('evenodd')}
  cx.drawImage(ha.im,-31,-41,62,62);cx.restore();
+ if(legs)for(const[sd,x0,x1]of LR){const ph=G.t*16+(sd==='l'?0:Math.PI),a=Math.sin(ph)*.34*p.lw,[px,py]=lp(HL[sd],HL.y),[rx,ry]=lp(x0,HL.y);cx.save();cx.translate(px,py-Math.max(0,Math.cos(ph))*1.2*p.lw);cx.rotate(a);cx.translate(-px,-py);cx.beginPath();cx.rect(rx,ry,(x1-x0)*K,(512-HL.y)*K);cx.clip();cx.drawImage(ha.im,-31,-41,62,62);cx.restore()} // 다리: 번갈아 앞뒤로 흔들고 앞으로 나온 발은 살짝 든다
+
  gearOver(gr.armor.t||0,gearScale(S.hero),S.hero);
  for(let[k,a]of arms){const[ax,ay,aw,ah,px,py]=HA[k],[rx,ry]=lp(ax,ay),[qx,qy]=lp(px,py),[hx0,hy0]=lp(ax+aw*.5,ay+ah-35);
   if(a.x){const tx=k==='R'?236:274,dx=tx-px,dy=102-py,dist=Math.hypot(dx,dy);a={...a,th:Math.atan2(-dx/dist,dy/dist),sc:Math.min(1,dist*1.1/(ay+ah-py))}}
@@ -930,6 +936,7 @@ function drawPlayer(){const p=G.p,d=p.dir,col=grade()[2],walk=p.mv?Math.sin(G.t*
  if(HB&&HB.sh){}else if(p.shOk&&!cloth&&!p.guardOn&&wimg('w_shield_'+gr.shield.k))cx.drawImage(wimg('w_shield_'+gr.shield.k),-14.5,-9,15,15);
  else if(p.shOk&&!cloth&&!p.guardOn&&!wimg('w_shield_'+gr.shield.k)){cx.fillStyle=sc[0];cx.strokeStyle=sc[1];cx.lineWidth=2;cx.beginPath();cx.moveTo(-12.5,-7);cx.lineTo(-2.5,-7);cx.lineTo(-2.5,5);cx.quadraticCurveTo(-7.5,11,-12.5,5);cx.closePath();cx.fill();cx.stroke()}
  cx.restore();
+ if(G.hurtT>0){const hu=Math.min(1,G.hurtT/.3);cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.55*hu;glow(cx,p.x,p.y-6,34,hu>.7?'#ffffff':'#ff3a28');cx.restore()} // 맞은 직후 번쩍 흰빛→붉은빛
  cx.globalAlpha=1;
  const HSK=['#d78c64','#f3b992','#d18f6f','#e29764','#d78c65'],hk=HB&&G.swing>0&&G.alt&&ALTW[gr.sword.k]?'L':'R',hR=HB&&HB[hk],hx=hR?hR[0]:p.x+d*13,hy=hR?hR[1]:p.y-4;
  if(HB&&HB.pray>0){cx.save();cx.globalCompositeOperation='lighter';for(const h of[HB.R,HB.L])if(h)glow(cx,h[0],h[1],16*HB.pray,'#ffe28a');cx.restore()}
