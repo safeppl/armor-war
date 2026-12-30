@@ -165,8 +165,8 @@ for(const[id,it]of Object.entries(ITEMS)){if(it.slot==='relic')it.g=1;else if(id
 const GRN=['기초','일반','고급'],GRC=['#8a7a68','#9aa4b2','#c77dff'];
 // 옛 5단계 장비 → 새 3단계 장비(저장 변환용)
 const MIG={dagger:'iron',steel:'iron',axe:'ironaxe',great:'twin',holy:'twin',sp2:'sp1',sp4:'sp3',sp5:'sp3',long:'wood',jav1:'jdag',jav2:'jlong',ironx:'cross',goldx:'cross',scale:'cheolik',silverA:'ironA',goldA:'ironA',fur:'leather',bronze_s:'iron_s',gold_s:'iron_s',light_s:'iron_s'};
-// 상점 값: 크레딧(🎫)과 달란트(🪙)를 함께 낸다. 기초는 처음부터 가지고 있다
-const PRICE=it=>it.slot==='relic'?{c:50,t:80}:it.g===1?{c:40,t:60}:it.g===2?{c:120,t:200}:{c:0,t:0};
+// 상점 값: 장비도 강화도 달란트(🪙) 하나로 산다. 기초는 처음부터 가지고 있다
+const PRICE=it=>it.slot==='relic'?120:it.g===1?100:it.g===2?300:0;
 const SHC={none:['#9a6a3a','#5a3a1e'],leather:['#9a6a3a','#5a3a1e'],fur:['#b59a7a','#6b5a44'],wood:['#8b5a2b','#5a3a1e'],iron:['#aab4c4','#6b7688'],bronze:['#c98b4a','#7a4a1e'],gold:['#ffd34d','#b8860b'],light:['#ffffff','#9fd8ff']};
 
 // ===== 전사 5명 (이름은 천사 이름. 시작 장비·특기가 다르다) =====
@@ -190,7 +190,7 @@ function statsOf(){const h=heroOf(),u=S.up,rl=id=>S.rel[id]||0;
 
 // ===== 상태·성장 =====
 // 진행은 이름별로 따로 저장한다(같은 기기에서 다른 이름 = 새 용사, 같은 이름 = 이어하기).
-const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',armor:'plain',shield:'noshield'},inv:['iron','wood','plain','noshield'],rel:{},tal:0,cr:0,up:{hp:0,arm:0,sw:0,sh:0},hs:{},av:3});
+const DEF=()=>({v:2,name:'',xp:0,cleared:[],hero:-1,rg:[],seen:false,eq:{sword:'iron',bow:'wood',armor:'plain',shield:'noshield'},inv:['iron','wood','plain','noshield'],rel:{},tal:0,up:{hp:0,arm:0,sw:0,sh:0},hs:{},av:3});
 const normName=n=>String(n||'').normalize('NFC').trim().replace(/\s+/g,' ').slice(0,10);
 const PK=n=>'armorWar3:p:'+n.toLowerCase();
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -214,7 +214,7 @@ function sanitize(o){const d=DEF();if(!o||typeof o!=='object')return d;
  d.cleared=[...new Set((o.v===2&&Array.isArray(o.cleared)?o.cleared:[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<BOOKS.length))];
  d.seen=!!o.seen;d.hero=Number.isInteger(+o.hero)&&+o.hero>=0&&+o.hero<HEROES.length?+o.hero:-1;
   d.rg=[...new Set((Array.isArray(o.rg)?o.rg:[]).map(Number).filter(r=>r===1||r===2))];
- d.tal=Math.max(0,Math.min(1e7,Math.floor(+o.tal)||0));d.cr=Math.max(0,Math.min(1e7,Math.floor(+o.cr)||0));
+ d.tal=Math.max(0,Math.min(1e7,(Math.floor(+o.tal)||0)+(Math.floor(+o.cr)||0))); // 예전 크레딧은 달란트로 합친다
  d.hs={};if(o.hs&&typeof o.hs==='object')for(let h=0;h<HEROES.length;h++)if(h!==d.hero&&o.hs[h]&&typeof o.hs[h]==='object')d.hs[h]=cleanHero(o.hs[h]);
  if(o.av!==3&&o.av!==4){const mg=q=>{if(q.eq.armor==='leather'||q.eq.armor==='fur')q.eq.armor='plain';if(!q.inv.includes('sp1'))q.inv.push('sp1')};mg(d);for(const k in d.hs)mg(d.hs[k])} // 예전 저장: 기본으로 주던 가죽옷·털옷을 평상복으로(얻은 갑옷은 아이템함에 그대로)
  if(o.av!==4){const mi=q=>{q.inv=[...new Set(q.inv.map(id=>MIG[id]||id))];for(const k of Object.keys(q.eq))q.eq[k]=MIG[q.eq[k]]||q.eq[k];for(const id of Object.values(q.eq))if(!q.inv.includes(id)&&ITEMS[id])q.inv.push(id)};mi(d);for(const k in d.hs)mi(d.hs[k])} // 옛 5단계 장비를 새 3단계로 바꾼다
@@ -1419,29 +1419,28 @@ let P=null;
 function tbEnd(ok){const k=G.st.tb;end();ok?SFX.win():SFX.lose();
  go(`<div class="card c"><div class="big">${ok?'🏆':'💔'}</div><h2>${ok?'시험 전투 승리!':'쓰러졌다'}</h2><p class="mut">시험 전투라서 경험치·달란트는 없습니다.</p><button class="btn gold" onclick="testBoss('${k}')">다시 싸우기</button><button class="btn" onclick="testScreen()">시험 전투 목록</button><button class="btn" onclick="map()">지도로</button></div>`)}
 function end(){G.over=true;G.pray=null;clearTimeout(G.vt);$('#verse').style.display='none';try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}releaseAll();Music.stop()}
-function win(){if(G.over)return;if(G.st.tb)return tbEnd(true);end();SFX.win();const st=G.st,b=BOOKS[st.i],first=!S.cleared.includes(st.i),total=G.xp+(first?80+st.dif*2:25),lvBefore=lv(),up=gain(total),tal=20+(st.dif>>2)+(first?60:0);S.tal=Math.min(1e7,S.tal+tal);const cr=first?60:20;S.cr=Math.min(1e7,(S.cr||0)+cr);save();if(up)SFX.level();
+function win(){if(G.over)return;if(G.st.tb)return tbEnd(true);end();SFX.win();const st=G.st,b=BOOKS[st.i],first=!S.cleared.includes(st.i),total=G.xp+(first?80+st.dif*2:25),lvBefore=lv(),up=gain(total),tal=20+(st.dif>>2)+(first?120:40);S.tal=Math.min(1e7,S.tal+tal);save();if(up)SFX.level();
  if(first){S.cleared.push(st.i);save()}P={i:st.i,first};
- go(`<div class="card c"><div class="big">🏆</div><h2>${esc(b.n)} 정복! ${esc(b.bn)} 격파</h2><p>+${total}XP · 🪙 +${tal} 달란트 · 🎫 +${cr} 크레딧</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()} · ${rank()}</div>`:''}</div><div class="card"><div class="jesus"><b>✝️ 이 책의 예수님</b><br>${esc(b.j)}</div><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div>${st.i===2?'<div class="verse">🚢 카인 후손들의 공격을 막아 내자 방주가 완성되고, 아브라함 → 이삭 → 야곱으로 이어지는 약속의 계보가 지켜졌습니다.</div>':''}<p class="mut">${esc(b.m)}</p>${first?`<button class="btn gold" onclick="quiz()">📖 말씀 문제 풀고 크레딧 받기</button>`:`<button class="btn gold" onclick="map()">지도로</button>`}</div>`)}
+ go(`<div class="card c"><div class="big">🏆</div><h2>${esc(b.n)} 정복! ${esc(b.bn)} 격파</h2><p>+${total}XP · 🪙 +${tal} 달란트</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()} · ${rank()}</div>`:''}</div><div class="card"><div class="jesus"><b>✝️ 이 책의 예수님</b><br>${esc(b.j)}</div><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div>${st.i===2?'<div class="verse">🚢 카인 후손들의 공격을 막아 내자 방주가 완성되고, 아브라함 → 이삭 → 야곱으로 이어지는 약속의 계보가 지켜졌습니다.</div>':''}<p class="mut">${esc(b.m)}</p>${first?`<button class="btn gold" onclick="quiz()">📖 말씀 문제 풀고 달란트 받기</button>`:`<button class="btn gold" onclick="map()">지도로</button>`}</div>`)}
 function lose(){if(G.over)return;if(G.st.tb)return tbEnd(false);end();SFX.lose();const st=G.st,b=BOOKS[st.i],half=G.xp>>1,up=gain(half);
  go(`<div class="card c"><div class="big">💔</div><h2>쓰러졌다</h2><p class="mut">괜찮아요. 말씀을 다시 붙들고 일어서요. (+${half}XP)</p>${up?`<div class="up">🎉 레벨 업! Lv${lv()}</div>`:''}</div><div class="card"><div class="verse">"${esc(b.vt)}"<br><small>${esc(b.vr)}</small></div><div class="jesus">✝️ ${esc(b.j)}</div><button class="btn gold" onclick="play(${st.i})">다시 도전</button><button class="btn" onclick="intro(${st.i})">🪽 전사 바꿔 도전</button><button class="btn" onclick="map()">지도로</button></div>`)}
 function quiz(){const b=BOOKS[P.i];P.opts=shuffle([b.q[1],b.q[2],b.q[3],b.q[4]]);
  go(`<div class="card"><h2>📖 말씀 문제 — ${esc(b.n)}</h2><p><b>${esc(b.q[0])}</b></p>${P.opts.map((t,i)=>`<button class="btn" onclick="answer(${i})">${esc(t)}</button>`).join('')}</div>`)}
-function answer(i){const b=BOOKS[P.i],ok=P.opts[i]===b.q[1];P.ok=ok;ok?SFX.good():SFX.bad();if(ok){S.tal=Math.min(1e7,S.tal+20);S.cr=Math.min(1e7,(S.cr||0)+30);save()}
- go(`<div class="card"><h2 class="${ok?'ok':'bad'}">${ok?'✅ 정답! 🪙 +20 달란트 · 🎫 +30 크레딧':'❌ 아쉬워요'}</h2><p>정답: <b>${esc(b.q[1])}</b></p><p class="why">${esc(b.x)}</p>${S.cleared.length>=BOOKS.length?'<div class="up">🎉 12개 관문을 모두 정복했습니다! 마귀는 이미 졌고, 우리는 이기신 분 안에서 싸웁니다.</div>':''}<button class="btn gold" onclick="map()">지도로</button><button class="btn" onclick="shopScreen()">🛒 장비 상점 가기</button></div>`)}
-// ===== 장비 상점: 🎫 아이템 크레딧 + 🪙 달란트를 함께 내고 사며, 사면 그 장비 쪽 강화가 한 단계 오른다 =====
-const SLN=[['sword','⚔️ 근접 무기','sw'],['bow','🏹 원거리 무기','sw'],['armor','🦺 갑옷','arm'],['shield','🛡️ 방패','sh'],['relic','📿 유물',null]];
+function answer(i){const b=BOOKS[P.i],ok=P.opts[i]===b.q[1];P.ok=ok;ok?SFX.good():SFX.bad();if(ok){S.tal=Math.min(1e7,S.tal+50);save()}
+ go(`<div class="card"><h2 class="${ok?'ok':'bad'}">${ok?'✅ 정답! 🪙 +50 달란트':'❌ 아쉬워요'}</h2><p>정답: <b>${esc(b.q[1])}</b></p><p class="why">${esc(b.x)}</p>${S.cleared.length>=BOOKS.length?'<div class="up">🎉 12개 관문을 모두 정복했습니다! 마귀는 이미 졌고, 우리는 이기신 분 안에서 싸웁니다.</div>':''}<button class="btn gold" onclick="map()">지도로</button><button class="btn" onclick="shopScreen()">🛒 장비 상점 가기</button></div>`)}
+// ===== 장비 상점: 🪙 달란트로 장비를 산다(강화도 같은 달란트로 정비 화면에서 산다) =====
+const SLN=[['sword','⚔️ 근접 무기'],['bow','🏹 원거리 무기'],['armor','🦺 갑옷'],['shield','🛡️ 방패'],['relic','📿 유물']];
 const owned=(id)=>{const it=ITEMS[id];return it.slot==='relic'?(S.rel[id]||0)>=3:S.inv.includes(id)};
 const needG=it=>it.slot==='relic'||it.g<2?null:`${GRN[it.g-1]} ${SLN.find(x=>x[0]===it.slot)[1].replace(/^\S+ /,'')} 보유`; // 고급은 같은 칸의 일반 장비를 가진 뒤에 산다
 const canTier=it=>it.slot==='relic'||it.g<2||S.inv.some(i=>ITEMS[i].slot===it.slot&&ITEMS[i].g>=it.g-1&&!ITEMS[i].old);
 function buyItem(id){const it=ITEMS[id];if(!it||it.old||it.g===0||owned(id)||!canTier(it))return shopScreen('지금은 살 수 없습니다.');const pr=PRICE(it);
- if((S.cr||0)<pr.c||S.tal<pr.t)return shopScreen('크레딧이나 달란트가 부족합니다.');
- S.cr-=pr.c;S.tal-=pr.t;let up='';
- if(it.slot==='relic')S.rel[id]=(S.rel[id]||0)+1;else{S.inv.includes(id)||S.inv.push(id);S.eq[it.slot]=id;const k=SLN.find(x=>x[0]===it.slot)[2];if(k&&S.up[k]<UPMAX){S.up[k]++;up=` · ${UPS.find(u=>u.k===k).n} +1단계`}}
- save();SFX.loot();shopScreen(`✅ ${it.n} 구매${it.slot==='relic'?'':' · 장착'}${up}`)}
+ if(S.tal<pr)return shopScreen('달란트가 부족합니다.');
+ S.tal-=pr;if(it.slot==='relic')S.rel[id]=(S.rel[id]||0)+1;else{S.inv.includes(id)||S.inv.push(id);S.eq[it.slot]=id}
+ save();SFX.loot();shopScreen(`✅ ${it.n} 구매${it.slot==='relic'?'':' · 장착'}`)}
 function shopScreen(msg){const cur=fixEq(S.eq);
- go(hd()+`<div class="card"><h2>🛒 장비 상점</h2><p class="mut">🎫 크레딧은 관문을 깨거나 말씀 문제를 맞히면 얻습니다. 장비 하나를 사려면 <b>🎫 크레딧과 🪙 달란트를 함께</b> 내며, 사면 그 장비 쪽 <b>강화가 한 단계 함께 오릅니다</b>. 고급은 같은 칸의 일반 장비를 가진 뒤에 살 수 있어요.</p><div class="verse">🎫 <b>${S.cr||0}</b> 크레딧 · 🪙 <b>${S.tal}</b> 달란트</div>${msg?`<p class="ok">${esc(msg)}</p>`:''}</div>`+
- SLN.map(([sl,t])=>`<div class="card"><b>${t}</b>`+Object.entries(ITEMS).filter(([,it])=>it.slot===sl&&!it.old).sort((a,b)=>a[1].g-b[1].g).map(([id,it])=>{const pr=PRICE(it),have=owned(id),ok=canTier(it),can=!have&&it.g>0&&ok&&(S.cr||0)>=pr.c&&S.tal>=pr.t,c=GRC[it.g];
-  return `<div class="loot" style="border-color:${c}">${itemIcon(id,44)}<div style="flex:1"><b style="color:${c}">[${GRN[it.g]}] ${esc(it.n)}</b>${sl!=='relic'&&cur[sl]===id?' <span class="ok">✔ 장착 중</span>':''}${sl==='relic'&&S.rel[id]?` ×${S.rel[id]}`:''}<br><small>${esc(it.d)}</small>${it.g===0?'<br><small class="mut">기본 장비</small>':have?'<br><small class="ok">보유</small>':ok?`<br><small>🎫 ${pr.c} + 🪙 ${pr.t}</small>`:`<br><small class="mut">🔒 ${esc(needG(it))}</small>`}</div>${it.g>0&&!have&&ok?`<button class="btn ${can?'gold':''}" style="width:auto;margin:0" ${can?`onclick="buyItem('${id}')"`:'disabled'}>구매</button>`:''}</div>`}).join('')+`</div>`).join('')+`<div class="row"><button class="btn" onclick="invScreen()">🎒 아이템함</button><button class="btn" onclick="map()">돌아가기</button></div>`)}
+ go(hd()+`<div class="card"><h2>🛒 장비 상점</h2><p class="mut">🪙 달란트는 관문을 깨거나 말씀 문제를 맞히면 얻습니다. 장비도 강화도 달란트 하나로 삽니다. 고급은 같은 칸의 일반 장비를 가진 뒤에 살 수 있어요.</p><div class="verse">🪙 <b>${S.tal}</b> 달란트</div>${msg?`<p class="ok">${esc(msg)}</p>`:''}</div>`+
+ SLN.map(([sl,t])=>`<div class="card"><b>${t}</b>`+Object.entries(ITEMS).filter(([,it])=>it.slot===sl&&!it.old).sort((a,b)=>a[1].g-b[1].g).map(([id,it])=>{const pr=PRICE(it),have=owned(id),ok=canTier(it),can=!have&&it.g>0&&ok&&S.tal>=pr,c=GRC[it.g];
+  return `<div class="loot" style="border-color:${c}">${itemIcon(id,44)}<div style="flex:1"><b style="color:${c}">[${GRN[it.g]}] ${esc(it.n)}</b>${sl!=='relic'&&cur[sl]===id?' <span class="ok">✔ 장착 중</span>':''}${sl==='relic'&&S.rel[id]?` ×${S.rel[id]}`:''}<br><small>${esc(it.d)}</small>${it.g===0?'<br><small class="mut">기본 장비</small>':have?'<br><small class="ok">보유</small>':ok?`<br><small>🪙 ${pr} 달란트</small>`:`<br><small class="mut">🔒 ${esc(needG(it))}</small>`}</div>${it.g>0&&!have&&ok?`<button class="btn ${can?'gold':''}" style="width:auto;margin:0" ${can?`onclick="buyItem('${id}')"`:'disabled'}>구매</button>`:''}</div>`}).join('')+`</div>`).join('')+`<div class="row"><button class="btn" onclick="upgradeScreen()">🔨 강화 (달란트)</button><button class="btn" onclick="invScreen()">🎒 아이템함</button></div><button class="btn" onclick="map()">돌아가기</button>`)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 titleScreen();
 </script>
